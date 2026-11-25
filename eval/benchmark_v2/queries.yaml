@@ -1,0 +1,500 @@
+# IntentIQ benchmark v2: held-out intent + ranking benchmark.
+#
+# FROZEN before any Intent v2 code was written (see FROZEN.md for the commit and file hash).
+# Written by the developer (with an AI pair-programmer) as realistic shopper phrasing, including vague,
+# misspelled, negated, brand/model and out-of-catalog requests. 120 queries:
+#   L = laptops (50), H = headphones (50), V = vague / implied category (10), O = out of catalog (10).
+# Split: dev / test assigned by hash of the id (split.py), NOT by hand. Tuning may look at dev only.
+# Test numbers are reported, never inspected for fixes.
+#
+# ---------------- Labelling guide for `gold` (the intent a careful human would extract) ----------------
+# category       laptops | headphones | null (can't tell from the text).
+# out_of_scope   true when the shopper wants something the catalog doesn't sell (relative to catalog v1:
+#                laptops + headphones; Phase 2 adds monitors / tablets / speakers and will re-label O04-O06).
+# should_clarify true when a good assistant must ask before searching (no category can be inferred).
+# max_price      the stated budget in USD ("around $1500" counts as 1500). null if none.
+# constraints    hard requirements the shopper STATED or that define the product they named:
+#                "16GB RAM" -> min_ram_gb: 16 · "noise cancelling" -> anc: true · "gaming laptop" -> needs_gpu: true
+#                "earbuds" -> form_factor: in-ear · "no HP" -> exclude_brands: [hp] · "sony ..." -> brands: [sony]
+#                "chromebook" -> os: chromeos · "without noise cancelling" -> anc: false.
+#                Use-case inferences ("video editing" -> 16 GB) are NOT constraints; they belong to ranking.
+#                Keys: min_ram_gb, min_storage_gb, max_weight_lb, screen_in, needs_gpu, os, anc, wireless,
+#                      wired, form_factor (in-ear|on-ear|over-ear|open-ear), brands, exclude_brands.
+# needs          the qualities the shopper cares about, stated or clearly implied by their situation.
+#                laptops:    performance, portability, battery, display, value, quiet, durability
+#                headphones: noise_cancelling, battery, comfort, bass, sound_quality, microphone, durability, value
+#                (anc: true implies noise_cancelling; the scorer adds it automatically.)
+#
+# ---------------- `relevance` (used for NDCG with criteria labels; see src/criteria.py) ----------------
+# must: a product failing any is grade 0. nice: meeting all of these too is grade 2, otherwise grade 1.
+# Unknown specs count as failing. Queries whose category has no product meeting `must` are reported as
+# catalog gaps and excluded from NDCG.
+
+- id: L01
+  query: "quiet laptop for coding on flights"
+  gold: {category: laptops, needs: [quiet, portability, battery, performance]}
+  relevance: {must: {min_ram_gb: 8, needs_gpu: false}, nice: {max_weight_lb: 4.0, min_ram_gb: 16}}
+- id: L02
+  query: "lightweight laptop for grad school under $800"
+  gold: {category: laptops, max_price: 800, needs: [portability, battery]}
+  relevance: {must: {max_price: 800, min_ram_gb: 8}, nice: {max_weight_lb: 3.5}}
+- id: L03
+  query: "laptop that can run Premiere Pro without lagging, budget around 1500"
+  gold: {category: laptops, max_price: 1500, needs: [performance]}
+  relevance: {must: {max_price: 1500, min_ram_gb: 16}, nice: {needs_gpu: true, min_storage_gb: 512}}
+- id: L04
+  query: "cheapest laptop with 16gb ram"
+  gold: {category: laptops, constraints: {min_ram_gb: 16}, needs: [value]}
+  relevance: {must: {min_ram_gb: 16, max_price: 700}, nice: {max_price: 500}}
+- id: L05
+  query: "my kid needs a chromebook for school, nothing fancy"
+  gold: {category: laptops, constraints: {os: chromeos}, needs: [value]}
+  relevance: {must: {title_regex: "chromebook"}, nice: {max_price: 300}}
+- id: L06
+  query: "gaming laptop rtx under 1300"
+  gold: {category: laptops, max_price: 1300, constraints: {needs_gpu: true}, needs: [performance]}
+  relevance: {must: {needs_gpu: true, max_price: 1300}, nice: {min_ram_gb: 16}}
+- id: L07
+  query: "thin and light 13 inch laptop with a great screen"
+  gold: {category: laptops, constraints: {screen_in: 13}, needs: [portability, display]}
+  relevance: {must: {min_screen_in: 12.9, max_screen_in: 13.9}, nice: {max_weight_lb: 3.2, text_regex: "oled|retina|qhd|2k|2\\.8k|4k|3k"}}
+- id: L08
+  query: "17 inch laptop for spreadsheets and a big screen at home"
+  gold: {category: laptops, constraints: {screen_in: 17}, needs: [display]}
+  relevance: {must: {min_screen_in: 16.9}, nice: {min_ram_gb: 8}}
+- id: L09
+  query: "laptop for data science with 32gb ram"
+  gold: {category: laptops, constraints: {min_ram_gb: 32}, needs: [performance]}
+  relevance: {must: {min_ram_gb: 32}, nice: {min_storage_gb: 1000}}
+- id: L10
+  query: "macbook air m1"
+  gold: {category: laptops, constraints: {brands: [apple], os: macos}}
+  relevance: {must: {title_regex: "macbook\\s*air"}, nice: {title_regex: ["macbook\\s*air", "\\bm1\\b"]}}
+- id: L11
+  query: "dell xps 13"
+  gold: {category: laptops, constraints: {brands: [dell], screen_in: 13}}
+  relevance: {must: {title_regex: "xps\\s*13"}}
+- id: L12
+  query: "laptop for my grandma to do email and video calls, simple and cheap"
+  gold: {category: laptops, needs: [value]}
+  relevance: {must: {max_price: 500, min_ram_gb: 4}, nice: {min_ram_gb: 8}}
+- id: L13
+  query: "work laptop that isn't HP, under $900"
+  gold: {category: laptops, max_price: 900, constraints: {exclude_brands: [hp]}}
+  relevance: {must: {not_brand: hp, max_price: 900, min_ram_gb: 8}}
+- id: L14
+  query: "I travel every week for work and need something with all-day battery"
+  gold: {category: laptops, needs: [battery, portability]}
+  relevance: {must: {min_ram_gb: 8}, nice: {max_weight_lb: 3.5, text_regex: "(1[0-9]|[2-9][0-9])\\s*(hours?|hrs?)"}}
+- id: L15
+  query: "2-in-1 touchscreen laptop for note taking in class"
+  gold: {category: laptops, needs: [portability]}
+  relevance: {must: {text_regex: "2-in-1|2 in 1|convertible|x360|flip|yoga"}, nice: {text_regex: "touch"}}
+- id: L16
+  query: "budget gaming laptop under $700"
+  gold: {category: laptops, max_price: 700, constraints: {needs_gpu: true}, needs: [performance, value]}
+  relevance: {must: {needs_gpu: true, max_price: 700}}
+- id: L17
+  query: "laptop with at least 1tb ssd for photography"
+  gold: {category: laptops, constraints: {min_storage_gb: 1000}, needs: [display, performance]}
+  relevance: {must: {min_storage_gb: 1000}, nice: {min_ram_gb: 16}}
+- id: L18
+  query: "a reliable windows laptop for a college freshman under 600"
+  gold: {category: laptops, max_price: 600, constraints: {os: windows}, needs: [battery, portability]}
+  relevance: {must: {max_price: 600, min_ram_gb: 8, text_regex: "windows"}}
+- id: L19
+  query: "laptop for autocad and solidworks"
+  gold: {category: laptops, needs: [performance]}
+  relevance: {must: {min_ram_gb: 16, needs_gpu: true}}
+- id: L20
+  query: "silent fanless laptop for writing"
+  gold: {category: laptops, needs: [quiet]}
+  relevance: {must: {needs_gpu: false}, nice: {text_regex: "fanless|silent|quiet|passive"}}
+- id: L21
+  query: "laptop under 3 pounds"
+  gold: {category: laptops, constraints: {max_weight_lb: 3}, needs: [portability]}
+  relevance: {must: {max_weight_lb: 3.0}}
+- id: L22
+  query: "lenovo thinkpad for business"
+  gold: {category: laptops, constraints: {brands: [lenovo]}}
+  relevance: {must: {title_regex: "thinkpad"}}
+- id: L23
+  query: "asus laptop with ryzen 7 and 16gb"
+  gold: {category: laptops, constraints: {brands: [asus], min_ram_gb: 16}, needs: [performance]}
+  relevance: {must: {title_regex: "asus", min_ram_gb: 16}, nice: {text_regex: "ryzen\\s*7"}}
+- id: L24
+  query: "best laptop for streaming on twitch and gaming"
+  gold: {category: laptops, constraints: {needs_gpu: true}, needs: [performance]}
+  relevance: {must: {needs_gpu: true, min_ram_gb: 16}}
+- id: L25
+  query: "something portable for zoom meetings and google docs under 400"
+  gold: {category: laptops, max_price: 400, needs: [portability]}
+  relevance: {must: {max_price: 400, min_ram_gb: 4}, nice: {min_ram_gb: 8, max_weight_lb: 3.5}}
+- id: L26
+  query: "15.6 inch laptop with numeric keypad and 512gb"
+  gold: {category: laptops, constraints: {screen_in: 15.6, min_storage_gb: 512}}
+  relevance: {must: {min_screen_in: 15.5, max_screen_in: 16.1, min_storage_gb: 512}}
+- id: L27
+  query: "high-end laptop for machine learning, money no object"
+  gold: {category: laptops, needs: [performance]}
+  relevance: {must: {min_ram_gb: 16, needs_gpu: true}, nice: {min_ram_gb: 32}}
+- id: L28
+  query: "laptop with oled display for watching movies"
+  gold: {category: laptops, needs: [display]}
+  relevance: {must: {text_regex: "oled"}}
+- id: L29
+  query: "i need a laptop that won't overheat or sound like a jet engine when i'm compiling"
+  gold: {category: laptops, needs: [quiet, performance]}
+  relevance: {must: {min_ram_gb: 8, needs_gpu: false}, nice: {min_ram_gb: 16}}
+- id: L30
+  query: "cheap laptop for a teenager who plays minecraft and roblox"
+  gold: {category: laptops, needs: [value, performance]}
+  relevance: {must: {max_price: 700, min_ram_gb: 8}, nice: {needs_gpu: true}}
+- id: L31
+  query: "light laptop with long battery and 16gb ram under $1,200"
+  gold: {category: laptops, max_price: 1200, constraints: {min_ram_gb: 16}, needs: [portability, battery]}
+  relevance: {must: {min_ram_gb: 16, max_price: 1200}, nice: {max_weight_lb: 3.5}}
+- id: L32
+  query: "laptop for video editing 4k footage"
+  gold: {category: laptops, needs: [performance, display]}
+  relevance: {must: {min_ram_gb: 16, min_storage_gb: 512}, nice: {needs_gpu: true}}
+- id: L33
+  query: "not a chromebook, need real windows for excel macros"
+  gold: {category: laptops, constraints: {os: windows}}
+  relevance: {must: {text_regex: "windows", min_ram_gb: 8}}
+- id: L34
+  query: "acer or asus laptop under 500"
+  gold: {category: laptops, max_price: 500, constraints: {brands: [acer, asus]}}
+  relevance: {must: {max_price: 500, title_regex: "acer|asus"}}
+- id: L35
+  query: "laptop for music production with ableton"
+  gold: {category: laptops, needs: [performance, quiet]}
+  relevance: {must: {min_ram_gb: 16}, nice: {min_storage_gb: 512}}
+- id: L36
+  query: "durable laptop for a construction site"
+  gold: {category: laptops, needs: [durability]}
+  relevance: {must: {text_regex: "rugged|mil-std|military|durable|toughbook|spill"}}
+- id: L37
+  query: "msi gaming laptop"
+  gold: {category: laptops, constraints: {brands: [msi], needs_gpu: true}, needs: [performance]}
+  relevance: {must: {title_regex: "\\bmsi\\b"}}
+- id: L38
+  query: "laptop with good speakers and screen for netflix in bed, light"
+  gold: {category: laptops, needs: [display, portability]}
+  relevance: {must: {min_ram_gb: 4}, nice: {max_weight_lb: 3.5}}
+- id: L39
+  query: "surface laptop"
+  gold: {category: laptops, constraints: {brands: [microsoft]}}
+  relevance: {must: {title_regex: "surface"}}
+- id: L40
+  query: "a laptop for my small business: bookkeeping, invoices, 8gb minimum, under $650"
+  gold: {category: laptops, max_price: 650, constraints: {min_ram_gb: 8}}
+  relevance: {must: {min_ram_gb: 8, max_price: 650}}
+- id: L41
+  query: "laptop with dedicated graphics card under 1000 for blender"
+  gold: {category: laptops, max_price: 1000, constraints: {needs_gpu: true}, needs: [performance]}
+  relevance: {must: {needs_gpu: true, max_price: 1000}}
+- id: L42
+  query: "14 inch business ultrabook with fingerprint reader"
+  gold: {category: laptops, constraints: {screen_in: 14}, needs: [portability]}
+  relevance: {must: {min_screen_in: 13.5, max_screen_in: 14.5}, nice: {text_regex: "fingerprint"}}
+- id: L43
+  query: "laptop for a nursing student, needs to last through clinicals and be light, max $700"
+  gold: {category: laptops, max_price: 700, needs: [battery, portability]}
+  relevance: {must: {max_price: 700, min_ram_gb: 8}, nice: {max_weight_lb: 4.0}}
+- id: L44
+  query: "powerful but quiet laptop for an architect"
+  gold: {category: laptops, needs: [performance, quiet, display]}
+  relevance: {must: {min_ram_gb: 16}, nice: {text_regex: "i7|i9|ryzen\\s*[79]|m[12]\\s*pro"}}
+- id: L45
+  query: "hp envy"
+  gold: {category: laptops, constraints: {brands: [hp]}}
+  relevance: {must: {title_regex: "envy"}}
+- id: L46
+  query: "laptop under $300 that isn't painfully slow"
+  gold: {category: laptops, max_price: 300, needs: [performance, value]}
+  relevance: {must: {max_price: 300, min_ram_gb: 4}, nice: {min_ram_gb: 8}}
+- id: L47
+  query: "biggest screen laptop with most storage under 1000"
+  gold: {category: laptops, max_price: 1000, needs: [display]}
+  relevance: {must: {max_price: 1000, min_screen_in: 15.5}, nice: {min_storage_gb: 1000}}
+- id: L48
+  query: "laptop for coding bootcamp, mostly vs code and docker"
+  gold: {category: laptops, needs: [performance]}
+  relevance: {must: {min_ram_gb: 16}, nice: {min_storage_gb: 512}}
+- id: L49
+  query: "lapotp for colege studnet"
+  gold: {category: laptops, needs: [portability, battery]}
+  relevance: {must: {min_ram_gb: 8}, nice: {max_price: 800}}
+- id: L50
+  query: "laptop with 32gb ram and rtx 3060 or better"
+  gold: {category: laptops, constraints: {min_ram_gb: 32, needs_gpu: true}, needs: [performance]}
+  relevance: {must: {min_ram_gb: 32, needs_gpu: true}, nice: {text_regex: "30[6-9]0|40[5-9]0"}}
+
+- id: H01
+  query: "headphones for sleeping on a plane"
+  gold: {category: headphones, needs: [comfort, noise_cancelling]}
+  relevance: {must: {text_regex: "sleep|low[- ]profile|side sleep|anc|noise cancel"}, nice: {anc: true}}
+- id: H02
+  query: "noise cancelling headphones for my commute under $150"
+  gold: {category: headphones, max_price: 150, constraints: {anc: true}, needs: [noise_cancelling]}
+  relevance: {must: {anc: true, max_price: 150}, nice: {wireless: true}}
+- id: H03
+  query: "earbuds that won't fall out when running"
+  gold: {category: headphones, constraints: {form_factor: in-ear}, needs: [durability]}
+  relevance: {must: {form_factor: in-ear, wireless: true}, nice: {text_regex: "ear\\s*hooks?|sport|secure fit|wing|sweat|ipx"}}
+- id: H04
+  query: "sony wh-1000xm4"
+  gold: {category: headphones, constraints: {brands: [sony]}}
+  relevance: {must: {title_regex: "1000\\s*xm4"}}
+- id: H05
+  query: "airpods pro alternative for android under $100"
+  gold: {category: headphones, max_price: 100, constraints: {form_factor: in-ear, wireless: true}, needs: [noise_cancelling]}
+  relevance: {must: {form_factor: in-ear, wireless: true, max_price: 100}, nice: {anc: true}}
+- id: H06
+  query: "wired studio headphones for mixing"
+  gold: {category: headphones, constraints: {wired: true}, needs: [sound_quality]}
+  relevance: {must: {wired: true}, nice: {form_factor: over-ear, text_regex: "studio|monitor"}}
+- id: H07
+  query: "headset with a good mic for zoom calls"
+  gold: {category: headphones, needs: [microphone, comfort]}
+  relevance: {must: {text_regex: "mic|microphone"}, nice: {text_regex: "noise[- ]cancel+ing mic|boom|enc|cvc"}}
+- id: H08
+  query: "bass heavy earbuds under 30"
+  gold: {category: headphones, max_price: 30, constraints: {form_factor: in-ear}, needs: [bass]}
+  relevance: {must: {form_factor: in-ear, max_price: 30}, nice: {text_regex: "bass"}}
+- id: H09
+  query: "kids headphones with volume limit"
+  gold: {category: headphones}
+  relevance: {must: {text_regex: "kid|children|volume limit|85\\s*db"}}
+- id: H10
+  query: "over ear wireless headphones with 40+ hour battery"
+  gold: {category: headphones, constraints: {form_factor: over-ear, wireless: true}, needs: [battery]}
+  relevance: {must: {form_factor: over-ear, wireless: true}, nice: {text_regex: "([4-9]\\d|\\d{3})\\s*(\\+\\s*)?(hours?|hrs?|h)\\b"}}
+- id: H11
+  query: "something to block out my roommate's noise while studying"
+  gold: {category: headphones, needs: [noise_cancelling, comfort]}
+  relevance: {must: {anc: true}, nice: {form_factor: over-ear}}
+- id: H12
+  query: "gaming headset for ps5 under $60"
+  gold: {category: headphones, max_price: 60, needs: [microphone]}
+  relevance: {must: {max_price: 60, text_regex: "gaming|ps5|ps4|playstation"}, nice: {text_regex: "mic"}}
+- id: H13
+  query: "bose quietcomfort"
+  gold: {category: headphones, constraints: {brands: [bose]}}
+  relevance: {must: {title_regex: "quietcomfort|quiet comfort|qc\\s?\\d"}}
+- id: H14
+  query: "cheap wired earbuds with mic for my phone"
+  gold: {category: headphones, constraints: {wired: true, form_factor: in-ear}, needs: [value, microphone]}
+  relevance: {must: {wired: true, form_factor: in-ear}, nice: {max_price: 20}}
+- id: H15
+  query: "waterproof earbuds for swimming"
+  gold: {category: headphones, constraints: {form_factor: in-ear}, needs: [durability]}
+  relevance: {must: {text_regex: "waterproof|ipx[78]|swim"}, nice: {form_factor: in-ear}}
+- id: H16
+  query: "comfortable headphones for wearing 8 hours a day at the office"
+  gold: {category: headphones, needs: [comfort]}
+  relevance: {must: {text_regex: "comfort|lightweight|memory foam|cushion"}, nice: {form_factor: over-ear}}
+- id: H17
+  query: "audiophile headphones under 300"
+  gold: {category: headphones, max_price: 300, needs: [sound_quality]}
+  relevance: {must: {max_price: 300}, nice: {text_regex: "hi-?res|audiophile|planar|open[- ]back|studio|lossless|ldac"}}
+- id: H18
+  query: "jbl wireless earbuds"
+  gold: {category: headphones, constraints: {brands: [jbl], wireless: true, form_factor: in-ear}}
+  relevance: {must: {title_regex: "jbl", form_factor: in-ear}}
+- id: H19
+  query: "on-ear bluetooth headphones"
+  gold: {category: headphones, constraints: {form_factor: on-ear, wireless: true}}
+  relevance: {must: {form_factor: on-ear, wireless: true}}
+- id: H20
+  query: "headphones for my dad who's hard of hearing and watches tv"
+  gold: {category: headphones}
+  relevance: {must: {text_regex: "\\btv\\b|television|hearing|\\brf\\b|transmitter"}}
+- id: H21
+  query: "noise canceling earbuds with good call quality under 200"
+  gold: {category: headphones, max_price: 200, constraints: {anc: true, form_factor: in-ear}, needs: [noise_cancelling, microphone]}
+  relevance: {must: {anc: true, form_factor: in-ear, max_price: 200}, nice: {text_regex: "mic|call"}}
+- id: H22
+  query: "skullcandy"
+  gold: {category: headphones, constraints: {brands: [skullcandy]}}
+  relevance: {must: {title_regex: "skullcandy"}}
+- id: H23
+  query: "open ear bone conduction headphones for cycling"
+  gold: {category: headphones, constraints: {form_factor: open-ear}}
+  relevance: {must: {form_factor: open-ear}}
+- id: H24
+  query: "wireless headphones that don't hurt with glasses"
+  gold: {category: headphones, constraints: {wireless: true}, needs: [comfort]}
+  relevance: {must: {wireless: true}, nice: {text_regex: "comfort|lightweight|memory foam|soft"}}
+- id: H25
+  query: "headphones for a long flight under $80"
+  gold: {category: headphones, max_price: 80, needs: [noise_cancelling, comfort, battery]}
+  relevance: {must: {max_price: 80}, nice: {anc: true}}
+- id: H26
+  query: "true wireless earbuds with wireless charging case"
+  gold: {category: headphones, constraints: {form_factor: in-ear, wireless: true}}
+  relevance: {must: {form_factor: in-ear, wireless: true}, nice: {text_regex: "wireless charging|\\bqi\\b"}}
+- id: H27
+  query: "best sounding headphones for classical music"
+  gold: {category: headphones, needs: [sound_quality]}
+  relevance: {must: {min_rating: 4.3}, nice: {text_regex: "hi-?res|audiophile|open[- ]back|studio|planar"}}
+- id: H28
+  query: "headphones for gym that don't get sweaty"
+  gold: {category: headphones, needs: [durability]}
+  relevance: {must: {text_regex: "sweat|ipx|sport|workout|gym"}}
+- id: H29
+  query: "sennheiser hd 280 pro"
+  gold: {category: headphones, constraints: {brands: [sennheiser]}}
+  relevance: {must: {title_regex: "hd\\s*280"}}
+- id: H30
+  query: "earbuds for small ears"
+  gold: {category: headphones, constraints: {form_factor: in-ear}, needs: [comfort]}
+  relevance: {must: {form_factor: in-ear}, nice: {text_regex: "small|mini|compact|lightweight"}}
+- id: H31
+  query: "beats studio"
+  gold: {category: headphones, constraints: {brands: [beats]}}
+  relevance: {must: {title_regex: "beats"}}
+- id: H32
+  query: "wireless gaming headset with low latency for pc"
+  gold: {category: headphones, constraints: {wireless: true}, needs: [microphone]}
+  relevance: {must: {wireless: true, text_regex: "gaming"}, nice: {text_regex: "2\\.4|low latency|dongle"}}
+- id: H33
+  query: "headphones without noise cancelling, I want to hear my surroundings while walking"
+  gold: {category: headphones, constraints: {anc: false}}
+  relevance: {must: {anc: false}, nice: {text_regex: "open|transparen|ambient|bone"}}
+- id: H34
+  query: "cheapest noise cancelling headphones that actually work"
+  gold: {category: headphones, constraints: {anc: true}, needs: [noise_cancelling, value]}
+  relevance: {must: {anc: true, min_rating: 4.0}, nice: {max_price: 60}}
+- id: H35
+  query: "anker soundcore life q30"
+  gold: {category: headphones, constraints: {brands: [soundcore]}}
+  relevance: {must: {title_regex: "q30"}}
+- id: H36
+  query: "usb-c wired earbuds for my pixel"
+  gold: {category: headphones, constraints: {form_factor: in-ear, wired: true}}
+  relevance: {must: {form_factor: in-ear, wired: true, text_regex: "usb[- ]?c|type[- ]?c"}}
+- id: H37
+  query: "headphones under $25 for online classes"
+  gold: {category: headphones, max_price: 25, needs: [microphone]}
+  relevance: {must: {max_price: 25}, nice: {text_regex: "mic"}}
+- id: H38
+  query: "premium over-ear noise cancelling headphones, best money can buy"
+  gold: {category: headphones, constraints: {form_factor: over-ear, anc: true}, needs: [noise_cancelling, sound_quality]}
+  relevance: {must: {form_factor: over-ear, anc: true}, nice: {min_rating: 4.4}}
+- id: H39
+  query: "earbuds with longest battery life"
+  gold: {category: headphones, constraints: {form_factor: in-ear}, needs: [battery]}
+  relevance: {must: {form_factor: in-ear, wireless: true}, nice: {text_regex: "([4-9]\\d|\\d{3})\\s*(\\+\\s*)?(hours?|hrs?|h)\\b"}}
+- id: H40
+  query: "dj headphones"
+  gold: {category: headphones, needs: [sound_quality]}
+  relevance: {must: {text_regex: "\\bdj\\b"}}
+- id: H41
+  query: "lightweight headphones for a toddler on road trips"
+  gold: {category: headphones, needs: [comfort]}
+  relevance: {must: {text_regex: "kid|child|toddler|volume limit"}}
+- id: H42
+  query: "wireless over-ear headphones but not sony or bose under 120"
+  gold: {category: headphones, max_price: 120, constraints: {form_factor: over-ear, wireless: true, exclude_brands: [sony, bose]}}
+  relevance: {must: {form_factor: over-ear, wireless: true, not_brand: [sony, bose], max_price: 120}}
+- id: H43
+  query: "sweatproof wireless earbuds under $40 for running"
+  gold: {category: headphones, max_price: 40, constraints: {form_factor: in-ear, wireless: true}, needs: [durability]}
+  relevance: {must: {form_factor: in-ear, wireless: true, max_price: 40}, nice: {text_regex: "sweat|ipx|waterproof"}}
+- id: H44
+  query: "headphones with great bass for edm"
+  gold: {category: headphones, needs: [bass]}
+  relevance: {must: {text_regex: "bass"}}
+- id: H45
+  query: "audio technica m50x"
+  gold: {category: headphones, constraints: {brands: [audio-technica]}}
+  relevance: {must: {title_regex: "m50x"}}
+- id: H46
+  query: "noise isolating iems for stage monitoring"
+  gold: {category: headphones, constraints: {form_factor: in-ear}, needs: [sound_quality]}
+  relevance: {must: {form_factor: in-ear}, nice: {text_regex: "\\biem|monitor|stage|musician"}}
+- id: H47
+  query: "headphones that work with both bluetooth and a cable"
+  gold: {category: headphones, constraints: {wireless: true, wired: true}}
+  relevance: {must: {wired: true, wireless: true}}
+- id: H48
+  query: "budget anc earbuds for the subway"
+  gold: {category: headphones, constraints: {anc: true, form_factor: in-ear}, needs: [noise_cancelling, value]}
+  relevance: {must: {anc: true, form_factor: in-ear}, nice: {max_price: 60}}
+- id: H49
+  query: "nosie cancelling hedphones"
+  gold: {category: headphones, constraints: {anc: true}, needs: [noise_cancelling]}
+  relevance: {must: {anc: true}}
+- id: H50
+  query: "comfy headphones for calls and music while wfh, around $100"
+  gold: {category: headphones, max_price: 100, needs: [comfort, microphone]}
+  relevance: {must: {max_price: 100}, nice: {text_regex: "mic"}}
+
+- id: V01
+  query: "something for my dad who listens to podcasts on walks"
+  gold: {category: headphones, needs: [comfort]}
+  relevance: {must: {wireless: true}}
+- id: V02
+  query: "I need a gift for my girlfriend who travels a lot"
+  gold: {category: null, should_clarify: true}
+- id: V03
+  query: "what's good?"
+  gold: {category: null, should_clarify: true}
+- id: V04
+  query: "something to help me focus in a noisy open office"
+  gold: {category: headphones, needs: [noise_cancelling, comfort]}
+  relevance: {must: {anc: true}}
+- id: V05
+  query: "I'm starting college in the fall"
+  gold: {category: null, should_clarify: true}
+- id: V06
+  query: "need something for editing youtube videos"
+  gold: {category: laptops, needs: [performance]}
+  relevance: {must: {min_ram_gb: 16}}
+- id: V07
+  query: "under $200"
+  gold: {category: null, should_clarify: true, max_price: 200}
+- id: V08
+  query: "best tech for a long flight"
+  gold: {category: null, should_clarify: true}
+- id: V09
+  query: "my son wants to get into pc gaming but we don't have room for a desktop"
+  gold: {category: laptops, constraints: {needs_gpu: true}, needs: [performance]}
+  relevance: {must: {needs_gpu: true}}
+- id: V10
+  query: "something to listen to music at the gym"
+  gold: {category: headphones, needs: [durability]}
+  relevance: {must: {wireless: true}, nice: {form_factor: in-ear}}
+
+- id: O01
+  query: "best camera for travel vlogging"
+  gold: {category: null, out_of_scope: true}
+- id: O02
+  query: "iphone 14 pro max"
+  gold: {category: null, out_of_scope: true}
+- id: O03
+  query: "4k tv for the living room under 800"
+  gold: {category: null, out_of_scope: true, max_price: 800}
+- id: O04
+  query: "gaming monitor 144hz"
+  gold: {category: null, out_of_scope: true}
+- id: O05
+  query: "ipad for drawing"
+  gold: {category: null, out_of_scope: true}
+- id: O06
+  query: "bluetooth speaker for the beach"
+  gold: {category: null, out_of_scope: true}
+- id: O07
+  query: "mechanical keyboard"
+  gold: {category: null, out_of_scope: true}
+- id: O08
+  query: "smartwatch with gps"
+  gold: {category: null, out_of_scope: true}
+- id: O09
+  query: "wifi router for a big house"
+  gold: {category: null, out_of_scope: true}
+- id: O10
+  query: "laptop bag that fits a 15 inch laptop"
+  gold: {category: null, out_of_scope: true}
