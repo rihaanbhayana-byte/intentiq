@@ -12,6 +12,34 @@ Built to run at **$0**: open-source embeddings, a local SQLite event log, and fr
 
 ## Results at a glance
 
+### Held-out benchmark v2 (the numbers to trust)
+
+120 queries written and **frozen before any Intent v2 code** (commit `64500c4`, hashes in
+[eval/benchmark_v2/FROZEN.md](eval/benchmark_v2/FROZEN.md)): 50 laptop, 50 headphone, 10 vague and 10 out-of-catalog
+requests, including typos, negations ("not Sony or Bose"), brand/model searches and "something for my dad...".
+Split by hash: 32 dev queries for tuning, **88 test queries reported here and never used for tuning**.
+End-to-end means the system has to work out the category itself; a misread request scores 0.
+
+| Test split (n = 88) | Before (frozen baseline) | Intent v2, rules only | Intent v2, LLM + validation |
+|---|---|---|---|
+| Category accuracy | 0.773 | 0.955 | **0.989** |
+| Right action (search / ask / "we don't sell that") | 0.682 | 0.955 | **0.989** |
+| Stated constraints F1 | 0.561 | **0.963** | **0.963** |
+| Needs F1 | 0.588 | **0.758** | 0.715 |
+| NDCG@10 end-to-end (ranker B, criteria labels) | 0.505 | 0.718 | **0.765** |
+| NDCG@10 with the category given | 0.665 | 0.745 | **0.778** |
+| Intent latency, interactive p50 | <1 ms | 1 ms | 474 ms (cached repeats: instant) |
+
+- **Honest gap:** the old README's 0.889 NDCG was a development-set number; the same system scores **0.505**
+  end-to-end on held-out queries.
+- **The LLM over-infers needs** (precision 0.69 vs 0.87 for rules), so its needs F1 is lower. Its gains come from
+  vague, implied and out-of-catalog requests, where rules can't follow the meaning.
+- **Author bias:** the queries and labels were written by the same developer/AI pair that built the system.
+  Freezing them first removes tuning leakage, not that bias. A second human labeller is a next step.
+- Reproduce: `python src/evaluate_v2.py --systems old rules llm --split test`.
+
+### v1 golden set (development numbers, kept for history)
+
 Measured on a 30-query golden set (15 laptop, 15 headphone queries), top 10 results.
 
 > **Read these as development-set numbers.** The Step 8 ranking fixes were designed after inspecting failures on these same 30 queries, so the gains are likely optimistic. A frozen held-out test set comes next. The full leakage analysis is in [docs/AUDIT.md](docs/AUDIT.md#3-leakage-and-circularity-findings).
@@ -91,7 +119,7 @@ flowchart LR
     K --> L[(SQLite event log<br/>searches · impressions · clicks · votes)]
 ```
 
-1. **Understand.** A rule-based parser with per-category YAML configs maps use cases to requirements (video editing needs 16 GB RAM; flights need noise cancelling) and reads explicit specs, budgets and weights. Vague queries return no category on purpose, so the app asks instead of guessing.
+1. **Understand (Intent v2, `src/intent.py`).** One typed intent model with provenance: what the shopper **stated**, what was **inferred** and why ("16 GB RAM, from 'coding'"), and what couldn't be used ("numeric keypad"). An LLM (Groq `gpt-oss-20b`, low reasoning, ~0.5 s) maps free text onto a fixed vocabulary; code validates every field (budgets and numbers must appear in the query, brands must be named, unknown keys are dropped), applies the use-case policy from the YAML configs, and falls back to rules on any LLM error. Confidence is computed, not self-reported. Out-of-catalog requests get "we don't carry that"; vague ones get one question.
 2. **Retrieve.** Hybrid search combines BM25 (exact model names) with sentence-embedding similarity (vague needs) and filters by budget.
 3. **Rank.** Each candidate gets a score from five parts:
 

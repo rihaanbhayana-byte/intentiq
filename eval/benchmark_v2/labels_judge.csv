@@ -1,0 +1,66 @@
+query_id,product_id,grade,reason
+L01,B07J1XH67V,2,"Light, fanless, good performance."
+L01,B09YVTK8LN,0,"Gaming, heavy, noisy."
+L01,B0912CGY5Q,0,"Gaming, heavy, noisy."
+L01,B0C3951T9L,0,"Gaming, heavy, noisy."
+L01,B0BZ44WCLD,2,"Quiet U‑CPU, portable."
+L01,B08F3Z6WVL,1,"Powerful H‑CPU, may be noisy."
+L01,B07T1DZGKQ,2,"Quiet U‑CPU, slim."
+L01,B09N17P7XS,1,"Large, heavy for flights."
+L01,B0BT88LP77,0,"Gaming, very heavy, noisy."
+L01,B0C2B329JP,1,"Weak CPU, heavy."
+L01,B0BZ462TM8,2,"Quiet, powerful, portable."
+L01,B09ZP5MJFM,2,"Quiet, good CPU, portable."
+L01,B08DC72FBT,2,"Quiet, portable, good specs."
+L01,B094MMB9HG,1,"Heavy, low‑end CPU."
+L01,B08KH8ZV4G,1,"Low‑end CPU, acceptable size."
+L01,B09ZXZFZHV,0,"HDD noisy, not quiet."
+L03,B07YNTR349,1,"U‑CPU, low‑end GPU, but meets budget"
+L03,B09HZY1LN3,1,"No dedicated GPU, integrated graphics only"
+L03,B0912CGY5Q,2,"Strong GPU and CPU, fits budget"
+L03,B0C65QDYFM,0,"Celeron CPU, insufficient for Premiere"
+L03,B0BLX83H6L,1,"Integrated GPU only, lacks dedicated graphics"
+L03,B0BRCRY29F,0,"Celeron CPU, insufficient performance"
+L03,B096WFDR87,2,"Powerful CPU/GPU combo, excellent value"
+L03,B0BZR3P522,2,"High‑end CPU and GPU, ideal"
+L03,B092HFYTRJ,2,"Strong CPU/GPU, within budget"
+L03,B0BS5ZR1M7,1,"Integrated graphics only, may lag"
+L03,B09ZP5MJFM,1,"Integrated GPU, limited for video editing"
+L03,B0BC4822CZ,0,i3 CPU too weak for Premiere
+L03,B09YWN484G,0,"Only 8 GB RAM, weak GPU"
+L03,B07T1DZGKQ,1,"U‑series CPU, modest GPU, borderline"
+L03,B0BZLT5W12,2,"High‑end CPU/GPU, great match"
+L04,B07J1XH67V,1,Higher price than cheapest
+L04,B09X26YSHV,1,Higher price than cheapest
+L04,B0BM6R4JFC,1,Higher price than cheapest
+L04,B09DCJ5JF1,1,Higher price than cheapest
+L04,B094MMB9HG,1,Higher price than cheapest
+L04,B09YVTK8LN,1,Higher price than cheapest
+L04,B08DC72FBT,1,Higher price than cheapest
+L04,B0C4R5RF4V,1,Higher price than cheapest
+L04,B09ZP5MJFM,1,Higher price than cheapest
+L04,B0BY2XGBCZ,1,Higher price than cheapest
+L04,B077H11HSN,1,Higher price than cheapest
+L04,B0B4ZZSP89,2,Cheapest laptop with 16GB RAM
+L04,B08WR683MF,1,Higher price than cheapest
+L04,B09MR6YF26,1,Higher price than cheapest
+L05,B0B17SD56J,1,Chromebook but price high
+L05,B0C6LCK1QJ,2,"Good specs, reasonable price"
+L05,B09XXZWDSV,1,"Chromebook, but pricey"
+L05,B09D8R361X,0,Windows laptop
+L05,B09SK18VVS,2,"Chromebook, solid specs, fair price"
+L05,B096PHDV9W,0,Windows laptop
+L05,B0C33LYJ78,2,"Chromebook, suitable for school"
+L05,B08HJ4WFRP,1,"Chromebook, but expensive"
+L05,B0856QVM2F,2,"Compact Chromebook, adequate for school"
+L05,B08KJMWNMJ,0,Windows laptop
+L05,B0BGNCY59Z,2,"Chromebook, good balance"
+L05,B07NPKHH36,1,"Chromebook, very low storage"
+L05,B0B5DFFJ6S,2,"Chromebook, acceptable specs"
+L05,B07XJ7PXT4,1,"Chromebook, limited storage"
+L05,B01MS79M6Y,0,Insufficient RAM/storage for school
+L05,B07GLV1VC7,2,"Chromebook, budget-friendly"
+L05,B07FPB9SB1,1,"Chromebook, low storage"
+L05,B08CSHM6L3,1,"Chromebook, low storage"
+L05,B096JQY4YR,1,"Chromebook, low storage"
+L05,B08HYX7RXX,1,"Chromebook, low storage and higher price"

@@ -6,7 +6,7 @@ Keys go in a .env file in the project folder (never commit it):
     GEMINI_API_KEY=AIza...
 Optional model overrides:
     GROQ_MODEL=openai/gpt-oss-120b
-    GEMINI_MODEL=gemini-flash-latest
+    GEMINI_MODEL=gemini-3.5-flash-lite   (gemini-flash-latest timed out in Nov 2026)
 
 Reliability (free tiers rate-limit and have bad minutes):
 - `deadline` caps the total time across providers and retries, so an interactive request never hangs.
@@ -47,7 +47,7 @@ _load_env()
 PROVIDERS = [
     {"name": "groq", "key": "GROQ_API_KEY", "model": os.environ.get("GROQ_MODEL", "openai/gpt-oss-120b"),
      "url": "https://api.groq.com/openai/v1/chat/completions"},
-    {"name": "gemini", "key": "GEMINI_API_KEY", "model": os.environ.get("GEMINI_MODEL", "gemini-flash-latest"),
+    {"name": "gemini", "key": "GEMINI_API_KEY", "model": os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite"),
      "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"},
 ]
 # Published list prices per million tokens (input, output), used only to show what a call WOULD cost on a
