@@ -565,9 +565,9 @@ def assistant_chat(req: ChatV2, request: Request):
     if out["clarify"]:
         rows.append((now, req.session_id, ranker, "clarify", msg[:300], cat, "", None))
     if out["guard"]:
-        rows.append((now, req.session_id, ranker, "guard_triggered", msg[:300], cat, "", None))
+        rows.append((now, req.session_id, ranker, "guard_triggered", msg[:300], cat, "", None, "; ".join(out["guard_problems"])[:500]))
     if out["fallback_reason"]:
-        rows.append((now, req.session_id, ranker, "llm_fallback", msg[:300], cat, "", None))
+        rows.append((now, req.session_id, ranker, "llm_fallback", msg[:300], cat, "", None, out["fallback_reason"][:500]))
     if out["results"] is not None:
         rows += [(now, req.session_id, ranker, "impression", msg[:300], cat, p["id"], p["position"]) for p in pay["products"]]
     CTX["log_events"](rows)

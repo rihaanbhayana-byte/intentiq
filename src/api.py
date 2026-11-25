@@ -78,16 +78,20 @@ def db():
     con.execute(
         """CREATE TABLE IF NOT EXISTS events (
         id INTEGER PRIMARY KEY AUTOINCREMENT, ts REAL, session_id TEXT, ranker TEXT, event TEXT,
-        query TEXT, category TEXT, product_id TEXT, position INTEGER)"""
+        query TEXT, category TEXT, product_id TEXT, position INTEGER, detail TEXT)"""
     )
+    if "detail" not in {r[1] for r in con.execute("PRAGMA table_info(events)")}:  # migrate older event logs
+        con.execute("ALTER TABLE events ADD COLUMN detail TEXT")
     return con
 
 
 def log_events(rows):
+    """Rows are (ts, session_id, ranker, event, query, category, product_id, position[, detail])."""
+    rows = [tuple(r) + (None,) * (9 - len(r)) for r in rows]
     con = db()
     con.executemany(
-        "INSERT INTO events (ts, session_id, ranker, event, query, category, product_id, position) "
-        "VALUES (?,?,?,?,?,?,?,?)",
+        "INSERT INTO events (ts, session_id, ranker, event, query, category, product_id, position, detail) "
+        "VALUES (?,?,?,?,?,?,?,?,?)",
         rows,
     )
     con.commit()
@@ -229,9 +233,9 @@ def chat(req: ChatReq, request: Request):
     if out["clarify"]:
         rows.append((now, sid, ranker, "clarify", msg[:300], cat, "", None))
     if out["guard"]:
-        rows.append((now, sid, ranker, "guard_triggered", msg[:300], cat, "", None))
+        rows.append((now, sid, ranker, "guard_triggered", msg[:300], cat, "", None, "; ".join(out["guard_problems"])[:500]))
     if out["fallback_reason"]:
-        rows.append((now, sid, ranker, "llm_fallback", msg[:300], cat, "", None))
+        rows.append((now, sid, ranker, "llm_fallback", msg[:300], cat, "", None, out["fallback_reason"][:500]))
     for pos, c in enumerate(cards, 1):
         rows.append((now, sid, ranker, "impression", msg[:300], cat, c["product_id"], pos))
     log_events(rows)

@@ -308,13 +308,41 @@ def trace(req: TraceReq, sess=analyst):
 
 
 # ---------- 6. Agent Monitoring ----------
+def reason_kind(detail):
+    """Group raw provider errors into a few readable causes."""
+    d = (detail or "").lower()
+    if "no api key" in d:
+        return "No API key configured"
+    if "429" in d or "rate-limit" in d or "rate limit" in d:
+        return "Rate limited"
+    if "tool call validation" in d or "did not match schema" in d:
+        return "Tool-call schema rejected"
+    if "timeout" in d or "timed out" in d:
+        return "Timed out"
+    if "http 5" in d or "unavailable" in d:
+        return "Provider unavailable (5xx)"
+    if "agent error" in d:
+        return "Agent error"
+    return "Other"
+
+
+def fallback_reason_counts(details):
+    out = {}
+    for d in details:
+        k = reason_kind(d)
+        out[k] = out.get(k, 0) + 1
+    return [{"reason": k, "count": v} for k, v in sorted(out.items(), key=lambda x: -x[1])]
+
+
+
 @router.get("/admin/api/agent")
 def agent_monitor(days: int = 7, sess=analyst):
     since = _since(days)
     ev = dict(_events("SELECT event, COUNT(*) FROM events WHERE ts >= ? AND (event LIKE 'chat_%' OR event IN ('clarify','guard_triggered','llm_fallback')) GROUP BY event", (since,)))
     turns = sum(v for k, v in ev.items() if k.startswith("chat_"))
-    recent = _events("""SELECT ts, session_id, event, query, category FROM events WHERE ts >= ? AND
+    recent = _events("""SELECT ts, session_id, event, query, category, detail FROM events WHERE ts >= ? AND
                         (event LIKE 'chat_%' OR event IN ('guard_triggered','llm_fallback')) ORDER BY id DESC LIMIT 60""", (since,))
+    reasons = _events("""SELECT detail FROM events WHERE ts >= ? AND event = 'llm_fallback' AND detail IS NOT NULL""", (since,))
     rate = lambda k: round(ev.get(k, 0) / turns, 4) if turns else None  # noqa: E731
     return {
         "days": days, "turns": turns,
@@ -323,11 +351,12 @@ def agent_monitor(days: int = 7, sess=analyst):
         "llm_enabled": security.get_flag("assistant_llm_enabled"),
         "providers": [{"name": p["name"], "model": p["model"], "configured": bool(os.environ.get(p["key"]))} for p in llm.PROVIDERS],
         "llm_calls_since_start": dict(llm.STATS),
-        "recent": [{"ts": t, "session": s[:8], "event": e, "message": q, "category": c} for t, s, e, q, c in recent],
+        "recent": [{"ts": t, "session": s[:8], "event": e, "message": q, "category": c, "detail": d} for t, s, e, q, c, d in recent],
+        "fallback_reasons": fallback_reason_counts([r[0] for r in reasons]),
         "tests": _d().insights_summary().get("agent"),
         "modes_help": {"llm": "answered by the LLM with tool calls", "rules": "rule-based fallback (no LLM)",
                        "results": "answered from the products already on screen, no new search"},
-        "not_tracked": ["per-tool latency", "full tool-call trace per turn"],
+        "not_tracked": ["per-tool latency"],
     }
 
 

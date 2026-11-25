@@ -66,11 +66,34 @@ TOOLS = [
         "parameters": {"type": "object", "properties": {"question": {"type": "string"}}, "required": ["question"]}}},
 ]
 
+def _nullable(tools):
+    """Let optional tool parameters be null. Models often send null for fields they don't use, and Groq rejects
+    the whole call (HTTP 400 'tool call validation failed') if the schema says 'number'. Nulls are dropped in code."""
+    for t in tools:
+        params = t["function"]["parameters"]
+        req = set(params.get("required", []))
+        for name, spec in params["properties"].items():
+            if name not in req and isinstance(spec.get("type"), str):
+                spec["type"] = [spec["type"], "null"]
+    return tools
+
+
+TOOLS = _nullable(TOOLS)
+
+
+def clean_args(args):
+    """Drop null / empty optional arguments so they never reach the search code."""
+    if not isinstance(args, dict):
+        return {}
+    return {k: v for k, v in args.items() if v is not None and v != "" and v != []}
+
+
 SYSTEM = """You are IntentIQ, a shopping assistant for laptops and headphones.
 Rules:
 - The catalog has only laptops and headphones. Prices are from a 2023 Amazon dataset, not live prices.
 - If you can't tell the category or the request is too vague to search, call ask_user with ONE short question.
   Don't ask more than one question in a row: if they've already answered one, search with your best reading.
+- Only fill tool parameters the user's needs actually imply; leave the others out.
 - Before recommending anything, call search_products. When the user changes or adds anything ("cheaper",
   "lighter", "no HP", "actually for gaming"), call search_products again with the full combined request
   and updated filters. Keep earlier requirements unless the user drops them.
@@ -234,7 +257,7 @@ class Agent:
             for c in calls:
                 name = c["function"]["name"]
                 try:
-                    args = json.loads(c["function"].get("arguments") or "{}")
+                    args = clean_args(json.loads(c["function"].get("arguments") or "{}"))
                 except json.JSONDecodeError:
                     args = {}
                 res["tools"].append(name)

@@ -91,7 +91,7 @@ def judge(args):
         msg = [{"role": "user", "content": PROMPT.format(query=case["query"], category=case["category"], products=lines)}]
         for attempt in range(4):
             try:
-                reply, who = llm.chat(msg, temperature=0, timeout=90)
+                reply, who = llm.chat(msg, temperature=0, timeout=90, retries=3, cache=True, purpose="judge")
                 grades = parse(reply.get("content"), len(items))
                 break
             except (llm.LLMUnavailable, ValueError, json.JSONDecodeError) as e:

@@ -276,8 +276,10 @@ async function agent(c) {
       card("LLM providers", "Keys stay on the server in .env; only whether one is set is shown.",
         table(["Provider", "Model", "Key"], d.providers.map((p) => [p.name, p.model, el("span", { class: `pill ${p.configured ? "good" : ""}` }, p.configured ? "set" : "not set")])),
         el("p", { class: "sub" }, `Since the server started: ${num(d.llm_calls_since_start.calls)} calls, ${num(d.llm_calls_since_start.errors)} errors, ${num(d.llm_calls_since_start.rate_limited)} rate-limited.`))),
+    card("Why the assistant fell back to rules", "Provider errors grouped by cause. Raw error text is in the Detail column below.",
+      (d.fallback_reasons || []).length ? barList(d.fallback_reasons.map((x) => ({ label: x.reason, value: x.count })), { max: Math.max(...d.fallback_reasons.map((x) => x.count)), fmt: num, best: null }) : el("p", { class: "empty" }, "No fallbacks with a recorded reason in this period.")),
     card("Recent turns", "Newest first. Shopper messages are truncated to 300 characters when logged.",
-      table(["Time", "Session", "Handled by", "Message", "Category"], d.recent.map((r) => [when(r.ts), el("code", {}, r.session), el("span", { class: `pill ${r.event === "guard_triggered" ? "bad" : r.event === "llm_fallback" ? "warn" : r.event === "chat_llm" ? "accent" : ""}` }, r.event.replace("chat_", "")), r.message, r.category || "—"]))),
+      table(["Time", "Session", "Handled by", "Message", "Category", "Detail"], d.recent.map((r) => [when(r.ts), el("code", {}, r.session), el("span", { class: `pill ${r.event === "guard_triggered" ? "bad" : r.event === "llm_fallback" ? "warn" : r.event === "chat_llm" ? "accent" : ""}` }, r.event.replace("chat_", "")), r.message, r.category || "—", r.detail ? el("code", {}, r.detail.slice(0, 160)) : "—"]))),
     agentTests(d.tests),
     el("p", { class: "sub" }, `Not tracked yet: ${d.not_tracked.join(", ")} (planned with the tool-based agent).`));
 }
