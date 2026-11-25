@@ -1,0 +1,5 @@
+# Offline image pipeline only (src/cutouts.py) and design screenshots (tools/screenshots.py). Not needed to run the app.
+rembg[cpu]==2.0.88
+pillow
+scipy
+playwright

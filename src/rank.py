@@ -51,6 +51,20 @@ def mismatch(title, query):
     return 1.0, None
 
 
+def heavy_penalty(r, priorities, cat, source="stated"):
+    """(multiplier, note) when the shopper wants something light to carry and this laptop is heavy.
+    Portability is only one averaged part of priority fit (15% of the score), so on its own a 5 lb laptop could
+    still rank 4th for 'on flights'. Above 4 lb the score is scaled down: up to -50% if the shopper said 'light',
+    -40% if we inferred it (e.g. from 'flights'). 4.5 lb -> about -15%, 5.1 lb -> about -30%."""
+    if cat != "laptops" or "portability" not in priorities:
+        return None
+    wt = num(r.get("weight_lb"))
+    if wt is None or wt <= 4.0:
+        return None
+    cap = 0.5 if source == "stated" else 0.4
+    return 1 - cap * clip01((wt - 4.0) / 1.5), f"heavy at {wt:g} lb"
+
+
 def cpu_tier(r):
     """(score 0-1, label) from the processor field, else the title. (None, None) if unknown."""
     for text in (str(r.get("processor") or ""), str(r.get("title") or "")):
@@ -297,6 +311,10 @@ def rank(cand, intent, cat, prior_mean, ranker="A", k=8, brand_cap=3):
         title = re.sub(r"[\s-]", "", str(r["title"]).lower())
         exact = bool(terms) and all(t.replace("-", "") in title for t in terms)
         mult, mis = mismatch(str(r["title"]), intent.get("text", ""))
+        heavy = heavy_penalty(r, pri, cat, (intent.get("needs_source") or {}).get("portability", "stated"))
+        if heavy:
+            mult *= heavy[0]
+            mis = mis or heavy[1]
         finals.append((score + (0.25 if exact else 0.0)) * mult)  # Step 8 exact-model boost; mismatch penalty
         parts.append({**{c: (None if x is None else round(float(x), 4)) for c, x in comps.items()},  # kept for the UI
                       "weights": {c: w[c] for c in comps}, "exact_model": exact, "penalty": mis})
