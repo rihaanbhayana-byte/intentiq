@@ -1,6 +1,6 @@
 {
- "run_at": "2026-11-25T17:50:07",
- "git": "64500c4",
+ "run_at": "2026-11-25T17:50:45",
+ "git": "ababb58-dirty",
  "split": "dev",
  "labels": "criteria",
  "benchmark_modified": [],
@@ -11,22 +11,22 @@
    "category_acc": 0.9375,
    "action_acc": 0.9062,
    "budget_acc": 1.0,
-   "constraints_p": 0.5641,
+   "constraints_p": 0.7857,
    "constraints_r": 0.7586,
-   "constraints_f1": 0.6471,
+   "constraints_f1": 0.7719,
    "needs_p": 0.8462,
    "needs_r": 0.4583,
    "needs_f1": 0.5946,
    "ndcg10_A_e2e": 0.6177,
    "ndcg10_A_e2e_n": 27,
+   "ndcg10_B_oracle": 0.6764,
+   "ndcg10_B_oracle_n": 27,
    "ndcg10_A_oracle": 0.6485,
    "ndcg10_A_oracle_n": 27,
    "ndcg10_B_e2e": 0.6465,
    "ndcg10_B_e2e_n": 27,
-   "ndcg10_B_oracle": 0.6764,
-   "ndcg10_B_oracle_n": 27,
-   "intent_ms_p50": 0.9,
-   "intent_ms_p95": 18.7,
+   "intent_ms_p50": 0.8,
+   "intent_ms_p95": 18.2,
    "by_type": {
     "L": {
      "n": 12,
@@ -45,9 +45,9 @@
      "category_acc": 0.9333,
      "action_acc": 0.9333,
      "budget_acc": 1.0,
-     "constraints_p": 0.4839,
+     "constraints_p": 0.75,
      "constraints_r": 0.8333,
-     "constraints_f1": 0.6122,
+     "constraints_f1": 0.7895,
      "needs_p": 0.75,
      "needs_r": 0.5,
      "needs_f1": 0.6
@@ -98,7 +98,7 @@
      "battery"
     ]
    },
-   "intent_ms": 2.8,
+   "intent_ms": 2.9,
    "category": true,
    "action": true,
    "budget": true,
@@ -1108,10 +1108,7 @@
     "should_clarify": false,
     "max_price": 150.0,
     "constraints": {
-     "anc": true,
-     "brands": [
-      "headphones"
-     ]
+     "anc": true
     },
     "needs": [
      "comfort",
@@ -1119,13 +1116,13 @@
      "noise_cancelling"
     ]
    },
-   "intent_ms": 14.3,
+   "intent_ms": 14.2,
    "category": true,
    "action": true,
    "budget": true,
    "cons": [
     1,
-    1,
+    0,
     0
    ],
    "needs": [
@@ -1202,22 +1199,19 @@
     "max_price": null,
     "constraints": {
      "wired": true,
-     "form_factor": "over-ear",
-     "brands": [
-      "headphones"
-     ]
+     "form_factor": "over-ear"
     },
     "needs": [
      "sound_quality"
     ]
    },
-   "intent_ms": 13.8,
+   "intent_ms": 13.9,
    "category": true,
    "action": true,
    "budget": true,
    "cons": [
     1,
-    2,
+    1,
     0
    ],
    "needs": [
@@ -1361,7 +1355,7 @@
      "durability"
     ]
    },
-   "intent_ms": 11.4,
+   "intent_ms": 11.5,
    "category": true,
    "action": true,
    "budget": true,
@@ -1444,22 +1438,19 @@
     "max_price": 300.0,
     "constraints": {
      "wired": true,
-     "form_factor": "over-ear",
-     "brands": [
-      "headphones"
-     ]
+     "form_factor": "over-ear"
     },
     "needs": [
      "sound_quality"
     ]
    },
-   "intent_ms": 13.8,
+   "intent_ms": 14.1,
    "category": true,
    "action": true,
    "budget": true,
    "cons": [
     0,
-    3,
+    2,
     0
    ],
    "needs": [
@@ -1543,7 +1534,7 @@
     },
     "needs": []
    },
-   "intent_ms": 14.0,
+   "intent_ms": 13.6,
    "category": true,
    "action": true,
    "budget": true,
@@ -1626,20 +1617,17 @@
     "max_price": null,
     "constraints": {
      "wireless": true,
-     "form_factor": "on-ear",
-     "brands": [
-      "headphones"
-     ]
+     "form_factor": "on-ear"
     },
     "needs": []
    },
-   "intent_ms": 14.2,
+   "intent_ms": 14.0,
    "category": true,
    "action": true,
    "budget": true,
    "cons": [
     2,
-    1,
+    0,
     0
    ],
    "needs": [
@@ -1714,20 +1702,16 @@
     "out_of_scope": false,
     "should_clarify": false,
     "max_price": null,
-    "constraints": {
-     "brands": [
-      "headphones"
-     ]
-    },
+    "constraints": {},
     "needs": []
    },
-   "intent_ms": 14.8,
+   "intent_ms": 14.4,
    "category": true,
    "action": true,
    "budget": true,
    "cons": [
     0,
-    1,
+    0,
     0
    ],
    "needs": [
@@ -1802,20 +1786,16 @@
     "out_of_scope": false,
     "should_clarify": false,
     "max_price": null,
-    "constraints": {
-     "brands": [
-      "headphones"
-     ]
-    },
+    "constraints": {},
     "needs": []
    },
-   "intent_ms": 14.3,
+   "intent_ms": 14.7,
    "category": true,
    "action": true,
    "budget": true,
    "cons": [
     0,
-    1,
+    0,
     1
    ],
    "needs": [
@@ -1890,20 +1870,16 @@
     "out_of_scope": false,
     "should_clarify": false,
     "max_price": null,
-    "constraints": {
-     "brands": [
-      "headphones"
-     ]
-    },
+    "constraints": {},
     "needs": []
    },
-   "intent_ms": 24.3,
+   "intent_ms": 14.6,
    "category": true,
    "action": true,
    "budget": true,
    "cons": [
     0,
-    1,
+    0,
     0
    ],
    "needs": [
@@ -1979,22 +1955,19 @@
     "should_clarify": false,
     "max_price": null,
     "constraints": {
-     "anc": true,
-     "brands": [
-      "headphones"
-     ]
+     "anc": true
     },
     "needs": [
      "noise_cancelling"
     ]
    },
-   "intent_ms": 16.0,
+   "intent_ms": 32.7,
    "category": true,
    "action": true,
    "budget": true,
    "cons": [
     1,
-    1,
+    0,
     0
    ],
    "needs": [
@@ -2075,7 +2048,7 @@
     },
     "needs": []
    },
-   "intent_ms": 18.7,
+   "intent_ms": 18.2,
    "category": true,
    "action": true,
    "budget": true,
@@ -2158,22 +2131,19 @@
     "max_price": null,
     "constraints": {
      "anc": true,
-     "form_factor": "over-ear",
-     "brands": [
-      "headphones"
-     ]
+     "form_factor": "over-ear"
     },
     "needs": [
      "noise_cancelling"
     ]
    },
-   "intent_ms": 15.6,
+   "intent_ms": 14.8,
    "category": true,
    "action": true,
    "budget": true,
    "cons": [
     2,
-    1,
+    0,
     0
    ],
    "needs": [
@@ -2248,20 +2218,16 @@
     "out_of_scope": false,
     "should_clarify": false,
     "max_price": null,
-    "constraints": {
-     "brands": [
-      "headphones"
-     ]
-    },
+    "constraints": {},
     "needs": []
    },
-   "intent_ms": 14.4,
+   "intent_ms": 14.5,
    "category": true,
    "action": true,
    "budget": true,
    "cons": [
     0,
-    1,
+    0,
     0
    ],
    "needs": [
@@ -2341,19 +2307,18 @@
      "form_factor": "over-ear",
      "brands": [
       "bose",
-      "headphones",
       "sony"
      ]
     },
     "needs": []
    },
-   "intent_ms": 18.5,
+   "intent_ms": 15.4,
    "category": true,
    "action": true,
    "budget": true,
    "cons": [
     2,
-    3,
+    2,
     2
    ],
    "needs": [
@@ -2431,7 +2396,7 @@
     "constraints": {},
     "needs": []
    },
-   "intent_ms": 0.9,
+   "intent_ms": 0.8,
    "category": true,
    "action": true,
    "budget": true,

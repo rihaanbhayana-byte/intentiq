@@ -1,6 +1,6 @@
 {
- "run_at": "2026-11-25T17:50:00",
- "git": "64500c4",
+ "run_at": "2026-11-25T17:50:38",
+ "git": "ababb58-dirty",
  "split": "test",
  "labels": "criteria",
  "benchmark_modified": [],
@@ -13,22 +13,22 @@
    "category_acc": 0.7727,
    "action_acc": 0.6818,
    "budget_acc": 0.9773,
-   "constraints_p": 0.4507,
+   "constraints_p": 0.5517,
    "constraints_r": 0.5714,
-   "constraints_f1": 0.5039,
+   "constraints_f1": 0.5614,
    "needs_p": 0.8,
    "needs_r": 0.4651,
    "needs_f1": 0.5882,
    "ndcg10_A_e2e": 0.4958,
    "ndcg10_A_e2e_n": 77,
-   "ndcg10_B_oracle": 0.6647,
-   "ndcg10_B_oracle_n": 77,
    "ndcg10_A_oracle": 0.6612,
    "ndcg10_A_oracle_n": 77,
    "ndcg10_B_e2e": 0.5048,
    "ndcg10_B_e2e_n": 77,
+   "ndcg10_B_oracle": 0.6647,
+   "ndcg10_B_oracle_n": 77,
    "intent_ms_p50": 0.2,
-   "intent_ms_p95": 14.7,
+   "intent_ms_p95": 14.3,
    "by_type": {
     "L": {
      "n": 38,
@@ -47,9 +47,9 @@
      "category_acc": 0.7429,
      "action_acc": 0.7429,
      "budget_acc": 0.9714,
-     "constraints_p": 0.4872,
+     "constraints_p": 0.7308,
      "constraints_r": 0.5938,
-     "constraints_f1": 0.5352,
+     "constraints_f1": 0.6552,
      "needs_p": 0.7586,
      "needs_r": 0.6875,
      "needs_f1": 0.7213
@@ -99,7 +99,7 @@
      "performance"
     ]
    },
-   "intent_ms": 3.0,
+   "intent_ms": 3.4,
    "category": true,
    "action": true,
    "budget": true,
@@ -275,7 +275,7 @@
     },
     "needs": []
    },
-   "intent_ms": 0.2,
+   "intent_ms": 0.3,
    "category": true,
    "action": true,
    "budget": true,
@@ -1444,7 +1444,7 @@
     },
     "needs": []
    },
-   "intent_ms": 0.1,
+   "intent_ms": 0.2,
    "category": true,
    "action": true,
    "budget": true,
@@ -2293,7 +2293,7 @@
      "performance"
     ]
    },
-   "intent_ms": 0.1,
+   "intent_ms": 0.2,
    "category": true,
    "action": true,
    "budget": true,
@@ -2636,7 +2636,7 @@
      "battery"
     ]
    },
-   "intent_ms": 0.2,
+   "intent_ms": 0.6,
    "category": true,
    "action": true,
    "budget": true,
@@ -3270,10 +3270,7 @@
     "should_clarify": false,
     "max_price": null,
     "constraints": {
-     "anc": true,
-     "brands": [
-      "headphones"
-     ]
+     "anc": true
     },
     "needs": [
      "comfort",
@@ -3286,7 +3283,7 @@
    "budget": true,
    "cons": [
     0,
-    2,
+    1,
     0
    ],
    "needs": [
@@ -3369,7 +3366,7 @@
      "durability"
     ]
    },
-   "intent_ms": 14.1,
+   "intent_ms": 14.2,
    "category": true,
    "action": true,
    "budget": true,
@@ -3453,7 +3450,7 @@
     "constraints": {},
     "needs": []
    },
-   "intent_ms": 0.7,
+   "intent_ms": 0.8,
    "category": false,
    "action": false,
    "budget": true,
@@ -3519,7 +3516,7 @@
     },
     "needs": []
    },
-   "intent_ms": 12.0,
+   "intent_ms": 12.2,
    "category": true,
    "action": true,
    "budget": true,
@@ -3606,7 +3603,7 @@
      "comfort"
     ]
    },
-   "intent_ms": 13.9,
+   "intent_ms": 13.8,
    "category": true,
    "action": true,
    "budget": true,
@@ -3694,7 +3691,7 @@
      "bass"
     ]
    },
-   "intent_ms": 14.0,
+   "intent_ms": 13.7,
    "category": true,
    "action": true,
    "budget": true,
@@ -3775,20 +3772,16 @@
     "out_of_scope": false,
     "should_clarify": false,
     "max_price": null,
-    "constraints": {
-     "brands": [
-      "headphones"
-     ]
-    },
+    "constraints": {},
     "needs": []
    },
-   "intent_ms": 14.2,
+   "intent_ms": 14.3,
    "category": true,
    "action": true,
    "budget": true,
    "cons": [
     0,
-    1,
+    0,
     0
    ],
    "needs": [
@@ -3865,22 +3858,19 @@
     "max_price": null,
     "constraints": {
      "wireless": true,
-     "form_factor": "over-ear",
-     "brands": [
-      "headphones"
-     ]
+     "form_factor": "over-ear"
     },
     "needs": [
      "battery"
     ]
    },
-   "intent_ms": 14.4,
+   "intent_ms": 15.1,
    "category": true,
    "action": true,
    "budget": true,
    "cons": [
     2,
-    1,
+    0,
     0
    ],
    "needs": [
@@ -3961,7 +3951,7 @@
      "comfort"
     ]
    },
-   "intent_ms": 15.2,
+   "intent_ms": 14.1,
    "category": true,
    "action": true,
    "budget": true,
@@ -4112,7 +4102,7 @@
      "microphone"
     ]
    },
-   "intent_ms": 13.3,
+   "intent_ms": 12.2,
    "category": true,
    "action": true,
    "budget": true,
@@ -4193,23 +4183,19 @@
     "out_of_scope": false,
     "should_clarify": false,
     "max_price": null,
-    "constraints": {
-     "brands": [
-      "headphones"
-     ]
-    },
+    "constraints": {},
     "needs": [
      "microphone",
      "comfort"
     ]
    },
-   "intent_ms": 15.1,
+   "intent_ms": 14.8,
    "category": true,
    "action": true,
    "budget": true,
    "cons": [
     0,
-    1,
+    0,
     0
    ],
    "needs": [
@@ -4292,7 +4278,7 @@
      "noise_cancelling"
     ]
    },
-   "intent_ms": 14.8,
+   "intent_ms": 15.2,
    "category": true,
    "action": true,
    "budget": true,
@@ -4376,7 +4362,7 @@
     "constraints": {},
     "needs": []
    },
-   "intent_ms": 0.8,
+   "intent_ms": 0.9,
    "category": false,
    "action": false,
    "budget": true,
@@ -4436,20 +4422,17 @@
     "should_clarify": false,
     "max_price": null,
     "constraints": {
-     "wireless": true,
-     "brands": [
-      "headphones"
-     ]
+     "wireless": true
     },
     "needs": []
    },
-   "intent_ms": 12.0,
+   "intent_ms": 13.0,
    "category": true,
    "action": true,
    "budget": true,
    "cons": [
     1,
-    1,
+    0,
     0
    ],
    "needs": [
@@ -4525,23 +4508,20 @@
     "should_clarify": false,
     "max_price": 80.0,
     "constraints": {
-     "anc": true,
-     "brands": [
-      "headphones"
-     ]
+     "anc": true
     },
     "needs": [
      "comfort",
      "battery"
     ]
    },
-   "intent_ms": 13.8,
+   "intent_ms": 13.9,
    "category": true,
    "action": true,
    "budget": true,
    "cons": [
     0,
-    2,
+    1,
     0
    ],
    "needs": [
@@ -4705,22 +4685,19 @@
     "max_price": null,
     "constraints": {
      "wireless": true,
-     "form_factor": "in-ear",
-     "brands": [
-      "headphones"
-     ]
+     "form_factor": "in-ear"
     },
     "needs": [
      "durability"
     ]
    },
-   "intent_ms": 14.1,
+   "intent_ms": 14.3,
    "category": true,
    "action": true,
    "budget": true,
    "cons": [
     0,
-    3,
+    2,
     0
    ],
    "needs": [
@@ -4798,7 +4775,7 @@
     "constraints": {},
     "needs": []
    },
-   "intent_ms": 0.7,
+   "intent_ms": 0.8,
    "category": false,
    "action": false,
    "budget": true,
@@ -4857,7 +4834,7 @@
     },
     "needs": []
    },
-   "intent_ms": 12.1,
+   "intent_ms": 11.5,
    "category": true,
    "action": true,
    "budget": true,
@@ -4941,7 +4918,7 @@
     "constraints": {},
     "needs": []
    },
-   "intent_ms": 0.9,
+   "intent_ms": 0.8,
    "category": false,
    "action": false,
    "budget": true,
@@ -5008,7 +4985,7 @@
      "comfort"
     ]
    },
-   "intent_ms": 12.3,
+   "intent_ms": 11.9,
    "category": true,
    "action": true,
    "budget": true,
@@ -5090,22 +5067,19 @@
     "should_clarify": false,
     "max_price": null,
     "constraints": {
-     "anc": true,
-     "brands": [
-      "headphones"
-     ]
+     "anc": true
     },
     "needs": [
      "noise_cancelling"
     ]
    },
-   "intent_ms": 15.4,
+   "intent_ms": 14.4,
    "category": true,
    "action": true,
    "budget": true,
    "cons": [
     0,
-    2,
+    1,
     1
    ],
    "needs": [
@@ -5242,20 +5216,16 @@
     "out_of_scope": false,
     "should_clarify": false,
     "max_price": 25.0,
-    "constraints": {
-     "brands": [
-      "headphones"
-     ]
-    },
+    "constraints": {},
     "needs": []
    },
-   "intent_ms": 12.1,
+   "intent_ms": 11.9,
    "category": true,
    "action": true,
    "budget": true,
    "cons": [
     0,
-    1,
+    0,
     0
    ],
    "needs": [
@@ -5337,7 +5307,7 @@
      "battery"
     ]
    },
-   "intent_ms": 14.4,
+   "intent_ms": 14.0,
    "category": true,
    "action": true,
    "budget": true,
@@ -5418,20 +5388,16 @@
     "out_of_scope": false,
     "should_clarify": false,
     "max_price": null,
-    "constraints": {
-     "brands": [
-      "headphones"
-     ]
-    },
+    "constraints": {},
     "needs": []
    },
-   "intent_ms": 14.5,
+   "intent_ms": 14.1,
    "category": true,
    "action": true,
    "budget": true,
    "cons": [
     0,
-    1,
+    0,
     0
    ],
    "needs": [
@@ -5514,7 +5480,7 @@
      "durability"
     ]
    },
-   "intent_ms": 14.7,
+   "intent_ms": 13.8,
    "category": true,
    "action": true,
    "budget": true,
@@ -5595,22 +5561,18 @@
     "out_of_scope": false,
     "should_clarify": false,
     "max_price": null,
-    "constraints": {
-     "brands": [
-      "headphones"
-     ]
-    },
+    "constraints": {},
     "needs": [
      "bass"
     ]
    },
-   "intent_ms": 14.4,
+   "intent_ms": 14.0,
    "category": true,
    "action": true,
    "budget": true,
    "cons": [
     0,
-    1,
+    0,
     0
    ],
    "needs": [
@@ -5810,20 +5772,17 @@
     "should_clarify": false,
     "max_price": null,
     "constraints": {
-     "wireless": true,
-     "brands": [
-      "headphones"
-     ]
+     "wireless": true
     },
     "needs": []
    },
-   "intent_ms": 11.4,
+   "intent_ms": 11.8,
    "category": true,
    "action": true,
    "budget": true,
    "cons": [
     1,
-    1,
+    0,
     1
    ],
    "needs": [
@@ -5908,7 +5867,7 @@
      "noise_cancelling"
     ]
    },
-   "intent_ms": 14.7,
+   "intent_ms": 14.0,
    "category": true,
    "action": true,
    "budget": true,
@@ -5992,7 +5951,7 @@
     "constraints": {},
     "needs": []
    },
-   "intent_ms": 1.0,
+   "intent_ms": 0.8,
    "category": false,
    "action": false,
    "budget": true,
@@ -6051,23 +6010,19 @@
     "out_of_scope": false,
     "should_clarify": false,
     "max_price": null,
-    "constraints": {
-     "brands": [
-      "headphones"
-     ]
-    },
+    "constraints": {},
     "needs": [
      "microphone",
      "comfort"
     ]
    },
-   "intent_ms": 12.8,
+   "intent_ms": 12.7,
    "category": true,
    "action": true,
    "budget": false,
    "cons": [
     0,
-    1,
+    0,
     0
    ],
    "needs": [

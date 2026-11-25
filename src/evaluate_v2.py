@@ -170,7 +170,9 @@ def old_intent(q, brands_by_cat):
     cat = it["category"]
     cons = dict(it["constraints"])
     if cat:
-        b, _ = named(q.lower(), brands_by_cat[cat])
+        from parse import CONFIGS
+        generic = {w for cfg in CONFIGS.values() for w in cfg["keywords"]}  # a "Headphones" brand exists in the data
+        b, _ = named(q.lower(), brands_by_cat[cat] - generic)
         if b:
             cons["brands"] = sorted(b)
     pred = {"category": cat, "out_of_scope": False, "should_clarify": cat is None, "max_price": it["max_price"],
