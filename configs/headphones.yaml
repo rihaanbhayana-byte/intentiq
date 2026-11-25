@@ -1,5 +1,8 @@
 category: headphones
-keywords: [headphone, headphones, earbud, earbuds, earphone, earphones, headset, airpods, noise cancelling, noise canceling]
+label: Headphones
+keywords: [headphone, headphones, earbud, earbuds, earphone, earphones, headset, airpods, noise cancelling, noise canceling, iem, iems]
+# Words that point to this category when no keyword is present ("podcasts on walks" -> headphones).
+implies: [listen, listening, music, podcast, podcasts, audiobook, audiobooks, songs, noisy, block out noise]
 use_cases:
   travel:
     triggers: [flight, flights, flying, airplane, plane, commute, commuting, train, subway, travel]
@@ -23,10 +26,11 @@ use_cases:
     triggers: [sleep, sleeping, bed]
     priorities: [comfort]
 priorities:
-  noise_cancelling: [noise cancelling, noise canceling, noise cancellation, anc, block noise]
+  noise_cancelling: [noise cancelling, noise canceling, noise cancellation, anc, block noise, block out, drown out, noisy]
   battery: [battery, long battery, playtime]
-  comfort: [comfortable, comfort, all day wear]
+  comfort: [comfortable, comfort, all day wear, comfy]
   bass: [bass, bassy]
-  sound_quality: [sound quality, hi-fi, hifi, audiophile, clear sound]
-  microphone: [microphone, mic, clear calls]
-  durability: [waterproof, sweatproof, sweat proof, durable]
+  sound_quality: [sound quality, hi-fi, hifi, audiophile, clear sound, best sounding, great sound, dj, classical]
+  microphone: [microphone, mic, clear calls, call quality]
+  durability: [waterproof, sweatproof, sweat proof, durable, water resistant, swimming]
+  value: [cheap, cheapest, budget, affordable, inexpensive, value]

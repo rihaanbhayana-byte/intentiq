@@ -91,9 +91,21 @@ def check(r, key, want, cat):
     if key == "needs_gpu":
         has = bool(GPU.search(f"{r.get('gpu') or ''} {r.get('title') or ''}"))
         return "Dedicated graphics", "met" if has else "missed", (str(val(r.get("gpu")) or "dedicated GPU") if has else "no dedicated GPU listed")
+    if key == "anc" and want is False:
+        v = _bool(r, "has_anc")
+        return "No noise cancelling", "unknown" if v is None else "missed" if v else "met", "has noise cancelling" if v else "none listed"
     if key == "anc":
         v = _bool(r, "has_anc")
         return "Noise cancelling", "unknown" if v is None else "met" if v else "missed", "listed" if v else "not listed"
+    if key == "os":
+        from rank import os_ok
+        label = {"chromeos": "ChromeOS", "windows": "Windows", "macos": "macOS"}.get(want, str(want))
+        listed = val(r.get("os"))
+        return label, "met" if os_ok(r, want) else ("unknown" if listed is None else "missed"), str(listed or "OS not listed")
+    if key == "brands":
+        from rank import brand_ok
+        names = ", ".join(x.upper() if len(x) <= 3 else x.title() for x in want)
+        return names, "met" if brand_ok(r, want) else "missed", str(r.get("brand") or "brand not listed")
     if key == "wireless":
         v = _bool(r, "is_wireless")
         return "Wireless", "unknown" if v is None else "met" if v else "missed", str(val(r.get("connection")) or "connection not listed")
@@ -110,7 +122,7 @@ def check(r, key, want, cat):
     return key, "unknown", ""
 
 
-ORDER = ["max_price", "min_ram_gb", "min_storage_gb", "needs_gpu", "max_weight_lb", "screen_in",
+ORDER = ["max_price", "brands", "min_ram_gb", "min_storage_gb", "needs_gpu", "max_weight_lb", "screen_in", "os",
          "anc", "wireless", "wired", "form_factor", "exclude_brands"]
 
 
@@ -121,19 +133,22 @@ def report(r, intent, cat):
         wants["max_price"] = float(intent["max_price"])
     if intent.get("exclude_brands"):
         wants["exclude_brands"] = list(intent["exclude_brands"])
+    inferred = set(intent.get("inferred") or [])
     out = []
     for key in sorted(wants, key=lambda k: ORDER.index(k) if k in ORDER else 99):
         want = wants[key]
-        if want in (None, False, [], ""):
+        if want in (None, [], "") or (want is False and key != "anc"):
             continue
         label, status, detail = check(r, key, want, cat)
-        out.append({"key": key, "label": label, "status": status, "detail": detail})
+        out.append({"key": key, "label": label, "status": status, "detail": detail,
+                    "source": "inferred" if key in inferred else "stated"})
     return out
 
 
-def satisfied(rep):
-    """True only if every requirement is met (unknown counts as not met)."""
-    return all(x["status"] == "met" for x in rep)
+def satisfied(rep, source=None):
+    """True only if every requirement is met (unknown counts as not met).
+    source='stated' checks only what the shopper actually asked for."""
+    return all(x["status"] == "met" for x in rep if source is None or x.get("source", "stated") == source)
 
 
 def derived(r):

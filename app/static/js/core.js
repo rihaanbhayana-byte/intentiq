@@ -202,7 +202,7 @@ export function reqBadges(reqs) {
   const sym = { met: "✓", missed: "✕", unknown: "?" };
   const words = { met: "meets", missed: "misses", unknown: "doesn't list" };
   return el("div", { class: "reqs", "aria-label": "Your requirements" }, reqs.map((r) =>
-    el("span", { class: `req ${r.status}`, title: `${r.label}: ${r.detail}` }, el("span", { "aria-hidden": "true" }, sym[r.status]),
+    el("span", { class: `req ${r.status} ${r.source === "inferred" ? "inferred" : ""}`, title: `${r.label}: ${r.detail}${r.source === "inferred" ? " (inferred from your request, not stated)" : ""}` }, el("span", { "aria-hidden": "true" }, sym[r.status]),
       el("span", { class: "sr-only" }, words[r.status] + " "), r.label)));
 }
 export const COMP_LABEL = { relevance: "Search match", spec_fit: "Requirements", priority_fit: "Preferences", quality: "Rating quality", popularity: "Popularity" };
@@ -264,11 +264,12 @@ export function productCard(p, opt = {}) {
 export function spotlightCard(p, opt = {}) {
   const { query = "" } = opt;
   const open = () => openProduct(p.id, query, p);
-  const met = (p.requirements || []).filter((r) => r.status === "met").length, total = (p.requirements || []).length;
+  const stated = (p.requirements || []).filter((r) => r.source !== "inferred");
+  const met = stated.filter((r) => r.status === "met").length, total = stated.length;
   return el("article", { class: "spotlight fade-in", "data-id": p.id },
     el("div", { class: "spot-media media", onclick: open, role: "presentation" }, productImage(p), badgeRow(p)),
     el("div", { class: "spot-body" },
-      el("div", { class: "spot-eyebrow" }, icon("spark", 14), "Top pick for you", total ? el("span", { class: "spot-fit" }, `${met}/${total} requirements met`) : null),
+      el("div", { class: "spot-eyebrow" }, icon("spark", 14), "Top pick for you", total ? el("span", { class: "spot-fit" }, `${met}/${total} of your requirements met`) : null),
       el("div", { class: "brand" }, p.brand || ""),
       el("h2", { class: "spot-title" }, el("button", { class: "title", onclick: open }, p.title)),
       el("div", { class: "price-row" }, el("div", { class: "price big" }, money(p.price), el("small", {}, "2023 price")), ratingLine(p)),

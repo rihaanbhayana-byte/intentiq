@@ -1,9 +1,9 @@
 """Authorization: every admin page and API is protected on the server, roles are enforced, CSRF is required."""
 import pytest
 
-ADMIN_GETS = ["me", "overview", "search-intel", "evaluation", "experiments", "agent", "models", "catalog", "analytics",
+ADMIN_GETS = ["me", "overview", "search-intel", "evaluation", "experiments", "agent", "traces", "models", "catalog", "analytics",
               "health", "audit", "settings"]
-SECTIONS = ["", "/search", "/evaluation", "/experiments", "/queries", "/agent", "/models", "/catalog", "/analytics",
+SECTIONS = ["", "/search", "/evaluation", "/experiments", "/queries", "/agent", "/traces", "/models", "/catalog", "/analytics",
             "/health", "/audit", "/settings"]
 
 

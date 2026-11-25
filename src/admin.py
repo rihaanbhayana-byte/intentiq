@@ -10,6 +10,7 @@ import csv
 import json
 import math
 import os
+import re
 import platform
 import sqlite3
 import time
@@ -23,6 +24,7 @@ from pydantic import BaseModel
 import llm
 import observability
 import security
+import tracing
 from rank import WEIGHTS
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -30,7 +32,7 @@ ADMIN_APP = ROOT / "app" / "admin"
 EVAL = ROOT / "eval"
 router = APIRouter()
 CTX = {}  # setup(): discovery module (for searcher, db, insights helpers)
-SECTIONS = ["overview", "search", "evaluation", "experiments", "queries", "agent", "models", "catalog",
+SECTIONS = ["overview", "search", "evaluation", "experiments", "queries", "agent", "traces", "models", "catalog",
             "analytics", "health", "audit", "settings"]
 LOGIN_FAILS_PER_USER, LOGIN_ATTEMPTS_PER_IP, LOGIN_WINDOW = 5, 20, 900
 analyst, admin_only = Depends(security.require("analyst")), Depends(security.require("admin"))
@@ -358,6 +360,29 @@ def agent_monitor(days: int = 7, sess=analyst):
                        "results": "answered from the products already on screen, no new search"},
         "not_tracked": ["per-tool latency"],
     }
+
+
+# ---------- 6b. Request traces (AI ops) ----------
+@router.get("/admin/api/traces")
+def traces(days: int = 7, kind: str = "", flag: str = "", q: str = "", limit: int = 100, sess=analyst):
+    if kind not in ("", "search", "assistant") or flag not in ("", "low_confidence", "fallback", "unresolved", "out_of_scope", "zero_results", "error"):
+        raise HTTPException(400, "Unknown filter.")
+    since = _since(days)
+    return {"days": days, "summary": tracing.summary(since),
+            "traces": tracing.recent(since, kind or None, flag or None, q or None, limit),
+            "cost_note": "LLM calls run on free tiers, so real cost is $0. cost_usd is what the same tokens would cost "
+                         "at the providers' published paid prices.",
+            "storage": dict(tracing.STATS)}
+
+
+@router.get("/admin/api/traces/{trace_id}")
+def trace_detail(trace_id: str, sess=analyst):
+    if not re.fullmatch(r"[0-9a-f]{16}", trace_id):
+        raise HTTPException(400, "Bad trace id.")
+    t = tracing.get(trace_id)
+    if not t:
+        raise HTTPException(404, "Trace not found.")
+    return t
 
 
 # ---------- 7. Model Registry ----------

@@ -114,27 +114,9 @@ WIRELESS_HINT = ["cordless", "wire-free", "wire free", "no wires", "true wireles
 
 
 def intent_for(text, cat):
-    """Same logic as parse_query, but with the category already decided."""
-    t = text.lower()
-    cfg = CONFIGS[cat]
-    out = {"category": cat, "max_price": parse_price(t), "use_cases": [], "priorities": [], "constraints": {}, "text": t}
-    c = out["constraints"]
-    for name, uc in cfg["use_cases"].items():
-        if any_has(t, uc["triggers"]):
-            out["use_cases"].append(name)
-            add(out["priorities"], uc.get("priorities", []))
-            for k, v in uc.get("requires", {}).items():
-                merge(c, k, v)
-    for name, words in cfg["priorities"].items():
-        if any_has(t, words):
-            add(out["priorities"], [name])
-    if cat == "laptops":
-        explicit_laptop(t, c)
-    else:
-        if any_has(t, WIRELESS_HINT):
-            c["wireless"] = True
-        explicit_headphones(t, c, out["priorities"])
-    return out
+    """Rule-based Intent v2 with the category already decided (the agent's LLM supplies its own filters)."""
+    import intent as intent_v2
+    return intent_v2.extract(text, use_llm=False, category=cat).to_legacy()
 
 
 def _f(x, fmt="{:g}"):
@@ -202,7 +184,9 @@ class Agent:
         excl = sorted({str(b).lower().strip() for b in ov.get("exclude_brands", []) if str(b).strip()})
         intent["exclude_brands"] = excl
 
-        cand = self.s.search(retrieval_query(request), cat, intent["max_price"], k=100, mode="hybrid")
+        import tracing
+        with tracing.span("agent_search", category=cat):
+            cand = self.s.search(retrieval_query(request), cat, intent["max_price"], k=100, mode="hybrid")
         if excl and not cand.empty:
             cand = cand[~cand["brand"].astype(str).str.lower().isin(excl)]
         out = rank(cand, intent, cat, self.cat_mean[cat], ranker, k=8, brand_cap=3) if not cand.empty else cand
@@ -387,6 +371,15 @@ class Agent:
         else:
             request = f"{sess['pending']} {msg}".strip()
             cat = detect_category(request.lower())
+            if cat is None:
+                import intent as intent_v2
+                rx = intent_v2.rules_extract(msg)
+                cat = rx.category if rx.category_source == "inferred" else None  # "podcasts on walks" -> headphones
+            if cat is None and (rx := __import__("intent").rules_extract(msg)).out_of_scope:
+                labels = " and ".join(c.get("label", k.title()) for k, c in CONFIGS.items())
+                res.update(clarify=True, reply=f"IntentIQ doesn't carry {rx.wanted_item or 'that'} yet. It covers {labels.lower()}: "
+                                               "want help with one of those?")
+                return res
             if cat is None:
                 sess["pending"] = request
                 sess["asked"] += 1

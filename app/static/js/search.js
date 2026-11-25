@@ -64,11 +64,21 @@ async function run() {
   } finally { results.setAttribute("aria-busy", "false"); results.classList.remove("loading"); }
 }
 
+let d_last = {};
 function render(d) {
+  d_last = d;
+  if (d.out_of_scope) {
+    intentBox.replaceChildren(); filtersBox.replaceChildren(); resultsHead.replaceChildren();
+    results.replaceChildren(el("div", { class: "state" }, el("h3", {}, "Not something IntentIQ carries yet"),
+      el("p", {}, d.message),
+      el("div", { class: "chips", style: "justify-content:center;margin-top:12px" }, d.categories.map((c) =>
+        el("a", { class: "chip", href: `/search?cat=${c.id}&q=${encodeURIComponent(c.label)}` }, `Browse ${c.label.toLowerCase()}`)))));
+    return;
+  }
   if (d.needs_category) {
     intentBox.replaceChildren(); filtersBox.replaceChildren(); resultsHead.replaceChildren();
     results.replaceChildren(el("div", { class: "state" }, el("h3", {}, "Which kind of product?"),
-      el("p", {}, "I couldn't tell from your search, and I'd rather ask than guess."),
+      el("p", {}, (d.question || "I couldn't tell from your search") + " I'd rather ask than guess."),
       el("div", { class: "chips", style: "justify-content:center;margin-top:12px" }, d.categories.map((c) =>
         el("button", { class: "chip", onclick: () => { state.cat = c.id; run(); } }, c.label))),
       el("p", { style: "margin-top:16px" }, el("a", { href: `/assistant?q=${encodeURIComponent(state.q)}` }, "Or describe it to the assistant →"))));
@@ -106,10 +116,16 @@ function renderIntent(d) {
   const parts = [];
   if (i.use_cases.length) parts.push(`for ${i.use_cases.map((u) => u.replace("_", " ")).join(" and ")}`);
   if (i.max_price) parts.push(`under ${money(i.max_price)}`);
+  const u = d.understanding || {};
+  const conf = u.confidence_label ? el("span", { class: `tag conf ${u.confidence_label}`, title: `Confidence ${Math.round((u.confidence || 0) * 100)}%: how much of your request IntentIQ could act on. Read by ${u.extractor === "llm" ? "the AI model" : "rules"}.` },
+    `${u.confidence_label[0].toUpperCase()}${u.confidence_label.slice(1)} confidence`) : null;
   const sentence = el("p", { class: "understood" }, el("span", { class: "tag ai" }, icon("spark", 12), "Understood"), " ",
-    `${d.category === "laptops" ? "Laptops" : "Headphones"} ${parts.join(", ")}`.trim(),
-    i.constraints && Object.keys(i.constraints).length ? `, which means the requirements below.` : ".");
+    `${u.category_label || d.category} ${parts.join(", ")}`.trim(),
+    i.constraints && Object.keys(i.constraints).length ? `. Solid chips are what you asked for; dashed ones are what we inferred.` : ".", " ", conf);
   const chips = d.chips.map((c) => chipEl(c));
+  for (const w of u.unresolved || []) chips.push(el("span", { class: "chip unresolved", title: "IntentIQ can't filter or score on this. It's still used as search text, but no result is checked against it." },
+    icon("info", 13), `Couldn't use “${w}”`));
+  if (u.corrected && Object.keys(u.corrected).length) chips.push(el("span", { class: "chip soft-note" }, `Read “${Object.keys(u.corrected).join(", ")}” as “${Object.values(u.corrected).join(", ")}”`));
   if (!i.max_price) {
     const inp = el("input", { class: "inline", type: "number", min: "1", step: "50", placeholder: "Budget", "aria-label": "Add a budget in dollars", style: "width:64px;color:var(--ink-2)" });
     inp.addEventListener("change", () => { const n = parseFloat(inp.value); if (n > 0) { state.prefs.set.max_price = n; state.prefs.remove = state.prefs.remove.filter((x) => x !== "max_price"); run(); } });
@@ -130,10 +146,24 @@ function chipEl(c) {
     return el("span", { class: "chip pref" }, "Under $", inp, rm(() => { delete state.prefs.set.max_price; state.prefs.remove.push("max_price"); }));
   }
   if (c.kind === "use_case") return el("span", { class: "chip pref" }, c.label, rm(() => state.prefs.drop_use_cases.push(c.key)));
-  if (c.kind === "requirement") return el("span", { class: "chip pref" }, c.label, rm(() => { delete state.prefs.set[c.key]; state.prefs.remove.push(c.key); }));
-  if (c.kind === "priority") return el("span", { class: "chip pref soft" }, c.label, rm(() => state.prefs.remove.push(c.key)));
+  const why = (k) => ((d_last.understanding || {}).requirements || []).concat((d_last.understanding || {}).needs || []).find((r) => (r.key || r.name) === k);
+  const tip = (k, src) => { const r = why(k); return src === "inferred" ? `Inferred${r && r.because ? ` from “${r.because}”` : ""}. Remove it if it doesn't apply.` : "You asked for this."; };
+  if (c.kind === "requirement") return el("span", { class: `chip pref ${c.source === "inferred" ? "inferred" : ""}`, title: tip(c.key, c.source) }, c.source === "inferred" ? icon("spark", 12) : null, c.label, rm(() => { delete state.prefs.set[c.key]; state.prefs.remove.push(c.key); }));
+  if (c.kind === "priority") return el("span", { class: `chip pref soft ${c.source === "inferred" ? "inferred" : ""}`, title: tip(c.key, c.source) }, c.label, rm(() => state.prefs.remove.push(c.key)));
   if (c.kind === "exclude_brand") return el("span", { class: "chip pref" }, c.label, rm(() => { state.prefs.exclude_brands = state.prefs.exclude_brands.filter((b) => b !== c.key); }));
   return el("span", { class: "chip" }, c.label);
+}
+
+function matchLine(d) {
+  const m = d.match_summary;
+  if (!m || !d.results.length) return "Sorted by how well each one fits your request";
+  const top = `the top ${m.shown}`;
+  const parts = [];
+  if (m.stated_requirements) parts.push(`${m.stated_met} of ${top} meet everything you asked for`);
+  else parts.push(`Ranked on fit to your words; you didn't state hard requirements`);
+  if (m.inferred) parts.push(`${m.all_met} also meet what we inferred`);
+  if (m.unresolved && m.unresolved.length) parts.push(`not checked: ${m.unresolved.map((x) => `“${x}”`).join(", ")}`);
+  return parts.join(" · ");
 }
 
 function renderHead(d) {
@@ -143,7 +173,7 @@ function renderHead(d) {
   const nf = Object.keys(state.filters).length;
   resultsHead.replaceChildren(
     el("div", {}, el("h1", { class: "rh-title" }, `${d.total_matches.toLocaleString()} ${d.category === "laptops" ? "laptops" : "headphones"} ranked for you`),
-      el("p", { class: "sub" }, d.results.length && d.chips.length ? `${d.top10_all_met} of the top ${Math.min(10, d.results.length)} meet everything you asked for` : "Sorted by how well each one fits your request")),
+      el("p", { class: "sub" }, matchLine(d))),
     el("div", { class: "rh-actions" },
       el("button", { class: "btn btn-sm filters-toggle", "aria-controls": "filters", "aria-expanded": "false", onclick: (e) => { const o = filtersBox.classList.toggle("open"); e.currentTarget.setAttribute("aria-expanded", o); } },
         icon("sliders", 15), nf ? `Filters (${nf})` : "Filters"),

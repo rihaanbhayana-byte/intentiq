@@ -192,7 +192,9 @@ def make_systems(names, searcher):
             use_llm = name == "llm"
 
             def run(q, _u=use_llm):
-                it = I.extract(q, use_llm=_u, cache=True)
+                it = I.extract(q, use_llm=_u, cache=True, deadline=60, retries=4)
+                if _u and it.llm_error:
+                    print(f"  LLM fell back to rules for {q!r}: {it.llm_error[:100]}")
                 return it.to_benchmark(), it.to_legacy()
             systems[name] = run
     return systems
@@ -344,7 +346,7 @@ def fn_oracle(name, q, cat):
             _ORACLE_CACHE[key] = intent_for(q, cat)
         else:
             import intent as I
-            _ORACLE_CACHE[key] = I.extract(q, use_llm=name == "llm", category=cat, cache=True).to_legacy()
+            _ORACLE_CACHE[key] = I.extract(q, use_llm=name == "llm", category=cat, cache=True, deadline=60, retries=4).to_legacy()
     return _ORACLE_CACHE[key]
 
 

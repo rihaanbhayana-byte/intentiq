@@ -74,7 +74,11 @@ label.check .count { margin-left: auto; color: var(--faint); font-size: 12px; fo
 .chip { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--surface); font-size: 13px; font-weight: 500; color: var(--ink-2); cursor: pointer; transition: border-color .15s, background .15s; }
 .chip:hover { border-color: var(--accent-line); background: var(--accent-weak); color: var(--accent-ink); text-decoration: none; }
 .chip.pref { background: var(--accent-weak); border-color: var(--accent-line); color: var(--accent-ink); cursor: default; padding-right: 4px; }
-.chip.pref.soft { background: var(--surface); border-style: dashed; color: var(--ink-2); }
+.chip.pref.soft { background: var(--surface); color: var(--ink-2); }
+.chip.pref.inferred { border-style: dashed; background: transparent; }
+.chip.unresolved { border-style: dashed; border-color: var(--warn-line, #e7c48a); background: var(--warn-weak, #fff8eb); color: var(--warn-ink, #8a5a00); cursor: help; }
+.chip.soft-note { cursor: default; color: var(--muted); }
+.tag.conf.high { color: #166534; background: #dcfce7; } .tag.conf.medium { color: #8a5a00; background: #fff4d6; } .tag.conf.low { color: #9f1239; background: #ffe4e6; }
 .chip .x { width: 24px; height: 24px; border-radius: 999px; border: 0; background: transparent; display: grid; place-items: center; cursor: pointer; color: inherit; }
 .chip .x:hover { background: rgba(67,56,202,.12); }
 .chip input.inline { width: 70px; border: 0; background: transparent; font-weight: 600; color: var(--accent-ink); padding: 0; outline: 0; }
@@ -266,3 +270,5 @@ dialog.drawer { overflow-x: hidden; }
 .save.on svg, .save-inline.on svg { fill: currentColor; }
 .nav-count { display: inline-grid; place-items: center; min-width: 18px; height: 18px; margin-left: 6px; padding: 0 5px; border-radius: 99px; background: var(--accent); color: #fff; font-size: 11px; font-weight: 700; vertical-align: 1px; }
 .nav-count[hidden] { display: none; }
+
+.req.inferred { box-shadow: inset 0 0 0 1px currentColor; background: transparent; }

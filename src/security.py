@@ -39,6 +39,7 @@ IDLE_MIN = float(os.environ.get("IQ_SESSION_IDLE_MIN", "60"))
 ROLES = {"admin": 2, "analyst": 1}  # analyst = read-only
 FLAG_DEFAULTS = {
     "assistant_llm_enabled": {"value": True, "type": "bool", "help": "Let the assistant call the LLM. Off = rules only (no AI cost)."},
+    "intent_llm_enabled": {"value": True, "type": "bool", "help": "Read search queries with the LLM (Intent v2). Off = rule-based intent only."},
     "ranker_assignment": {"value": "ab", "type": "choice", "choices": ["ab", "A", "B"],
                           "help": "ab = 50/50 split by session (A/B test). A or B = everyone gets that ranker."},
     "chat_rate_limit_per_min": {"value": 20, "type": "int", "min": 1, "max": 300, "help": "Assistant messages per IP per minute."},

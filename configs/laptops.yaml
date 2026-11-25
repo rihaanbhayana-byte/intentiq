@@ -1,8 +1,11 @@
 category: laptops
+label: Laptops
 keywords: [laptop, laptops, notebook, notebooks, macbook, chromebook, ultrabook, 2-in-1]
+# Words that point to this category when no keyword is present ("editing youtube videos" -> laptops).
+implies: [coding, programming, spreadsheets, spreadsheet, google docs, word processing, video editing, editing videos, homework, browsing the web]
 use_cases:
   student:
-    triggers: [mba, student, school, college, university, classes, coursework]
+    triggers: [mba, student, school, college, university, classes, coursework, grad school]
     requires: {min_ram_gb: 8}
     priorities: [portability, battery]
   video_editing:
@@ -14,18 +17,20 @@ use_cases:
     requires: {min_ram_gb: 16, needs_gpu: true}
     priorities: [performance]
   programming:
-    triggers: [programming, coding, developer, software development, data science, machine learning, computer science]
+    triggers: [programming, coding, developer, software development, data science, machine learning, computer science, compiling]
     requires: {min_ram_gb: 16}
     priorities: [performance]
   office:
     triggers: [office, spreadsheets, excel, productivity, work]
     requires: {min_ram_gb: 8}
   travel:
-    triggers: [travel, traveling, commute, on the go]
+    triggers: [travel, traveling, commute, on the go, flight, flights, flying, plane, airplane, airport]
     priorities: [portability, battery]
 priorities:
   battery: [battery, all day, all-day, lasts all day, long lasting]
-  portability: [lightweight, light weight, ultralight, portable, thin, slim, compact]
-  display: [big screen, large screen, bright screen, good display]
-  performance: [fast, powerful, performance, high performance]
-  value: [cheap, budget, affordable, value]
+  portability: [lightweight, light weight, ultralight, portable, thin, slim, compact, light, thin and light]
+  display: [big screen, large screen, bright screen, good display, great screen, good screen, great display, oled]
+  performance: [fast, powerful, performance, high performance, without lagging, no lag, high-end, high end]
+  value: [cheap, cheapest, budget, affordable, value, inexpensive, nothing fancy, low cost]
+  quiet: [quiet, silent, fanless, noiseless, fan noise, loud fan, jet engine, overheat, overheating]
+  durability: [durable, rugged, tough, sturdy, mil-std, military grade, spill resistant]

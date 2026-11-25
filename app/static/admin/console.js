@@ -5,7 +5,7 @@ import { el, icon, money, COMP_LABEL } from "/static/js/core.js";
 const SECTIONS = [
   ["Monitor", [["overview", "Overview", "chart"], ["health", "System Health", "spark"]]],
   ["Search", [["search", "Search Intelligence", "search"], ["queries", "Query Explorer", "sliders"], ["experiments", "Ranking Experiments", "wave"]]],
-  ["AI", [["evaluation", "AI Evaluation", "check"], ["agent", "Agent Monitoring", "chat"], ["models", "Model Registry", "cpu"]]],
+  ["AI", [["evaluation", "AI Evaluation", "check"], ["agent", "Agent Monitoring", "chat"], ["traces", "Request Traces", "spark"], ["models", "Model Registry", "cpu"]]],
   ["Data", [["catalog", "Catalog Management", "storage"], ["analytics", "User Analytics", "eye"]]],
   ["Admin", [["audit", "Security and Audit Logs", "info", "admin"], ["settings", "Settings", "os"]]],
 ];
@@ -284,6 +284,46 @@ async function agent(c) {
     el("p", { class: "sub" }, `Not tracked yet: ${d.not_tracked.join(", ")} (planned with the tool-based agent).`));
 }
 
+// ---------- 6b. Request traces ----------
+let traceFlag = "", traceKind = "";
+async function traces(c) {
+  const qs = new URLSearchParams({ days, kind: traceKind, flag: traceFlag });
+  const d = await req(`traces?${qs}`);
+  const s = d.summary || {};
+  const sel = (opts, cur, on) => { const e = el("select", { class: "select" }, opts.map(([v, l]) => el("option", { value: v, selected: v === cur ? "" : null }, l))); e.addEventListener("change", () => { on(e.value); show("traces"); }); return e; };
+  const detail = el("div");
+  const open = async (id) => {
+    const t = await req(`traces/${id}`);
+    const it = t.data.intent || {};
+    detail.replaceChildren(card(`Trace ${t.id}`, `${t.kind} · ${when(t.ts)} · ${num(t.total_ms)} ms · ${t.status}`,
+      el("dl", { class: "kv" }, ["Query", t.query, "Extractor", t.extractor || "—", "Confidence", it.confidence ?? "—", "Category", t.category || "—",
+        "Fallback", t.fallback || "—", "Unresolved", (it.unresolved || []).join(", ") || "—"].flatMap((v, i) => i % 2 ? [el("dd", {}, String(v))] : [el("dt", {}, v)])),
+      el("h3", {}, "Requirements"), table(["Key", "Value", "Source", "Because"], (it.requirements || []).map((r) => [r.key, JSON.stringify(r.value), r.source, r.because || "—"]), { empty: "None." }),
+      el("h3", {}, "Spans"), table(["Stage", "Start (ms)", "Duration (ms)"], (t.data.spans || []).map((x) => [x.name, num(x.start_ms), num(x.ms)]), { empty: "None." }),
+      el("h3", {}, "LLM calls"), table(["Provider", "Model", "Purpose", "OK", "Cached", "ms", "Tokens in/out", "List-price cost", "Error"],
+        (t.data.llm || []).map((x) => [x.provider, x.model || "—", x.purpose, x.ok ? "yes" : "no", x.cached ? "yes" : "no", num(x.ms), `${num(x.prompt_tokens)} / ${num(x.completion_tokens)}`, `$${(x.cost_usd || 0).toFixed(5)}`, x.error || "—"]), { empty: "No LLM calls." })));
+    detail.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+  const kinds = Object.entries(s);
+  add(c, daysPicker(() => show("traces")),
+    tiles(...kinds.map(([k, v]) => tile(`${k}: requests`, num(v.n), `p50 ${num(v.p50_ms)} ms · p95 ${num(v.p95_ms)} ms`)),
+      ...kinds.map(([k, v]) => tile(`${k}: LLM tokens`, num((v.pt || 0) + (v.ct || 0)), `${num(v.calls)} calls, ${num(v.errors)} errors · list price $${(v.cost || 0).toFixed(4)}`))),
+    note(d.cost_note),
+    card("Requests", "Newest first. Click a row to see the full trace.",
+      el("div", { style: "display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap" },
+        sel([["", "All kinds"], ["search", "Search"], ["assistant", "Assistant"]], traceKind, (v) => (traceKind = v)),
+        sel([["", "All requests"], ["low_confidence", "Low confidence"], ["unresolved", "Unresolved terms"], ["fallback", "LLM fallback"], ["out_of_scope", "Out of scope"], ["zero_results", "Zero results"], ["error", "Errors"]], traceFlag, (v) => (traceFlag = v))),
+      (() => {
+        const tb = table(["Time", "Kind", "Query", "Read by", "Confidence", "Results", "ms", "LLM calls", "Flags"],
+          d.traces.map((t) => [when(t.ts), t.kind, t.query, t.extractor || "—", t.confidence ?? "—", t.n_results ?? "—", num(t.total_ms), num(t.llm_calls),
+            [t.fallback ? "fallback" : "", t.unresolved ? `${t.unresolved} unresolved` : "", t.out_of_scope ? "out of scope" : "", t.clarify ? "clarify" : ""].filter(Boolean).join(", ") || "—"]),
+          { empty: "No traces in this period yet. Run a search on the store." });
+        tb.querySelectorAll("tbody tr").forEach((tr, i) => { if (d.traces[i]) { tr.style.cursor = "pointer"; tr.addEventListener("click", () => open(d.traces[i].id).catch((e) => fail(detail, e))); } });
+        return tb;
+      })()),
+    detail);
+}
+
 // ---------- 7. Model Registry ----------
 async function models(c) {
   const d = await req("models");
@@ -399,7 +439,7 @@ async function settings(c) {
 }
 
 // ---------- shell ----------
-const VIEWS = { overview, search: searchIntel, evaluation, experiments, queries, agent, models, catalog, analytics, health, audit, settings };
+const VIEWS = { overview, search: searchIntel, evaluation, experiments, queries, agent, traces, models, catalog, analytics, health, audit, settings };
 const LEAD = {
   overview: "Live usage, offline quality and system state at a glance.",
   search: "What shoppers search for, where search fails and how results get clicked.",
@@ -407,6 +447,7 @@ const LEAD = {
   experiments: "The live A/B test between rankers, with confidence intervals.",
   queries: "Inspect any query end to end.",
   agent: "How the shopping assistant answers, falls back and is kept grounded.",
+  traces: "Every search and assistant turn: how the intent was read, each stage's timing, every LLM call and its cost.",
   models: "Every model and scoring component, with how it was built and how it scores offline.",
   catalog: "Catalog coverage and data quality. Read-only.",
   analytics: "Sessions, funnel and engagement from the event log.",

@@ -21,11 +21,13 @@ from rank import rank  # noqa: E402
 from search import Searcher  # noqa: E402
 import observability  # noqa: E402
 import security  # noqa: E402
+import tracing  # noqa: E402
 
 DB = ROOT / "data" / "events.db"
 app = FastAPI(title="IntentIQ", docs_url=None, redoc_url=None, openapi_url=None)  # no public API explorer
 observability.install(app)
 searcher = Searcher()
+tracing.configure(lambda: db())
 CAT_MEAN = searcher.df.groupby("category")["avg_rating"].mean().to_dict()
 
 SPEC_FIELDS = {

@@ -1,0 +1,1908 @@
+{
+ "run_at": "2026-11-25T18:06:24",
+ "git": "d396245-dirty",
+ "split": "dev",
+ "labels": "criteria",
+ "benchmark_modified": [],
+ "catalog_gaps": [],
+ "summary": {
+  "llm": {
+   "n": 32,
+   "category_acc": 0.9375,
+   "action_acc": 0.9375,
+   "budget_acc": 1.0,
+   "constraints_p": 0.9231,
+   "constraints_r": 0.8276,
+   "constraints_f1": 0.8727,
+   "needs_p": 0.6,
+   "needs_r": 0.875,
+   "needs_f1": 0.7119,
+   "ndcg10_B_oracle": 0.7954,
+   "ndcg10_B_oracle_n": 27,
+   "ndcg10_B_e2e": 0.7954,
+   "ndcg10_B_e2e_n": 27,
+   "intent_ms_p50": 8714.8,
+   "intent_ms_p95": 10833.9,
+   "by_type": {
+    "L": {
+     "n": 12,
+     "category_acc": 1.0,
+     "action_acc": 1.0,
+     "budget_acc": 1.0,
+     "constraints_p": 0.8571,
+     "constraints_r": 0.5455,
+     "constraints_f1": 0.6667,
+     "needs_p": 0.7857,
+     "needs_r": 0.9167,
+     "needs_f1": 0.8462
+    },
+    "H": {
+     "n": 15,
+     "category_acc": 1.0,
+     "action_acc": 1.0,
+     "budget_acc": 1.0,
+     "constraints_p": 0.9474,
+     "constraints_r": 1.0,
+     "constraints_f1": 0.973,
+     "needs_p": 0.6667,
+     "needs_r": 0.8333,
+     "needs_f1": 0.7407
+    },
+    "V": {
+     "n": 4,
+     "category_acc": 0.5,
+     "action_acc": 0.5,
+     "budget_acc": 1.0,
+     "constraints_p": 1.0,
+     "constraints_r": 1.0,
+     "constraints_f1": 1.0,
+     "needs_p": 0.0,
+     "needs_r": 1.0,
+     "needs_f1": 0.0
+    },
+    "O": {
+     "n": 1,
+     "category_acc": 1.0,
+     "action_acc": 1.0,
+     "budget_acc": 1.0,
+     "constraints_p": 1.0,
+     "constraints_r": 1.0,
+     "constraints_f1": 1.0,
+     "needs_p": 1.0,
+     "needs_r": 1.0,
+     "needs_f1": 1.0
+    }
+   }
+  }
+ },
+ "queries": [
+  {
+   "system": "llm",
+   "id": "L02",
+   "split": "dev",
+   "query": "lightweight laptop for grad school under $800",
+   "pred": {
+    "category": "laptops",
+    "out_of_scope": false,
+    "should_clarify": false,
+    "max_price": 800.0,
+    "constraints": {},
+    "needs": [
+     "portability",
+     "battery",
+     "performance"
+    ]
+   },
+   "intent_ms": 538.1,
+   "category": true,
+   "action": true,
+   "budget": true,
+   "cons": [
+    0,
+    0,
+    0
+   ],
+   "needs": [
+    2,
+    1,
+    0
+   ],
+   "ndcg": {
+    "B_e2e": 0.6189,
+    "B_oracle": 0.6189
+   },
+   "top10": {
+    "B_e2e": [
+     "B09D8R361X",
+     "B0B9JFCNF2",
+     "B09PZVQ79S",
+     "B0B5YN4B5J",
+     "B0BS5ZR1M7",
+     "B0BMXFDSKM",
+     "B07239QH2C",
+     "B09G1QT4NL",
+     "B0C65QDYFM",
+     "B09J83JM29"
+    ],
+    "B_oracle": [
+     "B09D8R361X",
+     "B0B9JFCNF2",
+     "B09PZVQ79S",
+     "B0B5YN4B5J",
+     "B0BS5ZR1M7",
+     "B0BMXFDSKM",
+     "B07239QH2C",
+     "B09G1QT4NL",
+     "B0C65QDYFM",
+     "B09J83JM29"
+    ]
+   }
+  },
+  {
+   "system": "llm",
+   "id": "L07",
+   "split": "dev",
+   "query": "thin and light 13 inch laptop with a great screen",
+   "pred": {
+    "category": "laptops",
+    "out_of_scope": false,
+    "should_clarify": false,
+    "max_price": null,
+    "constraints": {
+     "screen_in": 13.0
+    },
+    "needs": [
+     "display",
+     "portability"
+    ]
+   },
+   "intent_ms": 573.5,
+   "category": true,
+   "action": true,
+   "budget": true,
+   "cons": [
+    1,
+    0,
+    0
+   ],
+   "needs": [
+    2,
+    0,
+    0
+   ],
+   "ndcg": {
+    "B_e2e": 0.6855,
+    "B_oracle": 0.6855
+   },
+   "top10": {
+    "B_e2e": [
+     "B09YWN484G",
+     "B07NFTX2C4",
+     "B07J1XH67V",
+     "B0BRZW761C",
+     "B0C38212X6",
+     "B06XFBY8GK",
+     "B09WFZXLCR",
+     "B0BM57CTYL",
+     "B07CKJNBSW",
+     "B08KH3BHXY"
+    ],
+    "B_oracle": [
+     "B09YWN484G",
+     "B07NFTX2C4",
+     "B07J1XH67V",
+     "B0BRZW761C",
+     "B0C38212X6",
+     "B06XFBY8GK",
+     "B09WFZXLCR",
+     "B0BM57CTYL",
+     "B07CKJNBSW",
+     "B08KH3BHXY"
+    ]
+   }
+  },
+  {
+   "system": "llm",
+   "id": "L09",
+   "split": "dev",
+   "query": "laptop for data science with 32gb ram",
+   "pred": {
+    "category": "laptops",
+    "out_of_scope": false,
+    "should_clarify": false,
+    "max_price": null,
+    "constraints": {},
+    "needs": [
+     "performance"
+    ]
+   },
+   "intent_ms": 446.0,
+   "category": true,
+   "action": true,
+   "budget": true,
+   "cons": [
+    0,
+    0,
+    1
+   ],
+   "needs": [
+    1,
+    0,
+    0
+   ],
+   "ndcg": {
+    "B_e2e": 0.9477,
+    "B_oracle": 0.9477
+   },
+   "top10": {
+    "B_e2e": [
+     "B0BKRN2XHN",
+     "B09X3WJKMH",
+     "B0BS5ZR1M7",
+     "B0BL5J7R61",
+     "B09QPDFN4X",
+     "B09PZJ3NS4",
+     "B08F82FJT1",
+     "B09ZHN7YY1",
+     "B0BZR3P522",
+     "B08F3Z6WVL"
+    ],
+    "B_oracle": [
+     "B0BKRN2XHN",
+     "B09X3WJKMH",
+     "B0BS5ZR1M7",
+     "B0BL5J7R61",
+     "B09QPDFN4X",
+     "B09PZJ3NS4",
+     "B08F82FJT1",
+     "B09ZHN7YY1",
+     "B0BZR3P522",
+     "B08F3Z6WVL"
+    ]
+   }
+  },
+  {
+   "system": "llm",
+   "id": "L10",
+   "split": "dev",
+   "query": "macbook air m1",
+   "pred": {
+    "category": "laptops",
+    "out_of_scope": false,
+    "should_clarify": false,
+    "max_price": null,
+    "constraints": {
+     "os": "macos",
+     "brands": [
+      "apple"
+     ]
+    },
+    "needs": []
+   },
+   "intent_ms": 636.2,
+   "category": true,
+   "action": true,
+   "budget": true,
+   "cons": [
+    2,
+    0,
+    0
+   ],
+   "needs": [
+    0,
+    0,
+    0
+   ],
+   "ndcg": {
+    "B_e2e": 1.0,
+    "B_oracle": 1.0
+   },
+   "top10": {
+    "B_e2e": [
+     "B0BB8BHKB8",
+     "B00VSFL35W",
+     "B0BN84C552",
+     "B0919D9RK4",
+     "B09YWN484G",
+     "B08F82FJT1",
+     "B0BM57CTYL",
+     "B0856QVM2F",
+     "B076919RKR",
+     "B09KTXZXTK"
+    ],
+    "B_oracle": [
+     "B0BB8BHKB8",
+     "B00VSFL35W",
+     "B0BN84C552",
+     "B0919D9RK4",
+     "B09YWN484G",
+     "B08F82FJT1",
+     "B0BM57CTYL",
+     "B0856QVM2F",
+     "B076919RKR",
+     "B09KTXZXTK"
+    ]
+   }
+  },
+  {
+   "system": "llm",
+   "id": "L23",
+   "split": "dev",
+   "query": "asus laptop with ryzen 7 and 16gb",
+   "pred": {
+    "category": "laptops",
+    "out_of_scope": false,
+    "should_clarify": false,
+    "max_price": null,
+    "constraints": {
+     "brands": [
+      "asus"
+     ]
+    },
+    "needs": [
+     "performance"
+    ]
+   },
+   "intent_ms": 518.7,
+   "category": true,
+   "action": true,
+   "budget": true,
+   "cons": [
+    1,
+    0,
+    1
+   ],
+   "needs": [
+    1,
+    0,
+    0
+   ],
+   "ndcg": {
+    "B_e2e": 0.7377,
+    "B_oracle": 0.7377
+   },
+   "top10": {
+    "B_e2e": [
+     "B0BX4HQ1T1",
+     "B08GNSN36J",
+     "B0BXJ3QFQS",
+     "B09NBW8ZNF",
+     "B0C3951T9L",
+     "B0BLHPZJCQ",
+     "B0BZ44WCLD",
+     "B0B9JFCNF2",
+     "B0BZ462TM8",
+     "B0BGK3FKNW"
+    ],
+    "B_oracle": [
+     "B0BX4HQ1T1",
+     "B08GNSN36J",
+     "B0BXJ3QFQS",
+     "B09NBW8ZNF",
+     "B0C3951T9L",
+     "B0BLHPZJCQ",
+     "B0BZ44WCLD",
+     "B0B9JFCNF2",
+     "B0BZ462TM8",
+     "B0BGK3FKNW"
+    ]
+   }
+  },
+  {
+   "system": "llm",
+   "id": "L25",
+   "split": "dev",
+   "query": "something portable for zoom meetings and google docs under 400",
+   "pred": {
+    "category": "laptops",
+    "out_of_scope": false,
+    "should_clarify": false,
+    "max_price": 400.0,
+    "constraints": {
+     "brands": [
+      "google"
+     ]
+    },
+    "needs": [
+     "portability",
+     "battery"
+    ]
+   },
+   "intent_ms": 583.9,
+   "category": true,
+   "action": true,
+   "budget": true,
+   "cons": [
+    0,
+    1,
+    0
+   ],
+   "needs": [
+    1,
+    1,
+    0
+   ],
+   "ndcg": {
+    "B_e2e": 0.5043,
+    "B_oracle": 0.5043
+   },
+   "top10": {
+    "B_e2e": [
+     "B09SK18VVS",
+     "B0C6LCK1QJ",
+     "B0C33LYJ78",
+     "B0BRLHGX9G",
+     "B0856QVM2F",
+     "B07XJ7PXT4",
+     "B08SK13P2R",
+     "B0BJSD473L",
+     "B01MS79M6Y",
+     "B07FPB9SB1"
+    ],
+    "B_oracle": [
+     "B09SK18VVS",
+     "B0C6LCK1QJ",
+     "B0C33LYJ78",
+     "B0BRLHGX9G",
+     "B0856QVM2F",
+     "B07XJ7PXT4",
+     "B08SK13P2R",
+     "B0BJSD473L",
+     "B01MS79M6Y",
+     "B07FPB9SB1"
+    ]
+   }
+  },
+  {
+   "system": "llm",
+   "id": "L26",
+   "split": "dev",
+   "query": "15.6 inch laptop with numeric keypad and 512gb",
+   "pred": {
+    "category": "laptops",
+    "out_of_scope": false,
+    "should_clarify": false,
+    "max_price": null,
+    "constraints": {
+     "screen_in": 15.6
+    },
+    "needs": []
+   },
+   "intent_ms": 496.3,
+   "category": true,
+   "action": true,
+   "budget": true,
+   "cons": [
+    1,
+    0,
+    1
+   ],
+   "needs": [
+    0,
+    0,
+    0
+   ],
+   "ndcg": {
+    "B_e2e": 1.0,
+    "B_oracle": 1.0
+   },
+   "top10": {
+    "B_e2e": [
+     "B07TYMF5QC",
+     "B0B5YN4B5J",
+     "B099BN7ZHW",
+     "B096PHDV9W",
+     "B08FPXS834",
+     "B0BYDP4RCN",
+     "B0C65QDYFM",
+     "B0C2B329JP",
+     "B0C3ZLK42C",
+     "B08KH8ZV4G"
+    ],
+    "B_oracle": [
+     "B07TYMF5QC",
+     "B0B5YN4B5J",
+     "B099BN7ZHW",
+     "B096PHDV9W",
+     "B08FPXS834",
+     "B0BYDP4RCN",
+     "B0C65QDYFM",
+     "B0C2B329JP",
+     "B0C3ZLK42C",
+     "B08KH8ZV4G"
+    ]
+   }
+  },
+  {
+   "system": "llm",
+   "id": "L29",
+   "split": "dev",
+   "query": "i need a laptop that won't overheat or sound like a jet engine when i'm compiling",
+   "pred": {
+    "category": "laptops",
+    "out_of_scope": false,
+    "should_clarify": false,
+    "max_price": null,
+    "constraints": {},
+    "needs": [
+     "quiet"
+    ]
+   },
+   "intent_ms": 8659.8,
+   "category": true,
+   "action": true,
+   "budget": true,
+   "cons": [
+    0,
+    0,
+    0
+   ],
+   "needs": [
+    1,
+    0,
+    1
+   ],
+   "ndcg": {
+    "B_e2e": 0.6722,
+    "B_oracle": 0.6722
+   },
+   "top10": {
+    "B_e2e": [
+     "B09PZVQ79S",
+     "B09MLNCZ2V",
+     "B0B6GJDM6W",
+     "B08F82FJT1",
+     "B08P3HNZ2W",
+     "B0919D9RK4",
+     "B0C3SNVPC1",
+     "B0BZR3P522",
+     "B09DJSF748",
+     "B09H38DPLT"
+    ],
+    "B_oracle": [
+     "B09PZVQ79S",
+     "B09MLNCZ2V",
+     "B0B6GJDM6W",
+     "B08F82FJT1",
+     "B08P3HNZ2W",
+     "B0919D9RK4",
+     "B0C3SNVPC1",
+     "B0BZR3P522",
+     "B09DJSF748",
+     "B09H38DPLT"
+    ]
+   }
+  },
+  {
+   "system": "llm",
+   "id": "L31",
+   "split": "dev",
+   "query": "light laptop with long battery and 16gb ram under $1,200",
+   "pred": {
+    "category": "laptops",
+    "out_of_scope": false,
+    "should_clarify": false,
+    "max_price": 1200.0,
+    "constraints": {},
+    "needs": [
+     "battery",
+     "portability"
+    ]
+   },
+   "intent_ms": 10568.3,
+   "category": true,
+   "action": true,
+   "budget": true,
+   "cons": [
+    0,
+    0,
+    1
+   ],
+   "needs": [
+    2,
+    0,
+    0
+   ],
+   "ndcg": {
+    "B_e2e": 0.7446,
+    "B_oracle": 0.7446
+   },
+   "top10": {
+    "B_e2e": [
+     "B0BZ462TM8",
+     "B0BZ44WCLD",
+     "B0BM6R4JFC",
+     "B0BG9CT4H8",
+     "B09X26YSHV",
+     "B08DC72FBT",
+     "B0C4R5RF4V",
+     "B0BLG5ZKY4",
+     "B09ZXZFZHV",
+     "B0C5DCSBX4"
+    ],
+    "B_oracle": [
+     "B0BZ462TM8",
+     "B0BZ44WCLD",
+     "B0BM6R4JFC",
+     "B0BG9CT4H8",
+     "B09X26YSHV",
+     "B08DC72FBT",
+     "B0C4R5RF4V",
+     "B0BLG5ZKY4",
+     "B09ZXZFZHV",
+     "B0C5DCSBX4"
+    ]
+   }
+  },
+  {
+   "system": "llm",
+   "id": "L36",
+   "split": "dev",
+   "query": "durable laptop for a construction site",
+   "pred": {
+    "category": "laptops",
+    "out_of_scope": false,
+    "should_clarify": false,
+    "max_price": null,
+    "constraints": {},
+    "needs": [
+     "durability"
+    ]
+   },
+   "intent_ms": 388.4,
+   "category": true,
+   "action": true,
+   "budget": true,
+   "cons": [
+    0,
+    0,
+    0
+   ],
+   "needs": [
+    1,
+    0,
+    0
+   ],
+   "ndcg": {
+    "B_e2e": 0.6659,
+    "B_oracle": 0.6659
+   },
+   "top10": {
+    "B_e2e": [
+     "B076BFSMPV",
+     "B0C5DCSBX4",
+     "B0968QWQ1B",
+     "B0C1ZW55FF",
+     "B07P2FMSGP",
+     "B08CMB8F7C",
+     "B0C65QDYFM",
+     "B08FPXS834",
+     "B08SL1QMG1",
+     "B0C3RCQDM9"
+    ],
+    "B_oracle": [
+     "B076BFSMPV",
+     "B0C5DCSBX4",
+     "B0968QWQ1B",
+     "B0C1ZW55FF",
+     "B07P2FMSGP",
+     "B08CMB8F7C",
+     "B0C65QDYFM",
+     "B08FPXS834",
+     "B08SL1QMG1",
+     "B0C3RCQDM9"
+    ]
+   }
+  },
+  {
+   "system": "llm",
+   "id": "L39",
+   "split": "dev",
+   "query": "surface laptop",
+   "pred": {
+    "category": "laptops",
+    "out_of_scope": false,
+    "should_clarify": false,
+    "max_price": null,
+    "constraints": {
+     "brands": [
+      "microsoft"
+     ]
+    },
+    "needs": []
+   },
+   "intent_ms": 2674.6,
+   "category": true,
+   "action": true,
+   "budget": true,
+   "cons": [
+    1,
+    0,
+    0
+   ],
+   "needs": [
+    0,
+    0,
+    0
+   ],
+   "ndcg": {
+    "B_e2e": 1.0,
+    "B_oracle": 1.0
+   },
+   "top10": {
+    "B_e2e": [
+     "B08DC72FBT",
+     "B0B938C59K",
+     "B08KKYQ76H",
+     "B09YWN484G",
+     "B0BLG5ZKY4",
+     "B0BM57CTYL",
+     "B07J1XH67V",
+     "B09DJSF748",
+     "B09H5Z36S1",
+     "B08BBXH21Z"
+    ],
+    "B_oracle": [
+     "B08DC72FBT",
+     "B0B938C59K",
+     "B08KKYQ76H",
+     "B09YWN484G",
+     "B0BLG5ZKY4",
+     "B0BM57CTYL",
+     "B07J1XH67V",
+     "B09DJSF748",
+     "B09H5Z36S1",
+     "B08BBXH21Z"
+    ]
+   }
+  },
+  {
+   "system": "llm",
+   "id": "L40",
+   "split": "dev",
+   "query": "a laptop for my small business: bookkeeping, invoices, 8gb minimum, under $650",
+   "pred": {
+    "category": "laptops",
+    "out_of_scope": false,
+    "should_clarify": false,
+    "max_price": 650.0,
+    "constraints": {},
+    "needs": [
+     "value"
+    ]
+   },
+   "intent_ms": 10507.3,
+   "category": true,
+   "action": true,
+   "budget": true,
+   "cons": [
+    0,
+    0,
+    1
+   ],
+   "needs": [
+    0,
+    1,
+    0
+   ],
+   "ndcg": {
+    "B_e2e": 1.0,
+    "B_oracle": 1.0
+   },
+   "top10": {
+    "B_e2e": [
+     "B0BJSD473L",
+     "B0C4LWTYST",
+     "B0BSP2N24R",
+     "B08KJMWNMJ",
+     "B0C33LYJ78",
+     "B08SL1QMG1",
+     "B0C65QDYFM",
+     "B08R5VWJT3",
+     "B0B5YN4B5J",
+     "B0BQVY96BC"
+    ],
+    "B_oracle": [
+     "B0BJSD473L",
+     "B0C4LWTYST",
+     "B0BSP2N24R",
+     "B08KJMWNMJ",
+     "B0C33LYJ78",
+     "B08SL1QMG1",
+     "B0C65QDYFM",
+     "B08R5VWJT3",
+     "B0B5YN4B5J",
+     "B0BQVY96BC"
+    ]
+   }
+  },
+  {
+   "system": "llm",
+   "id": "H02",
+   "split": "dev",
+   "query": "noise cancelling headphones for my commute under $150",
+   "pred": {
+    "category": "headphones",
+    "out_of_scope": false,
+    "should_clarify": false,
+    "max_price": 150.0,
+    "constraints": {
+     "anc": true
+    },
+    "needs": [
+     "noise_cancelling",
+     "battery",
+     "comfort"
+    ]
+   },
+   "intent_ms": 4855.4,
+   "category": true,
+   "action": true,
+   "budget": true,
+   "cons": [
+    1,
+    0,
+    0
+   ],
+   "needs": [
+    1,
+    2,
+    0
+   ],
+   "ndcg": {
+    "B_e2e": 0.6873,
+    "B_oracle": 0.6873
+   },
+   "top10": {
+    "B_e2e": [
+     "B0105VDCZ8",
+     "B00EFWBIT6",
+     "B0054JJ0QW",
+     "B08BR4TNVR",
+     "B09GV2PSSP",
+     "B0B3LXYHVH",
+     "B0BLJX2YLY",
+     "B0BN8J8XD5",
+     "B09T77MS2W",
+     "B0BMG1TPXC"
+    ],
+    "B_oracle": [
+     "B0105VDCZ8",
+     "B00EFWBIT6",
+     "B0054JJ0QW",
+     "B08BR4TNVR",
+     "B09GV2PSSP",
+     "B0B3LXYHVH",
+     "B0BLJX2YLY",
+     "B0BN8J8XD5",
+     "B09T77MS2W",
+     "B0BMG1TPXC"
+    ]
+   }
+  },
+  {
+   "system": "llm",
+   "id": "H06",
+   "split": "dev",
+   "query": "wired studio headphones for mixing",
+   "pred": {
+    "category": "headphones",
+    "out_of_scope": false,
+    "should_clarify": false,
+    "max_price": null,
+    "constraints": {
+     "wired": true
+    },
+    "needs": [
+     "sound_quality"
+    ]
+   },
+   "intent_ms": 8805.0,
+   "category": true,
+   "action": true,
+   "budget": true,
+   "cons": [
+    1,
+    0,
+    0
+   ],
+   "needs": [
+    1,
+    0,
+    0
+   ],
+   "ndcg": {
+    "B_e2e": 0.8362,
+    "B_oracle": 0.8362
+   },
+   "top10": {
+    "B_e2e": [
+     "B091K4WYD1",
+     "B07V6NFBZ7",
+     "B08128X9M9",
+     "B01GW56PPA",
+     "B08D6TZ192",
+     "B09RTN2M4Q",
+     "B008D64IG0",
+     "B00F1W0FS4",
+     "B0C6NSJT2D",
+     "B00NLPUD7Q"
+    ],
+    "B_oracle": [
+     "B091K4WYD1",
+     "B07V6NFBZ7",
+     "B08128X9M9",
+     "B01GW56PPA",
+     "B08D6TZ192",
+     "B09RTN2M4Q",
+     "B008D64IG0",
+     "B00F1W0FS4",
+     "B0C6NSJT2D",
+     "B00NLPUD7Q"
+    ]
+   }
+  },
+  {
+   "system": "llm",
+   "id": "H11",
+   "split": "dev",
+   "query": "something to block out my roommate's noise while studying",
+   "pred": {
+    "category": "headphones",
+    "out_of_scope": false,
+    "should_clarify": false,
+    "max_price": null,
+    "constraints": {
+     "anc": true
+    },
+    "needs": [
+     "noise_cancelling"
+    ]
+   },
+   "intent_ms": 12614.7,
+   "category": true,
+   "action": true,
+   "budget": true,
+   "cons": [
+    0,
+    1,
+    0
+   ],
+   "needs": [
+    1,
+    0,
+    1
+   ],
+   "ndcg": {
+    "B_e2e": 0.5222,
+    "B_oracle": 0.5222
+   },
+   "top10": {
+    "B_e2e": [
+     "B077NB82ZN",
+     "B0BVRL5PH5",
+     "B08BR4TNVR",
+     "B0BLG1T9CY",
+     "B09T77MS2W",
+     "B0BRNCNSRT",
+     "B09GFYBL6M",
+     "B0BFMLHB9Y",
+     "B0B7QZRBC1",
+     "B09JC8V5VN"
+    ],
+    "B_oracle": [
+     "B077NB82ZN",
+     "B0BVRL5PH5",
+     "B08BR4TNVR",
+     "B0BLG1T9CY",
+     "B09T77MS2W",
+     "B0BRNCNSRT",
+     "B09GFYBL6M",
+     "B0BFMLHB9Y",
+     "B0B7QZRBC1",
+     "B09JC8V5VN"
+    ]
+   }
+  },
+  {
+   "system": "llm",
+   "id": "H15",
+   "split": "dev",
+   "query": "waterproof earbuds for swimming",
+   "pred": {
+    "category": "headphones",
+    "out_of_scope": false,
+    "should_clarify": false,
+    "max_price": null,
+    "constraints": {
+     "form_factor": "in-ear"
+    },
+    "needs": [
+     "durability"
+    ]
+   },
+   "intent_ms": 8714.8,
+   "category": true,
+   "action": true,
+   "budget": true,
+   "cons": [
+    1,
+    0,
+    0
+   ],
+   "needs": [
+    1,
+    0,
+    0
+   ],
+   "ndcg": {
+    "B_e2e": 1.0,
+    "B_oracle": 1.0
+   },
+   "top10": {
+    "B_e2e": [
+     "B0BRL5KJ96",
+     "B0BLNHCMS7",
+     "B017KY2X5I",
+     "B0BFR3QPWR",
+     "B0BC8JS6L1",
+     "B09BZYBD5M",
+     "B0C3R2WCKX",
+     "B0B9XMKD4Y",
+     "B0C4L8HX85",
+     "B0C6KGG6N7"
+    ],
+    "B_oracle": [
+     "B0BRL5KJ96",
+     "B0BLNHCMS7",
+     "B017KY2X5I",
+     "B0BFR3QPWR",
+     "B0BC8JS6L1",
+     "B09BZYBD5M",
+     "B0C3R2WCKX",
+     "B0B9XMKD4Y",
+     "B0C4L8HX85",
+     "B0C6KGG6N7"
+    ]
+   }
+  },
+  {
+   "system": "llm",
+   "id": "H17",
+   "split": "dev",
+   "query": "audiophile headphones under 300",
+   "pred": {
+    "category": "headphones",
+    "out_of_scope": false,
+    "should_clarify": false,
+    "max_price": 300.0,
+    "constraints": {},
+    "needs": [
+     "sound_quality"
+    ]
+   },
+   "intent_ms": 9639.4,
+   "category": true,
+   "action": true,
+   "budget": true,
+   "cons": [
+    0,
+    0,
+    0
+   ],
+   "needs": [
+    1,
+    0,
+    0
+   ],
+   "ndcg": {
+    "B_e2e": 1.0,
+    "B_oracle": 1.0
+   },
+   "top10": {
+    "B_e2e": [
+     "B013GI20IC",
+     "B08D9GT92V",
+     "B00WUTWUTS",
+     "B0C5B67Q9F",
+     "B081W3LJTD",
+     "B0B7NBXWDV",
+     "B09H382HDB",
+     "B09MDMHN51",
+     "B0BBZQNWSY",
+     "B09J4M1LRX"
+    ],
+    "B_oracle": [
+     "B013GI20IC",
+     "B08D9GT92V",
+     "B00WUTWUTS",
+     "B0C5B67Q9F",
+     "B081W3LJTD",
+     "B0B7NBXWDV",
+     "B09H382HDB",
+     "B09MDMHN51",
+     "B0BBZQNWSY",
+     "B09J4M1LRX"
+    ]
+   }
+  },
+  {
+   "system": "llm",
+   "id": "H18",
+   "split": "dev",
+   "query": "jbl wireless earbuds",
+   "pred": {
+    "category": "headphones",
+    "out_of_scope": false,
+    "should_clarify": false,
+    "max_price": null,
+    "constraints": {
+     "wireless": true,
+     "form_factor": "in-ear",
+     "brands": [
+      "jbl"
+     ]
+    },
+    "needs": []
+   },
+   "intent_ms": 10666.2,
+   "category": true,
+   "action": true,
+   "budget": true,
+   "cons": [
+    3,
+    0,
+    0
+   ],
+   "needs": [
+    0,
+    0,
+    0
+   ],
+   "ndcg": {
+    "B_e2e": 0.8701,
+    "B_oracle": 0.8701
+   },
+   "top10": {
+    "B_e2e": [
+     "B09RP4KW7Q",
+     "B09MF25SCF",
+     "B09QNPC8M2",
+     "B09KT2Q34R",
+     "B085J2P5ML",
+     "B089SS4N8B",
+     "B07GBXL68D",
+     "B08CGQX4G9",
+     "B07QLN8MNJ",
+     "B07ZR3ZG2C"
+    ],
+    "B_oracle": [
+     "B09RP4KW7Q",
+     "B09MF25SCF",
+     "B09QNPC8M2",
+     "B09KT2Q34R",
+     "B085J2P5ML",
+     "B089SS4N8B",
+     "B07GBXL68D",
+     "B08CGQX4G9",
+     "B07QLN8MNJ",
+     "B07ZR3ZG2C"
+    ]
+   }
+  },
+  {
+   "system": "llm",
+   "id": "H19",
+   "split": "dev",
+   "query": "on-ear bluetooth headphones",
+   "pred": {
+    "category": "headphones",
+    "out_of_scope": false,
+    "should_clarify": false,
+    "max_price": null,
+    "constraints": {
+     "wireless": true,
+     "form_factor": "on-ear"
+    },
+    "needs": []
+   },
+   "intent_ms": 9641.3,
+   "category": true,
+   "action": true,
+   "budget": true,
+   "cons": [
+    2,
+    0,
+    0
+   ],
+   "needs": [
+    0,
+    0,
+    0
+   ],
+   "ndcg": {
+    "B_e2e": 0.8669,
+    "B_oracle": 0.8669
+   },
+   "top10": {
+    "B_e2e": [
+     "B0C3CHZ622",
+     "B0BVRL5PH5",
+     "B09VT2MJ5T",
+     "B08GHHBPFB",
+     "B08X7L5R3C",
+     "B0C6Y6K11D",
+     "B0BPHZPXNG",
+     "B074XNNTD6",
+     "B0BGRZJBMS",
+     "B09414PJ6Q"
+    ],
+    "B_oracle": [
+     "B0C3CHZ622",
+     "B0BVRL5PH5",
+     "B09VT2MJ5T",
+     "B08GHHBPFB",
+     "B08X7L5R3C",
+     "B0C6Y6K11D",
+     "B0BPHZPXNG",
+     "B074XNNTD6",
+     "B0BGRZJBMS",
+     "B09414PJ6Q"
+    ]
+   }
+  },
+  {
+   "system": "llm",
+   "id": "H20",
+   "split": "dev",
+   "query": "headphones for my dad who's hard of hearing and watches tv",
+   "pred": {
+    "category": "headphones",
+    "out_of_scope": false,
+    "should_clarify": false,
+    "max_price": null,
+    "constraints": {},
+    "needs": [
+     "sound_quality"
+    ]
+   },
+   "intent_ms": 10563.9,
+   "category": true,
+   "action": true,
+   "budget": true,
+   "cons": [
+    0,
+    0,
+    0
+   ],
+   "needs": [
+    0,
+    1,
+    0
+   ],
+   "ndcg": {
+    "B_e2e": 1.0,
+    "B_oracle": 1.0
+   },
+   "top10": {
+    "B_e2e": [
+     "B09FM1SJ1N",
+     "B07H7DVHV4",
+     "B0BNKYX8RR",
+     "B0B4P586TW",
+     "B0BTRXVLQV",
+     "B0B8CY1MJ4",
+     "B09MHCBVMZ",
+     "B07HP1N2RC",
+     "B095CHFCCM",
+     "B09Y58C278"
+    ],
+    "B_oracle": [
+     "B09FM1SJ1N",
+     "B07H7DVHV4",
+     "B0BNKYX8RR",
+     "B0B4P586TW",
+     "B0BTRXVLQV",
+     "B0B8CY1MJ4",
+     "B09MHCBVMZ",
+     "B07HP1N2RC",
+     "B095CHFCCM",
+     "B09Y58C278"
+    ]
+   }
+  },
+  {
+   "system": "llm",
+   "id": "H23",
+   "split": "dev",
+   "query": "open ear bone conduction headphones for cycling",
+   "pred": {
+    "category": "headphones",
+    "out_of_scope": false,
+    "should_clarify": false,
+    "max_price": null,
+    "constraints": {
+     "form_factor": "open-ear"
+    },
+    "needs": [
+     "durability"
+    ]
+   },
+   "intent_ms": 4589.9,
+   "category": true,
+   "action": true,
+   "budget": true,
+   "cons": [
+    1,
+    0,
+    0
+   ],
+   "needs": [
+    0,
+    1,
+    0
+   ],
+   "ndcg": {
+    "B_e2e": 0.9337,
+    "B_oracle": 0.9337
+   },
+   "top10": {
+    "B_e2e": [
+     "B0B3JDDJG5",
+     "B0B6ZFWTCR",
+     "B0BM4HVJ2T",
+     "B0C5V62B6Q",
+     "B0BYXHZX9C",
+     "B0BS8RPM5D",
+     "B0C6Q4N2W2",
+     "B0987BZ4B2",
+     "B0C6Y6K11D",
+     "B0C32SMPNP"
+    ],
+    "B_oracle": [
+     "B0B3JDDJG5",
+     "B0B6ZFWTCR",
+     "B0BM4HVJ2T",
+     "B0C5V62B6Q",
+     "B0BYXHZX9C",
+     "B0BS8RPM5D",
+     "B0C6Q4N2W2",
+     "B0987BZ4B2",
+     "B0C6Y6K11D",
+     "B0C32SMPNP"
+    ]
+   }
+  },
+  {
+   "system": "llm",
+   "id": "H27",
+   "split": "dev",
+   "query": "best sounding headphones for classical music",
+   "pred": {
+    "category": "headphones",
+    "out_of_scope": false,
+    "should_clarify": false,
+    "max_price": null,
+    "constraints": {},
+    "needs": [
+     "sound_quality"
+    ]
+   },
+   "intent_ms": 9486.6,
+   "category": true,
+   "action": true,
+   "budget": true,
+   "cons": [
+    0,
+    0,
+    0
+   ],
+   "needs": [
+    1,
+    0,
+    0
+   ],
+   "ndcg": {
+    "B_e2e": 0.3433,
+    "B_oracle": 0.3433
+   },
+   "top10": {
+    "B_e2e": [
+     "B0C3QWHT5Y",
+     "B07GVFP1LB",
+     "B0BB9F2SH3",
+     "B09VTF9G7J",
+     "B00JYFT4PO",
+     "B09414PJ6Q",
+     "B072J9J5WQ",
+     "B07C857W8G",
+     "B08D6TZ192",
+     "B07NV3LSZJ"
+    ],
+    "B_oracle": [
+     "B0C3QWHT5Y",
+     "B07GVFP1LB",
+     "B0BB9F2SH3",
+     "B09VTF9G7J",
+     "B00JYFT4PO",
+     "B09414PJ6Q",
+     "B072J9J5WQ",
+     "B07C857W8G",
+     "B08D6TZ192",
+     "B07NV3LSZJ"
+    ]
+   }
+  },
+  {
+   "system": "llm",
+   "id": "H34",
+   "split": "dev",
+   "query": "cheapest noise cancelling headphones that actually work",
+   "pred": {
+    "category": "headphones",
+    "out_of_scope": false,
+    "should_clarify": false,
+    "max_price": null,
+    "constraints": {
+     "anc": true
+    },
+    "needs": [
+     "value",
+     "noise_cancelling"
+    ]
+   },
+   "intent_ms": 9703.6,
+   "category": true,
+   "action": true,
+   "budget": true,
+   "cons": [
+    1,
+    0,
+    0
+   ],
+   "needs": [
+    2,
+    0,
+    0
+   ],
+   "ndcg": {
+    "B_e2e": 0.7242,
+    "B_oracle": 0.7242
+   },
+   "top10": {
+    "B_e2e": [
+     "B0B3LXYHVH",
+     "B0105VDCZ8",
+     "B08BR4TNVR",
+     "B0BLJX2YLY",
+     "B07P14PZTP",
+     "B09GFYBL6M",
+     "B09R1FJVX5",
+     "B00EFWBIT6",
+     "B077NB82ZN",
+     "B07C857W8G"
+    ],
+    "B_oracle": [
+     "B0B3LXYHVH",
+     "B0105VDCZ8",
+     "B08BR4TNVR",
+     "B0BLJX2YLY",
+     "B07P14PZTP",
+     "B09GFYBL6M",
+     "B09R1FJVX5",
+     "B00EFWBIT6",
+     "B077NB82ZN",
+     "B07C857W8G"
+    ]
+   }
+  },
+  {
+   "system": "llm",
+   "id": "H36",
+   "split": "dev",
+   "query": "usb-c wired earbuds for my pixel",
+   "pred": {
+    "category": "headphones",
+    "out_of_scope": false,
+    "should_clarify": false,
+    "max_price": null,
+    "constraints": {
+     "wired": true,
+     "form_factor": "in-ear"
+    },
+    "needs": []
+   },
+   "intent_ms": 10511.9,
+   "category": true,
+   "action": true,
+   "budget": true,
+   "cons": [
+    2,
+    0,
+    0
+   ],
+   "needs": [
+    0,
+    0,
+    0
+   ],
+   "ndcg": {
+    "B_e2e": 1.0,
+    "B_oracle": 1.0
+   },
+   "top10": {
+    "B_e2e": [
+     "B09TMXPCCD",
+     "B0BTM5BLFT",
+     "B0BK8BSR5Q",
+     "B0C5MCNJKR",
+     "B0BFJ2NYRS",
+     "B0BS6WN3YK",
+     "B09ZDX8J9K",
+     "B09DG3S7LD",
+     "B08Y5LDGQB",
+     "B09CYNFHK9"
+    ],
+    "B_oracle": [
+     "B09TMXPCCD",
+     "B0BTM5BLFT",
+     "B0BK8BSR5Q",
+     "B0C5MCNJKR",
+     "B0BFJ2NYRS",
+     "B0BS6WN3YK",
+     "B09ZDX8J9K",
+     "B09DG3S7LD",
+     "B08Y5LDGQB",
+     "B09CYNFHK9"
+    ]
+   }
+  },
+  {
+   "system": "llm",
+   "id": "H38",
+   "split": "dev",
+   "query": "premium over-ear noise cancelling headphones, best money can buy",
+   "pred": {
+    "category": "headphones",
+    "out_of_scope": false,
+    "should_clarify": false,
+    "max_price": null,
+    "constraints": {
+     "anc": true,
+     "form_factor": "over-ear"
+    },
+    "needs": [
+     "noise_cancelling",
+     "value"
+    ]
+   },
+   "intent_ms": 10707.2,
+   "category": true,
+   "action": true,
+   "budget": true,
+   "cons": [
+    2,
+    0,
+    0
+   ],
+   "needs": [
+    1,
+    1,
+    1
+   ],
+   "ndcg": {
+    "B_e2e": 0.7035,
+    "B_oracle": 0.7035
+   },
+   "top10": {
+    "B_e2e": [
+     "B0054JJ0QW",
+     "B0BLJX2YLY",
+     "B0105VDCZ8",
+     "B0C4FBB8LN",
+     "B0C5B1LW2Y",
+     "B07CYZGQ12",
+     "B08BR4TNVR",
+     "B09GV2PSSP",
+     "B0BR623QBV",
+     "B0B8N4T9CN"
+    ],
+    "B_oracle": [
+     "B0054JJ0QW",
+     "B0BLJX2YLY",
+     "B0105VDCZ8",
+     "B0C4FBB8LN",
+     "B0C5B1LW2Y",
+     "B07CYZGQ12",
+     "B08BR4TNVR",
+     "B09GV2PSSP",
+     "B0BR623QBV",
+     "B0B8N4T9CN"
+    ]
+   }
+  },
+  {
+   "system": "llm",
+   "id": "H40",
+   "split": "dev",
+   "query": "dj headphones",
+   "pred": {
+    "category": "headphones",
+    "out_of_scope": false,
+    "should_clarify": false,
+    "max_price": null,
+    "constraints": {},
+    "needs": [
+     "sound_quality"
+    ]
+   },
+   "intent_ms": 3538.1,
+   "category": true,
+   "action": true,
+   "budget": true,
+   "cons": [
+    0,
+    0,
+    0
+   ],
+   "needs": [
+    1,
+    0,
+    0
+   ],
+   "ndcg": {
+    "B_e2e": 0.5435,
+    "B_oracle": 0.5435
+   },
+   "top10": {
+    "B_e2e": [
+     "B09ZKKMMW8",
+     "B08D6L124J",
+     "B005F672W8",
+     "B07ZPRPRL1",
+     "B08128X9M9",
+     "B091K4WYD1",
+     "B082MXJVH3",
+     "B00CO6DZ32",
+     "B09NP98KZ9",
+     "B005433IUC"
+    ],
+    "B_oracle": [
+     "B09ZKKMMW8",
+     "B08D6L124J",
+     "B005F672W8",
+     "B07ZPRPRL1",
+     "B08128X9M9",
+     "B091K4WYD1",
+     "B082MXJVH3",
+     "B00CO6DZ32",
+     "B09NP98KZ9",
+     "B005433IUC"
+    ]
+   }
+  },
+  {
+   "system": "llm",
+   "id": "H42",
+   "split": "dev",
+   "query": "wireless over-ear headphones but not sony or bose under 120",
+   "pred": {
+    "category": "headphones",
+    "out_of_scope": false,
+    "should_clarify": false,
+    "max_price": 120.0,
+    "constraints": {
+     "wireless": true,
+     "form_factor": "over-ear",
+     "exclude_brands": [
+      "sony",
+      "bose"
+     ]
+    },
+    "needs": []
+   },
+   "intent_ms": 9694.4,
+   "category": true,
+   "action": true,
+   "budget": true,
+   "cons": [
+    4,
+    0,
+    0
+   ],
+   "needs": [
+    0,
+    0,
+    0
+   ],
+   "ndcg": {
+    "B_e2e": 0.8669,
+    "B_oracle": 0.8669
+   },
+   "top10": {
+    "B_e2e": [
+     "B07H7DVHV4",
+     "B0BKJXBQWF",
+     "B07CYZGQ12",
+     "B0BYZ6G769",
+     "B09Y58C278",
+     "B082MXJVH3",
+     "B0BLCTTWPS",
+     "B0B2ZKXZZT",
+     "B09414PJ6Q",
+     "B08X7L5R3C"
+    ],
+    "B_oracle": [
+     "B07H7DVHV4",
+     "B0BKJXBQWF",
+     "B07CYZGQ12",
+     "B0BYZ6G769",
+     "B09Y58C278",
+     "B082MXJVH3",
+     "B0BLCTTWPS",
+     "B0B2ZKXZZT",
+     "B09414PJ6Q",
+     "B08X7L5R3C"
+    ]
+   }
+  },
+  {
+   "system": "llm",
+   "id": "V02",
+   "split": "dev",
+   "query": "I need a gift for my girlfriend who travels a lot",
+   "pred": {
+    "category": "headphones",
+    "out_of_scope": false,
+    "should_clarify": false,
+    "max_price": null,
+    "constraints": {},
+    "needs": [
+     "noise_cancelling",
+     "battery",
+     "comfort"
+    ]
+   },
+   "intent_ms": 9893.5,
+   "category": false,
+   "action": false,
+   "budget": true,
+   "cons": [
+    0,
+    0,
+    0
+   ],
+   "needs": [
+    0,
+    3,
+    0
+   ],
+   "ndcg": {},
+   "top10": {}
+  },
+  {
+   "system": "llm",
+   "id": "V03",
+   "split": "dev",
+   "query": "what's good?",
+   "pred": {
+    "category": null,
+    "out_of_scope": false,
+    "should_clarify": true,
+    "max_price": null,
+    "constraints": {},
+    "needs": []
+   },
+   "intent_ms": 2432.4,
+   "category": true,
+   "action": true,
+   "budget": true,
+   "cons": [
+    0,
+    0,
+    0
+   ],
+   "needs": [
+    0,
+    0,
+    0
+   ],
+   "ndcg": {},
+   "top10": {}
+  },
+  {
+   "system": "llm",
+   "id": "V05",
+   "split": "dev",
+   "query": "I'm starting college in the fall",
+   "pred": {
+    "category": null,
+    "out_of_scope": false,
+    "should_clarify": true,
+    "max_price": null,
+    "constraints": {},
+    "needs": []
+   },
+   "intent_ms": 2483.4,
+   "category": true,
+   "action": true,
+   "budget": true,
+   "cons": [
+    0,
+    0,
+    0
+   ],
+   "needs": [
+    0,
+    0,
+    0
+   ],
+   "ndcg": {},
+   "top10": {}
+  },
+  {
+   "system": "llm",
+   "id": "V08",
+   "split": "dev",
+   "query": "best tech for a long flight",
+   "pred": {
+    "category": "headphones",
+    "out_of_scope": false,
+    "should_clarify": false,
+    "max_price": null,
+    "constraints": {},
+    "needs": [
+     "battery",
+     "noise_cancelling",
+     "comfort"
+    ]
+   },
+   "intent_ms": 10833.9,
+   "category": false,
+   "action": false,
+   "budget": true,
+   "cons": [
+    0,
+    0,
+    0
+   ],
+   "needs": [
+    0,
+    3,
+    0
+   ],
+   "ndcg": {},
+   "top10": {}
+  },
+  {
+   "system": "llm",
+   "id": "O02",
+   "split": "dev",
+   "query": "iphone 14 pro max",
+   "pred": {
+    "category": null,
+    "out_of_scope": true,
+    "should_clarify": false,
+    "max_price": null,
+    "constraints": {},
+    "needs": []
+   },
+   "intent_ms": 2780.8,
+   "category": true,
+   "action": true,
+   "budget": true,
+   "cons": [
+    0,
+    0,
+    0
+   ],
+   "needs": [
+    0,
+    0,
+    0
+   ],
+   "ndcg": {},
+   "top10": {}
+  }
+ ]
+}

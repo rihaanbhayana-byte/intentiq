@@ -74,6 +74,40 @@ def named(text, brands):
             terms.append(w.replace("-", ""))
     return found, terms
 
+QUIET_HINT = re.compile(r"fanless|fan-less|no fans?\b|passive(?:ly)? cool\w*|silent (?:fan|cooling|operation|running)|"
+                        r"(?:quiet|whisper[\s-]quiet|low[\s-]noise) (?:fan|fans|cooling|operation|thermal)|noiseless", re.I)
+LOUD_HINT = re.compile(r"\bgaming\b|\brtx\b|\bgtx\b|geforce|\bomen\b|\brog\b|legion|predator|nitro|alienware|\btuf\b|victus|\bi9\b|\d{4,5}hx?\b", re.I)
+OS_PAT = {"chromeos": re.compile(r"chrome", re.I), "windows": re.compile(r"windows|win ?1[01]", re.I),
+          "macos": re.compile(r"mac ?os|macbook|\bapple\b", re.I)}
+
+
+def quiet_score(r):
+    """(score, note) for fan noise, inferred from the listing: we have no noise measurements.
+    Fanless/quiet listings score high; gaming GPUs and high-wattage CPUs score low."""
+    text = f"{r.get('title') or ''} {r.get('search_text') or ''}"
+    loud = GPU.search(f"{r.get('gpu') or ''} {r.get('title') or ''}") or LOUD_HINT.search(str(r.get("title") or ""))
+    if loud:  # hardware beats marketing copy: a dedicated GPU needs real fans
+        return 0.1, "gaming hardware: likely loud fans"
+    if QUIET_HINT.search(text):
+        return 0.95, "listing says fanless or quiet cooling"
+    tier, _ = cpu_tier(r)
+    if tier is not None and tier >= 0.85:
+        return 0.5, None
+    return 0.8, "no dedicated GPU: likely quieter"
+
+
+def brand_ok(r, brands):
+    from intent import canon_brand
+    b = canon_brand(r.get("brand") or "")
+    t = str(r.get("title") or "").lower()
+    return any(b == x or x in t.split()[:3] for x in brands)
+
+
+def os_ok(r, want):
+    text = f"{r.get('os') or ''} {r.get('title') or ''}"
+    return bool(OS_PAT.get(want, re.compile("$^")).search(text))
+
+
 KEYWORDS = {
     "durability": re.compile(r"waterproof|sweat[\s-]?proof|sweat[\s-]?resistant|\bipx?[4-8]\b|\bip[4-6]\d\b", re.I),
     "comfort": re.compile(r"comfortabl|ergonomic|memory[\s-]foam|cushion|lightweight|light[\s-]?weight", re.I),
@@ -81,6 +115,7 @@ KEYWORDS = {
     "bass": re.compile(r"\bbass\b", re.I),
     "sound_quality": re.compile(r"hi-?fi|hi-?res|high[\s-]?resolution|audiophile|lossless|planar|\baptx\b|\bldac\b|studio", re.I),
     "display": re.compile(r"oled|amoled|qhd|\b4k\b|\b2k\b|retina|\bips\b|\b120hz\b|\b144hz\b|\b165hz\b", re.I),
+    "durability_laptops": re.compile(r"rugged|mil-?std|military|durable|toughbook|spill[\s-]?(?:proof|resistant)|drop[\s-]?tested", re.I),
 }
 BATTERY = [
     re.compile(r"(\d{1,2})\s*(?:\+\s*)?(?:hours?|hrs?|h)\b\s*(?:of\s*)?(?:battery|playtime|play time|playback|talk time)", re.I),
@@ -113,67 +148,79 @@ def battery_hours(text):
     return None
 
 
-def spec_fit(r, cons, cat):
-    """How well the product meets the hard-ish requirements. Returns (score or None, notes)."""
-    parts, notes = [], []
+def spec_fit(r, cons, cat, inferred=()):
+    """How well the product meets the hard-ish requirements. Returns (score or None, notes).
+    A requirement we inferred from a use case counts 0.6 as much as one the shopper stated."""
+    parts, weights, notes = [], [], []
+
+    def add(key, score, note=None):
+        parts.append(score)
+        weights.append(0.6 if key in inferred else 1.0)
+        if note:
+            notes.append(note)
+
+    if cons.get("brands"):
+        ok = brand_ok(r, cons["brands"])
+        add("brands", 1.0 if ok else 0.0, None if ok else f"{r.get('brand')} (not the brand you named)")
     if cat == "laptops":
         ram, sto = num(r["ram_gb"]), num(r["storage_gb"])
         wt, scr = num(r["weight_lb"]), num(r["screen_in"])
         if "min_ram_gb" in cons:
             need = cons["min_ram_gb"]
             if ram is None:
-                parts.append(0.3)
+                add("min_ram_gb", 0.3)
             else:
-                parts.append(short(ram, need))
-                notes.append(f"{ram:g}GB RAM " + (f"meets your {need:g}GB need" if ram >= need else f"(you wanted {need:g}GB)"))
+                add("min_ram_gb", short(ram, need), f"{ram:g}GB RAM " + (f"meets your {need:g}GB need" if ram >= need else f"(you wanted {need:g}GB)"))
         if "min_storage_gb" in cons:
             need = cons["min_storage_gb"]
             if sto is None:
-                parts.append(0.3)
+                add("min_storage_gb", 0.3)
             else:
-                parts.append(short(sto, need))
-                notes.append(f"{sto:g}GB storage " + ("is enough" if sto >= need else f"(you wanted {need:g}GB)"))
+                add("min_storage_gb", short(sto, need), f"{sto:g}GB storage " + ("is enough" if sto >= need else f"(you wanted {need:g}GB)"))
         if cons.get("needs_gpu"):
             has = bool(GPU.search(f"{r['gpu']} {r['title']}"))
-            parts.append(1.0 if has else 0.0)
-            notes.append("dedicated GPU" if has else "no dedicated GPU")
+            add("needs_gpu", 1.0 if has else 0.0, "dedicated GPU" if has else "no dedicated GPU")
         if "max_weight_lb" in cons:
             mx = cons["max_weight_lb"]
             if wt is None:
-                parts.append(0.4)
+                add("max_weight_lb", 0.4)
             else:
-                parts.append(1.0 if wt <= mx else clip01(mx / wt) ** 2)
-                notes.append(f"{wt:g} lb " + ("is under your limit" if wt <= mx else f"(limit {mx:g})"))
+                add("max_weight_lb", 1.0 if wt <= mx else clip01(mx / wt) ** 2, f"{wt:g} lb " + ("is under your limit" if wt <= mx else f"(limit {mx:g})"))
+        if cons.get("os"):
+            ok = os_ok(r, cons["os"])
+            label = {"chromeos": "ChromeOS", "windows": "Windows", "macos": "macOS"}[cons["os"]]
+            add("os", 1.0 if ok else 0.0, label if ok else f"{label} not listed")
         if "screen_in" in cons:
             want = cons["screen_in"]
             if scr is None:
-                parts.append(0.3)
+                add("screen_in", 0.3)
             else:
                 ok = abs(scr - want) <= 0.7
-                parts.append(1.0 if ok else 0.0)
-                notes.append(f"{scr:g}-inch screen" + ("" if ok else f" (you wanted {want:g})"))
+                add("screen_in", 1.0 if ok else 0.0, f"{scr:g}-inch screen" + ("" if ok else f" (you wanted {want:g})"))
     else:
-        if cons.get("anc"):
+        if cons.get("anc") is True:
             ok = truthy(r["has_anc"])
-            parts.append(1.0 if ok else 0.0)
-            notes.append("noise cancelling" if ok else "no noise cancelling listed")
+            add("anc", 1.0 if ok else 0.0, "noise cancelling" if ok else "no noise cancelling listed")
+        elif cons.get("anc") is False:
+            ok = not truthy(r["has_anc"])
+            add("anc", 1.0 if ok else 0.0, "no noise cancelling, as you asked" if ok else "has noise cancelling (you didn't want it)")
         if cons.get("wireless"):
             ok = truthy(r["is_wireless"])
-            parts.append(1.0 if ok else 0.0)
-            notes.append("wireless" if ok else "not wireless")
+            add("wireless", 1.0 if ok else 0.0, "wireless" if ok else "not wireless")
         if cons.get("wired"):
             ok = r["connection"] in ("wired", "both")
-            parts.append(1.0 if ok else 0.0)
-            notes.append("wired" if ok else "not wired")
+            add("wired", 1.0 if ok else 0.0, "wired" if ok else "not wired")
         if "form_factor" in cons:
             ok = r["form_factor"] == cons["form_factor"]
-            parts.append(1.0 if ok else 0.0)
-            notes.append(cons["form_factor"] if ok else f"not {cons['form_factor']}")
-    return (float(np.mean(parts)) if parts else None), notes
+            add("form_factor", 1.0 if ok else 0.0, cons["form_factor"] if ok else f"not {cons['form_factor']}")
+    if not parts:
+        return None, notes
+    return float(np.average(parts, weights=weights)), notes
 
 
-def priority_fit(r, priorities, cat):
-    """Softer preferences (portability, performance, battery...). Returns (score or None, notes)."""
+def priority_fit(r, priorities, cat, price_band=None):
+    """Softer preferences (portability, performance, battery, quiet, value...). Returns (score or None, notes).
+    price_band: (p10, p90) of the candidate prices, used for 'value'."""
     parts, notes = [], []
     for p in priorities:
         if p == "portability" and cat == "laptops":
@@ -190,6 +237,21 @@ def priority_fit(r, priorities, cat):
             parts.append(float(np.mean([clip01((ram or 0) / 16), clip01((sto or 0) / 512), 1.0 if gpu else 0.4, c, c])))
             if cpu is not None and cpu <= 0.35:
                 notes.append(cpu_label)  # Step 8: be honest about weak processors
+        elif p == "quiet" and cat == "laptops":
+            sc, note = quiet_score(r)
+            parts.append(sc)
+            if note:
+                notes.append(note)
+        elif p == "durability" and cat == "laptops":
+            hit = KEYWORDS["durability_laptops"].search(f"{r['title']} {r['search_text']}")
+            parts.append(1.0 if hit else 0.25)
+            if hit:
+                notes.append(f"mentions {hit.group(0).lower()}")
+        elif p == "value":
+            price = num(r["price"])
+            if price is not None and price_band and price_band[1] > price_band[0]:
+                lo, hi = price_band
+                parts.append(clip01((hi - price) / (hi - lo)))
         elif p == "battery":
             h = battery_hours(r["search_text"])
             if h:
@@ -214,9 +276,13 @@ def rank(cand, intent, cat, prior_mean, ranker="A", k=8, brand_cap=3):
     log_max = math.log1p(cand["num_ratings"].max()) or 1.0
     finals, whys, parts = [], [], []
     named_brands, terms = named(intent.get("text", ""), set(cand["brand"].astype(str).str.lower()))  # Step 8
+    named_brands |= set(cons.get("brands") or [])
+    inferred = set(intent.get("inferred") or [])
+    prices = cand["price"].astype(float)
+    band = (float(prices.quantile(0.1)), float(prices.quantile(0.9))) if len(prices) else None
     for _, r in cand.iterrows():
-        sf, n1 = spec_fit(r, cons, cat)
-        pf, n2 = priority_fit(r, pri, cat)
+        sf, n1 = spec_fit(r, cons, cat, inferred)
+        pf, n2 = priority_fit(r, pri, cat, band)
         v, m = float(r["num_ratings"]), 50.0
         bayes = (v / (v + m)) * float(r["avg_rating"]) + (m / (v + m)) * prior_mean
         comps = {

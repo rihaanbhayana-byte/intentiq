@@ -20,7 +20,9 @@ from pydantic import BaseModel
 from parse import CONFIGS, add, any_has, detect_category, explicit_headphones, explicit_laptop, merge, parse_price, retrieval_query
 from rank import rank
 from requirements import cpu_name, derived, report, satisfied, val
+import intent as intent_v2
 import security
+import tracing
 
 ROOT = Path(__file__).resolve().parent.parent
 APP = ROOT / "app"
@@ -129,7 +131,12 @@ def product(r, intent=None, detail=False):
 
 # ---------- intent with editable preferences ----------
 def build_intent(text, cat, prefs=None):
-    """Same logic as parse_query/agent.intent_for, plus shopper edits from the chips."""
+    """Rule-based Intent v2 for a known category, plus shopper edits from the chips (no LLM call)."""
+    return intent_v2.apply_prefs(intent_v2.extract(text, use_llm=False, category=cat).to_legacy(), prefs)
+
+
+def build_intent_v1(text, cat, prefs=None):
+    """Pre-v2 logic, kept only for reference. Same as parse_query/agent.intent_for, plus chip edits."""
     prefs = prefs or {}
     t = text.lower()
     cfg = CONFIGS[cat]
@@ -184,11 +191,13 @@ def chips(intent):
     for u in intent.get("use_cases", []):
         out.append({"kind": "use_case", "key": u, "label": USE_LABEL.get(u, u.replace("_", " ").title())})
     for r in report({"price": None, "category": intent["category"]}, {**intent, "max_price": None, "exclude_brands": []}, intent["category"]):
-        out.append({"kind": "requirement", "key": r["key"], "label": r["label"], "value": intent["constraints"].get(r["key"])})
+        out.append({"kind": "requirement", "key": r["key"], "label": r["label"], "value": intent["constraints"].get(r["key"]),
+                    "source": r.get("source", "stated")})
     for p in intent.get("priorities", []):
         if p == "noise_cancelling" and intent["constraints"].get("anc"):
             continue
-        out.append({"kind": "priority", "key": p, "label": "Prefers " + p.replace("_", " ")})
+        out.append({"kind": "priority", "key": p, "label": "Prefers " + p.replace("_", " "),
+                    "source": (intent.get("needs_source") or {}).get(p, "stated")})
     for b in intent.get("exclude_brands", []):
         out.append({"kind": "exclude_brand", "key": b, "label": f"Not {b.upper() if len(b) <= 3 else b.title()}"})
     return out
@@ -393,7 +402,7 @@ class SearchV2(BaseModel):
 
 
 @router.post("/api/search")
-def search_v2(req: SearchV2):
+def search_v2(req: SearchV2, request: Request):
     q = req.query.strip()
     if not 1 <= len(q) <= 300:
         raise HTTPException(400, "Please enter 1 to 300 characters.")
@@ -401,18 +410,42 @@ def search_v2(req: SearchV2):
         raise HTTPException(400, "Unknown category.")
     if req.sort not in SORTS:
         raise HTTPException(400, "Unknown sort option.")
+    if len(req.session_id) > 64:
+        raise HTTPException(400, "Bad request.")
     ranker = CTX["assign_ranker"](req.session_id)
+    rid = getattr(request.state, "request_id", None)
+    with tracing.start("search", q, req.session_id, rid) as tr:
+        return _search(req, q, ranker, tr)
+
+
+def _search(req, q, ranker, tr):
     t0 = time.perf_counter()
-    t = time.perf_counter()
-    cat = req.category or detect_category(q.lower())
     stages = []
-    if cat is None:
-        CTX["log_events"]([(time.time(), req.session_id, ranker, "needs_category", q, "", "", None)])
-        return {"query": q, "needs_category": True, "categories": [{"id": c, "label": l} for c, l in CAT_LABEL.items()]}
-    intent = build_intent(q, cat, req.prefs.model_dump())
-    stages.append({"stage": "Intent extraction", "ms": round((time.perf_counter() - t) * 1000, 1),
-                   "detail": f"{len(intent['use_cases'])} use cases, {len(intent['constraints'])} requirements, {len(intent['priorities'])} priorities"})
-    ranked, st = ranked_candidates(q, cat, intent, ranker)
+    with tr.span("intent") as sp:
+        it = intent_v2.extract(q, use_llm=security.get_flag("intent_llm_enabled"), category=req.category or None)
+        sp.update(extractor=it.extractor, confidence=it.confidence)
+    understanding = it.to_public()
+    tr.set(intent={**understanding, "query": q}, fallback=it.llm_error)
+    stages.append({"stage": "Intent extraction", "ms": round(it.ms, 1),
+                   "detail": ("LLM" if it.extractor == "llm" else "Rules" + (" (LLM unavailable)" if it.llm_error else ""))
+                   + f", confidence {it.confidence_label}"})
+    now = time.time()
+    if it.out_of_scope:
+        CTX["log_events"]([(now, req.session_id, ranker, "out_of_scope", q, "", "", None, it.wanted_item)])
+        tr.set(n_results=0)
+        cats = ", ".join(c["label"] for c in _category_list())
+        return {"query": q, "out_of_scope": True, "needs_category": False, "understanding": understanding,
+                "message": f"IntentIQ doesn't carry {it.wanted_item or 'that'} yet. Right now it covers {cats}.",
+                "categories": _category_list()}
+    if it.category is None:
+        CTX["log_events"]([(now, req.session_id, ranker, "needs_category", q, "", "", None)])
+        tr.set(n_results=0, clarify=True)
+        return {"query": q, "needs_category": True, "understanding": understanding,
+                "question": it.clarify_question, "categories": _category_list()}
+    cat = it.category
+    intent = intent_v2.apply_prefs(it.to_legacy(), req.prefs.model_dump())
+    with tr.span("retrieve_rank"):
+        ranked, st = ranked_candidates(q, cat, intent, ranker)
     stages += st
     t = time.perf_counter()
     total = len(ranked)
@@ -426,17 +459,31 @@ def search_v2(req: SearchV2):
     stages.append({"stage": "Filters and sorting", "ms": round((time.perf_counter() - t) * 1000, 1),
                    "detail": f"{len(results)} shown, sorted by {req.sort.replace('_', ' ')}"})
     ms = round((time.perf_counter() - t0) * 1000, 1)
-    now = time.time()
-    rows = [(now, req.session_id, ranker, "search", q, cat, "", None)]
+    rows = [(now, req.session_id, ranker, "search", q, cat, "", None, it.extractor)]
     if not results:
         rows.append((now, req.session_id, ranker, "zero_result", q, cat, "", None))
+    if it.llm_error:
+        rows.append((now, req.session_id, ranker, "intent_fallback", q, cat, "", None, it.llm_error[:500]))
     rows += [(now, req.session_id, ranker, "impression", q, cat, p["id"], p["position"]) for p in results]
     CTX["log_events"](rows)
-    sat = sum(satisfied(p["requirements"]) for p in results[:10]) if results else 0
-    return {"query": q, "needs_category": False, "category": cat, "intent": {k: v for k, v in intent.items() if k != "text"},
+    top = results[:10]
+    stated_met = sum(satisfied(p["requirements"], "stated") for p in top)
+    all_met = sum(satisfied(p["requirements"]) for p in top)
+    n_stated = sum(1 for k in (intent["constraints"] or {}) if k not in intent.get("inferred", [])) + bool(intent.get("max_price")) + bool(intent.get("exclude_brands"))
+    tr.set(category=cat, n_results=len(results), top=[p["id"] for p in top], ranker=ranker)
+    return {"query": q, "needs_category": False, "out_of_scope": False, "category": cat,
+            "intent": {k: v for k, v in intent.items() if k != "text"}, "understanding": understanding,
             "chips": chips(intent), "ranker": ranker, "stages": stages, "latency_ms": ms, "total_candidates": total,
             "total_matches": int(len(apply_filters(ranked, req.filters, cat))) if total else 0, "facets": fac,
-            "results": results, "sort": req.sort, "top10_all_met": sat, "data_note": DATA_NOTE}
+            "results": results, "sort": req.sort,
+            "match_summary": {"shown": len(top), "stated_requirements": n_stated, "stated_met": stated_met,
+                              "all_met": all_met, "inferred": len(intent.get("inferred") or []),
+                              "unresolved": it.unresolved},
+            "top10_all_met": stated_met, "data_note": DATA_NOTE}
+
+
+def _category_list():
+    return [{"id": c, "label": l} for c, l in CAT_LABEL.items()]
 
 
 # ---------- comparison ----------
@@ -556,9 +603,15 @@ def assistant_chat(req: ChatV2, request: Request):
         raise HTTPException(429, "You're sending messages quickly. Please wait a minute and try again.")
     agent = CTX["agent"]
     ranker = CTX["assign_ranker"](req.session_id)
-    out = agent.respond(req.session_id, msg, ranker=ranker, reset=req.reset,
-                        mode="auto" if security.get_flag("assistant_llm_enabled") else "rules")
-    sess = agent.sessions[req.session_id]
+    with tracing.start("assistant", msg, req.session_id, getattr(request.state, "request_id", None)) as tr:
+        out = agent.respond(req.session_id, msg, ranker=ranker, reset=req.reset,
+                            mode="auto" if security.get_flag("assistant_llm_enabled") else "rules")
+        sess = agent.sessions[req.session_id]
+        res = sess.get("results")
+        tr.set(category=out.get("category"), extractor=out["mode"], clarify=out["clarify"], fallback=out["fallback_reason"],
+               n_results=None if out["results"] is None else len(out["results"]), tools=out["tools"],
+               guard_problems=out["guard_problems"], reply=(out["reply"] or "")[:600],
+               top=[str(x) for x in res["product_id"].head(10)] if res is not None and len(res) else [])
     pay = _assistant_payload(sess)
     now, cat = time.time(), out.get("category") or ""
     rows = [(now, req.session_id, ranker, "chat_" + out["mode"], msg[:300], cat, "", None)]

@@ -124,13 +124,16 @@ def _retry_after(err, attempt):
 
 
 def chat(messages, tools=None, temperature=0.2, timeout=8, retries=0, deadline=None, cache=False,
-         response_format=None, tool_choice=None, purpose="chat"):
+         response_format=None, tool_choice=None, purpose="chat", models=None, extra=None):
     """Send an OpenAI-style chat request. Returns (assistant_message_dict, provider_name).
 
     timeout: per HTTP request. deadline: total seconds across all providers and retries (default: timeout
     + a little, so interactive callers keep their old behaviour). retries: extra attempts per provider on
     retryable errors. cache: reuse a stored response for an identical request.
+    models / extra: per-provider model override and extra body fields, e.g.
+    models={"groq": "openai/gpt-oss-20b"}, extra={"groq": {"reasoning_effort": "low"}}.
     """
+    models, extra = models or {}, extra or {}
     start = time.time()
     budget = deadline if deadline is not None else (timeout + 2 if retries == 0 else timeout * (retries + 1) * 2 + 60)
     body_base = {"messages": messages, "temperature": temperature}
@@ -139,7 +142,7 @@ def chat(messages, tools=None, temperature=0.2, timeout=8, retries=0, deadline=N
         body_base["tool_choice"] = tool_choice or "auto"
     if response_format:
         body_base["response_format"] = response_format
-    key = _cache_key({**body_base, "ns": purpose}) if cache else None
+    key = _cache_key({**body_base, "ns": purpose, "models": models, "extra": extra}) if cache else None
     if key:
         hit = _cache_get(key)
         if hit:
@@ -150,10 +153,12 @@ def chat(messages, tools=None, temperature=0.2, timeout=8, retries=0, deadline=N
 
     errors = []
     for p in available():
-        if _cooldown.get(p["name"], 0) > time.time() and not retries:
+        model = models.get(p["name"], p["model"])
+        ck = f"{p['name']}:{model}"  # free-tier limits are per model
+        if _cooldown.get(ck, 0) > time.time() and not retries:
             errors.append(f"{p['name']}: rate-limited, cooling down")
             continue
-        body = {"model": p["model"], **body_base}
+        body = {"model": model, **body_base, **extra.get(p["name"], {})}
         for attempt in range(retries + 1):
             left = budget - (time.time() - start)
             if left <= 0.5:
@@ -171,7 +176,7 @@ def chat(messages, tools=None, temperature=0.2, timeout=8, retries=0, deadline=N
                 msg = data["choices"][0]["message"]
                 usage = data.get("usage") or {}
                 pt, ct = usage.get("prompt_tokens") or 0, usage.get("completion_tokens") or 0
-                _report(provider=p["name"], purpose=purpose, ok=True, cached=False,
+                _report(provider=p["name"], model=model, purpose=purpose, ok=True, cached=False,
                         ms=round((time.perf_counter() - t0) * 1000, 1), prompt_tokens=pt, completion_tokens=ct,
                         cost_usd=est_cost(p["name"], pt, ct), error=None)
                 if key:
@@ -181,12 +186,12 @@ def chat(messages, tools=None, temperature=0.2, timeout=8, retries=0, deadline=N
                 STATS["errors"] += 1
                 detail = e.read()[:300].decode("utf-8", "replace")
                 err = f"{p['name']}: HTTP {e.code} {detail}"
-                _report(provider=p["name"], purpose=purpose, ok=False, cached=False,
+                _report(provider=p["name"], model=model, purpose=purpose, ok=False, cached=False,
                         ms=round((time.perf_counter() - t0) * 1000, 1), prompt_tokens=0, completion_tokens=0,
                         cost_usd=0.0, error=err[:200])
                 if e.code == 429:
                     STATS["rate_limited"] += 1
-                    _cooldown[p["name"]] = time.time() + _retry_after(e, 3)
+                    _cooldown[ck] = time.time() + _retry_after(e, 3)
                 if e.code in RETRYABLE and attempt < retries:
                     STATS["retries"] += 1
                     time.sleep(min(_retry_after(e, attempt), max(0.0, budget - (time.time() - start) - 1)))
@@ -196,7 +201,7 @@ def chat(messages, tools=None, temperature=0.2, timeout=8, retries=0, deadline=N
             except Exception as e:  # network error, timeout, bad JSON
                 STATS["errors"] += 1
                 err = f"{p['name']}: {type(e).__name__}: {e}"
-                _report(provider=p["name"], purpose=purpose, ok=False, cached=False,
+                _report(provider=p["name"], model=model, purpose=purpose, ok=False, cached=False,
                         ms=round((time.perf_counter() - t0) * 1000, 1), prompt_tokens=0, completion_tokens=0,
                         cost_usd=0.0, error=err[:200])
                 if attempt < retries:
