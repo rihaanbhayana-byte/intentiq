@@ -36,6 +36,21 @@ MODEL_BRANDS = {
 UNIT = re.compile(r"^\d+(?:\.\d+)?(?:gb|tb|lbs?|hz|k|in|inch|mah|mm|hrs?|h|ms|db|w)$")
 
 
+KIDS = re.compile(r"\b(kids?|children|child|toddlers?|boys|girls)\b", re.I)
+KIDS_Q = re.compile(r"\b(kids?|child|children|son|daughter|toddlers?|school|classroom|students?|boys?|girls?|grandchild|grandkids?|teen)\b", re.I)
+BULK = re.compile(r"\b(?:(?:[5-9]|\d{2,3})\s*-?\s*(?:pack|pcs|pieces|count)|multi-?pack|bulk|wholesale|classroom|\d{2,3}\s*x)\b", re.I)
+BULK_Q = re.compile(r"\b(bulk|pack|classroom|school|multipack|wholesale|several|many)\b", re.I)
+
+
+def mismatch(title, query):
+    """(multiplier, note) when a product is clearly for a different shopper than the query describes."""
+    if KIDS.search(title) and not KIDS_Q.search(query):
+        return 0.72, "made for kids"
+    if BULK.search(title) and not BULK_Q.search(query):
+        return 0.65, "sold as a bulk multipack"
+    return 1.0, None
+
+
 def cpu_tier(r):
     """(score 0-1, label) from the processor field, else the title. (None, None) if unknown."""
     for text in (str(r.get("processor") or ""), str(r.get("title") or "")):
@@ -197,7 +212,7 @@ def rank(cand, intent, cat, prior_mean, ranker="A", k=8, brand_cap=3):
     cons, pri = intent["constraints"], intent["priorities"]
     rel_max = cand["score"].max() or 1.0
     log_max = math.log1p(cand["num_ratings"].max()) or 1.0
-    finals, whys = [], []
+    finals, whys, parts = [], [], []
     named_brands, terms = named(intent.get("text", ""), set(cand["brand"].astype(str).str.lower()))  # Step 8
     for _, r in cand.iterrows():
         sf, n1 = spec_fit(r, cons, cat)
@@ -215,10 +230,13 @@ def rank(cand, intent, cat, prior_mean, ranker="A", k=8, brand_cap=3):
         score = sum(w[c] * x for c, x in used.items()) / sum(w[c] for c in used)
         title = re.sub(r"[\s-]", "", str(r["title"]).lower())
         exact = bool(terms) and all(t.replace("-", "") in title for t in terms)
-        finals.append(score + (0.25 if exact else 0.0))  # Step 8: boost the exact model they named
-        notes = (["matches the model you named"] if exact else []) + (n1 + n2)[:4] + [f"rated {r['avg_rating']:.1f} by {int(v):,} buyers"]
+        mult, mis = mismatch(str(r["title"]), intent.get("text", ""))
+        finals.append((score + (0.25 if exact else 0.0)) * mult)  # Step 8 exact-model boost; mismatch penalty
+        parts.append({**{c: (None if x is None else round(float(x), 4)) for c, x in comps.items()},  # kept for the UI
+                      "weights": {c: w[c] for c in comps}, "exact_model": exact, "penalty": mis})
+        notes = (["matches the model you named"] if exact else []) + ([f"ranked lower: {mis}"] if mis else []) + (n1 + n2)[:4] + [f"rated {r['avg_rating']:.1f} by {int(v):,} buyers"]
         whys.append(" | ".join(notes))
-    out = cand.assign(final=finals, why=whys).sort_values("final", ascending=False)
+    out = cand.assign(final=finals, why=whys, breakdown=parts).sort_values("final", ascending=False)
 
     chosen, counts, skipped = [], {}, []
     for i, r in out.iterrows():

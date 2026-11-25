@@ -49,6 +49,12 @@ def check(expect, r, sess):
         elif key == "no_brand":
             if df is None or (df["brand"].astype(str).str.lower() == val.lower()).any():
                 fails.append(f"brand {val} still shown" if df is not None else "no results")
+        elif key == "compare_count" and len(r.get("compare_refs") or []) < val:
+            fails.append(f"compared {len(r.get('compare_refs') or [])} products (want {val})")
+        elif key == "from_results" and (r["mode"] == "results") != val:
+            fails.append(f"answered by {r['mode']} (want answer from results on screen)")
+        elif key == "reply_has" and not all(w.lower() in r["reply"].lower() for w in ([val] if isinstance(val, str) else val)):
+            fails.append(f"reply missing {val}")
         elif key == "min_results" and (df is None or len(df) < val):
             fails.append(f"fewer than {val} results")
         elif key == "results_meet":
@@ -95,6 +101,7 @@ def summary(rows):
         "questions that were needed": f"{len(good_ask)}/{len(asked)}" if asked else "0/0",
         "answers blocked by the safety check": sum(r["guard"] for r in rows),
         "turns answered by the rule planner": sum(r["mode_used"] == "rules" for r in rows),
+        "turns answered from results on screen": sum(r["mode_used"] == "results" for r in rows),
         "LLM calls": sum(r["llm_calls"] for r in rows),
         "median latency (ms)": f"{ms[len(ms) // 2]:.0f}",
         "p95 latency (ms)": f"{ms[min(len(ms) - 1, int(len(ms) * 0.95))]:.0f}",
@@ -128,6 +135,11 @@ def main():
               "those were replaced with a template answer before the user saw them."]
     Path("eval").mkdir(exist_ok=True)
     Path("eval/agent_results.md").write_text("\n".join(lines) + "\n")
+    import json
+    Path("eval/agent_results.json").write_text(json.dumps({
+        "run_at": datetime.now().isoformat(timespec="seconds"), "conversations": len(cases), "modes": a.mode,
+        "summary": sums, "failures": [{"mode": m, "case": r["case"], "turn": r["turn"], "say": r["say"], "fails": r["fails"]}
+                                      for m, rows in results.items() for r in rows if not r["pass"]]}, indent=1))
     print("\n" + "\n".join(lines) + "\n\nSaved eval/agent_results.md")
 
 

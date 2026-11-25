@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sign in · IntentIQ Console</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230f1b3d'/%3E%3Cpath d='M16 8v4M16 20v4M8 16h4M20 16h4' stroke='white' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/static/css/app.css">
+<link rel="stylesheet" href="/static/css/admin.css">
+</head>
+<body class="console">
+<main class="login-wrap" id="main">
+  <section class="panel login" aria-labelledby="t">
+    <div class="logo"><span class="logo-mark"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/></svg></span>IntentIQ Console</div>
+    <h1 id="t">Sign in</h1>
+    <p class="sub">For the IntentIQ team. Shoppers don't need an account.</p>
+    <form id="f" novalidate>
+      <label>Username <input class="input" name="username" autocomplete="username" required maxlength="64" autofocus></label>
+      <label>Password <input class="input" name="password" type="password" autocomplete="current-password" required maxlength="1024"></label>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn btn-primary" type="submit" id="go">Sign in</button>
+    </form>
+    <p class="fine">No account? An admin creates one in the terminal with <code>python src/admin_cli.py create-user</code>. <a href="/">Back to the store</a></p>
+  </section>
+</main>
+<script type="module" src="/static/admin/login.js"></script>
+</body>
+</html>

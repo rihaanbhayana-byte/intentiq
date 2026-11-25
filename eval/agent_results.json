@@ -1,0 +1,96 @@
+{
+ "run_at": "2026-11-24T20:40:31",
+ "conversations": 11,
+ "modes": [
+  "rules",
+  "llm"
+ ],
+ "summary": {
+  "rules": {
+   "turns passed": "19/22",
+   "conversations fully passed": "8/11",
+   "asked when it should": "2/2",
+   "questions that were needed": "2/5",
+   "answers blocked by the safety check": 0,
+   "turns answered by the rule planner": 19,
+   "turns answered from results on screen": 3,
+   "LLM calls": 0,
+   "median latency (ms)": "17",
+   "p95 latency (ms)": "38"
+  },
+  "llm": {
+   "turns passed": "19/22",
+   "conversations fully passed": "8/11",
+   "asked when it should": "2/2",
+   "questions that were needed": "2/5",
+   "answers blocked by the safety check": 1,
+   "turns answered by the rule planner": 15,
+   "turns answered from results on screen": 3,
+   "LLM calls": 7,
+   "median latency (ms)": "70",
+   "p95 latency (ms)": "8125"
+  }
+ },
+ "failures": [
+  {
+   "mode": "rules",
+   "case": "A04-flights",
+   "turn": 1,
+   "say": "something to block noise on long flights",
+   "fails": [
+    "category None != headphones",
+    "constraint anc=None (want True)",
+    "fewer than 2 of top 3 meet {'anc': True}"
+   ]
+  },
+  {
+   "mode": "rules",
+   "case": "A06-implicit-category",
+   "turn": 1,
+   "say": "computer for a student that lasts all day",
+   "fails": [
+    "category None != laptops"
+   ]
+  },
+  {
+   "mode": "rules",
+   "case": "A09-only-one-question",
+   "turn": 2,
+   "say": "not sure, something under $100",
+   "fails": [
+    "clarify should be False",
+    "max_price None != 100"
+   ]
+  },
+  {
+   "mode": "llm",
+   "case": "A04-flights",
+   "turn": 1,
+   "say": "something to block noise on long flights",
+   "fails": [
+    "category None != headphones",
+    "constraint anc=None (want True)",
+    "fewer than 2 of top 3 meet {'anc': True}"
+   ]
+  },
+  {
+   "mode": "llm",
+   "case": "A06-implicit-category",
+   "turn": 1,
+   "say": "computer for a student that lasts all day",
+   "fails": [
+    "category None != laptops"
+   ]
+  },
+  {
+   "mode": "llm",
+   "case": "A09-only-one-question",
+   "turn": 2,
+   "say": "not sure, something under $100",
+   "fails": [
+    "clarify should be False",
+    "max_price None != 100"
+   ]
+  }
+ ]
+}

@@ -8,19 +8,23 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 ROOT = Path(__file__).resolve().parent.parent
 os.chdir(ROOT)  # the data paths in search.py are relative to the project root
 
-from parse import parse_query  # noqa: E402
+from parse import parse_query, retrieval_query  # noqa: E402
 from rank import rank  # noqa: E402
 from search import Searcher  # noqa: E402
+import observability  # noqa: E402
+import security  # noqa: E402
 
 DB = ROOT / "data" / "events.db"
-app = FastAPI(title="IntentIQ")
+app = FastAPI(title="IntentIQ", docs_url=None, redoc_url=None, openapi_url=None)  # no public API explorer
+observability.install(app)
 searcher = Searcher()
 CAT_MEAN = searcher.df.groupby("category")["avg_rating"].mean().to_dict()
 
@@ -61,7 +65,11 @@ def card(r):
 
 
 def assign_ranker(session_id):
-    """Deterministic 50/50 split: the same visitor always sees the same ranker."""
+    """Deterministic 50/50 split: the same visitor always sees the same ranker.
+    An admin can force one ranker for everyone with the ranker_assignment setting."""
+    forced = security.get_flag("ranker_assignment")
+    if forced in ("A", "B"):
+        return forced
     return "A" if int(hashlib.md5(session_id.encode()).hexdigest(), 16) % 2 == 0 else "B"
 
 
@@ -93,7 +101,7 @@ def run_search(query, category, ranker):
     cat = category or intent["category"]
     if cat is None:
         return {"needs_category": True, "category": None, "intent": intent, "results": []}
-    cand = searcher.search(query, cat, intent["max_price"], k=100, mode="hybrid")
+    cand = searcher.search(retrieval_query(query), cat, intent["max_price"], k=100, mode="hybrid")
     if cand.empty:
         return {"needs_category": False, "category": cat, "intent": intent, "results": []}
     out = rank(cand, intent, cat, CAT_MEAN[cat], ranker, k=8, brand_cap=3)
@@ -110,16 +118,11 @@ class SearchReq(BaseModel):
 
 class FeedbackReq(BaseModel):
     session_id: str
-    event: str  # click | up | down | compare
+    event: str  # click | up | down | compare | save | unsave
     product_id: str
     query: str = ""
     category: str = ""
     position: int | None = None
-
-
-@app.get("/")
-def home():
-    return FileResponse(ROOT / "app" / "index.html")
 
 
 @app.post("/search")
@@ -150,9 +153,13 @@ def search(req: SearchReq):
 
 
 @app.post("/feedback")
-def feedback(req: FeedbackReq):
-    if req.event not in ("click", "up", "down", "compare"):
+def feedback(req: FeedbackReq, request: Request):
+    if req.event not in ("click", "up", "down", "compare", "save", "unsave"):
         raise HTTPException(400, "Unknown event.")
+    if len(req.session_id) > 64 or len(req.product_id) > 32 or len(req.category) > 20:
+        raise HTTPException(400, "Bad request.")
+    if security.rate_limited(f"feedback:{security.client_ip(request)}", 240, 60):
+        raise HTTPException(429, "Too many requests.")
     log_events([(time.time(), req.session_id, assign_ranker(req.session_id), req.event,
                  req.query[:300], req.category, req.product_id, req.position)])
     return {"ok": True}
@@ -176,7 +183,7 @@ def highlights(cards, cat):
     return out
 
 
-@app.get("/compare")
+@app.get("/compare_legacy")
 def compare(ids: str = Query(...)):
     id_list = [i for i in ids.split(",") if i][:3]
     df = searcher.df[searcher.df["product_id"].isin(id_list)]
@@ -190,16 +197,7 @@ def compare(ids: str = Query(...)):
             "highlights": highlights(cards, cat)}
 
 
-@app.get("/stats")
-def stats():
-    """Aggregate event counts per ranker (used later for the A/B write-up)."""
-    con = db()
-    rows = con.execute("SELECT ranker, event, COUNT(*) FROM events GROUP BY ranker, event").fetchall()
-    con.close()
-    out = {}
-    for ranker, event, n in rows:
-        out.setdefault(ranker, {})[event] = n
-    return out
+# /stats moved behind sign-in: see /admin/api/experiments (Ranking Experiments in the console).
 
 
 # ---------- Step 7: the chat agent ----------
@@ -214,18 +212,16 @@ class ChatReq(BaseModel):
     reset: bool = False
 
 
-@app.get("/agent")
-def agent_page():
-    return FileResponse(ROOT / "app" / "agent.html")
-
-
 @app.post("/chat")
-def chat(req: ChatReq):
+def chat(req: ChatReq, request: Request):
     msg = req.message.strip()
     if not 1 <= len(msg) <= 500:
         raise HTTPException(400, "Message must be 1-500 characters.")
+    if security.rate_limited(f"chat:{security.client_ip(request)}", security.get_flag("chat_rate_limit_per_min"), 60):
+        raise HTTPException(429, "You're sending messages quickly. Please wait a minute.")
     ranker = assign_ranker(req.session_id)
-    out = agent.respond(req.session_id, msg, ranker=ranker, reset=req.reset)
+    out = agent.respond(req.session_id, msg, ranker=ranker, reset=req.reset,
+                        mode="auto" if security.get_flag("assistant_llm_enabled") else "rules")
     df = out.pop("results")
     cards = [card(r) for _, r in df.iterrows()] if df is not None else []
     now, sid, cat = time.time(), req.session_id, out.get("category") or ""
@@ -245,3 +241,19 @@ def chat(req: ChatReq):
     return {"reply": out["reply"], "clarify": out["clarify"], "mode": out["mode"], "provider": out["provider"],
             "fallback_reason": bool(out["fallback_reason"]), "guard": out["guard"], "category": out["category"],
             "intent": intent, "results": cards, "ranker": ranker, "latency_ms": out["latency_ms"]}
+
+
+# ---------- Redesign: discovery pages and /api/* (see discovery.py) ----------
+import discovery  # noqa: E402
+
+discovery.setup(searcher=searcher, agent=agent, cat_mean=CAT_MEAN, log_events=log_events,
+                assign_ranker=assign_ranker, db=db)
+app.include_router(discovery.router)
+
+# ---------- IntentIQ Console (internal, signed-in only; see admin.py and security.py) ----------
+import admin  # noqa: E402
+
+admin.setup(discovery)
+security.db().close()  # create the auth tables at startup
+app.include_router(admin.router)
+app.mount("/static", StaticFiles(directory=ROOT / "app" / "static"), name="static")

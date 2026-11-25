@@ -158,7 +158,7 @@ $("#cmpClear").addEventListener("click", () => {
 $("#cmpBtn").addEventListener("click", async () => {
   const ids = [...selected.keys()];
   try {
-    const r = await fetch("/compare?ids=" + ids.map(encodeURIComponent).join(","));
+    const r = await fetch("/compare_legacy?ids=" + ids.map(encodeURIComponent).join(","));
     if (!r.ok) throw new Error((await r.json()).detail);
     const d = await r.json();
     ids.forEach((id) => send("compare", { product_id: id }, null));

@@ -23,9 +23,9 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import llm  # noqa: E402
-from parse import (CONFIGS, add, any_has, detect_category, explicit_headphones,  # noqa: E402
+from parse import (CONFIGS, add, any_has, detect_category, explicit_headphones, retrieval_query,  # noqa: E402
                    explicit_laptop, merge, parse_price)
-from rank import rank  # noqa: E402
+from rank import battery_hours, cpu_tier, rank  # noqa: E402
 
 ALL_PRIORITIES = sorted({p for cfg in CONFIGS.values() for p in cfg["priorities"]} |
                         {p for cfg in CONFIGS.values() for uc in cfg["use_cases"].values() for p in uc.get("priorities", [])})
@@ -78,8 +78,11 @@ Rules:
   "hates wires" -> wireless; "cheaper" -> a max_price below the prices shown.
 - Only mention products from the latest search results, by their ref number in square brackets, e.g. [1].
   Never invent products, specs or prices. Only write prices exactly as listed in the results.
+- To compare products, call compare_products with their ref numbers. Battery figures come only from
+  'battery_listed_hours' in the results; if it's missing, say the listing doesn't state it.
 - Answer in under 120 words: the best pick and why, one or two alternatives with their trade-off, and any
-  requirement that nothing met. Use the 'why' notes honestly, including misses like "(you wanted 16GB)"."""
+  requirement that nothing met. Use the 'why' notes honestly, including misses like "(you wanted 16GB)".
+- Write plain sentences. No markdown: no asterisks, no headings, no bullet symbols."""
 
 CHEAPER = re.compile(r"\b(cheaper|less expensive|lower price|more affordable|too expensive|too pricey|cheapest)\b", re.I)
 LIGHTER = re.compile(r"\b(lighter|less heavy|more portable|too heavy)\b", re.I)
@@ -167,10 +170,16 @@ class Agent:
         if ov.get("form_factor") in ("over-ear", "on-ear", "in-ear"):
             c["form_factor"] = ov["form_factor"]
         add(intent["priorities"], [p for p in ov.get("priorities", []) if p in ALL_PRIORITIES])
+        for k in ov.get("remove", []):  # preferences the shopper removed from the chips
+            if k == "max_price":
+                intent["max_price"] = None
+            c.pop(k, None)
+            if k in intent["priorities"]:
+                intent["priorities"].remove(k)
         excl = sorted({str(b).lower().strip() for b in ov.get("exclude_brands", []) if str(b).strip()})
         intent["exclude_brands"] = excl
 
-        cand = self.s.search(request, cat, intent["max_price"], k=100, mode="hybrid")
+        cand = self.s.search(retrieval_query(request), cat, intent["max_price"], k=100, mode="hybrid")
         if excl and not cand.empty:
             cand = cand[~cand["brand"].astype(str).str.lower().isin(excl)]
         out = rank(cand, intent, cat, self.cat_mean[cat], ranker, k=8, brand_cap=3) if not cand.empty else cand
@@ -184,7 +193,8 @@ class Agent:
         return {"understood": understood, "results": [
             {"ref": i, "id": str(r["product_id"]), "title": str(r["title"])[:90], "brand": str(r["brand"]),
              "price": round(float(r["price"]), 2), "rating": _f(r["avg_rating"], "{:.1f}"),
-             "num_ratings": int(r["num_ratings"]), "specs": spec_str(r, cat), "why": r.get("why", "")}
+             "num_ratings": int(r["num_ratings"]), "specs": spec_str(r, cat), "why": r.get("why", ""),
+             "battery_listed_hours": battery_hours(f"{r['title']} {r.get('search_text', '')}")}
             for i, (_, r) in enumerate(out.iterrows(), 1)]}
 
     def _compare(self, sess, refs):
@@ -241,10 +251,84 @@ class Agent:
                         res["searched"] = True
                 elif name == "compare_products":
                     out = self._compare(sess, args.get("refs") or [])
+                    res["compare_refs"] = [x for x in (args.get("refs") or []) if isinstance(x, int)][:4]
                 else:
                     out = {"error": f"unknown tool {name}"}
                 msgs.append({"role": "tool", "tool_call_id": c["id"], "content": json.dumps(out, default=str)[:8000]})
         return res  # ran out of steps: reply stays None and the template is used
+
+    # ---------- questions about the results already shown (no LLM needed) ----------
+    def _refs_in(self, text, n):
+        words = {"one": 1, "two": 2, "three": 3, "four": 4, "first": 1, "second": 2, "third": 3, "fourth": 4}
+        m = re.search(r"\btop\s+(two|three|four|2|3|4)\b", text)
+        if m:
+            k = int(words.get(m.group(1), m.group(1)) if not m.group(1).isdigit() else m.group(1))
+            return list(range(1, min(k, n) + 1))
+        refs = [int(x) for x in re.findall(r"(?:\[|#|\bnumber\s|\bno\.?\s?)(\d{1,2})", text)]
+        refs += [words[w] for w in re.findall(r"\b(first|second|third|fourth)\b", text)]
+        if not refs:
+            refs = [int(x) for x in re.findall(r"\b(\d)\b", text)]
+        return [r for r in dict.fromkeys(refs) if 1 <= r <= n]
+
+    def _answer_about_results(self, sess, msg):
+        df = sess["results"]
+        if df is None or df.empty:
+            return None
+        t = msg.lower()
+        n = len(df)
+        cat = sess["category"]
+        res = {"clarify": False, "searched": False, "llm_calls": 0, "provider": None, "tools": ["results_qa"]}
+        name = lambda i: f"[{i}] {df.iloc[i - 1]['brand']}"  # noqa: E731
+        price = lambda i: f"${float(df.iloc[i - 1]['price']):,.0f}"  # noqa: E731
+        if re.search(r"\bcompar", t):
+            refs = self._refs_in(t, n) or list(range(1, min(3, n) + 1))
+            if len(refs) < 2:
+                refs = list(range(1, min(3, n) + 1))
+            lines = [f"Comparing {', '.join(name(i) for i in refs)}:"]
+            for i in refs:
+                r = df.iloc[i - 1]
+                lines.append(f"{name(i)} at {price(i)}: {spec_str(r, cat)}, rated {float(r['avg_rating']):.1f} by {int(r['num_ratings']):,}.")
+            cheap = min(refs, key=lambda i: float(df.iloc[i - 1]["price"]))
+            best = max(refs, key=lambda i: (float(df.iloc[i - 1]["avg_rating"]), int(df.iloc[i - 1]["num_ratings"])))
+            lines.append(f"Cheapest: {name(cheap)}. Best rated: {name(best)}. The side-by-side view has every spec.")
+            res.update(reply="\n".join(lines), compare_refs=refs)
+            return res
+        if re.search(r"\bwhy\b", t) and re.search(r"recommend|rank|pick|top|first|best|this|\[|#|\d", t):
+            refs = self._refs_in(t, n) or [1]
+            i = refs[0]
+            r = df.iloc[i - 1]
+            notes = [x for x in str(r.get("why", "")).split(" | ") if x]
+            pos = "ranks first" if i == 1 else f"ranks #{i}"
+            reply = f"{name(i)} {pos} because: " + "; ".join(notes) + "."
+            res.update(reply=reply, focus_ref=i)
+            return res
+        question = bool(re.search(r"^\s*(which|what|does|do|how|is|are)\b|\?\s*$|\bwhich\b", t))
+        if question and re.search(r"battery|playtime|lasts? (?:the )?longe|longest", t):
+            listed = [(i, battery_hours(f"{df.iloc[i - 1]['title']} {df.iloc[i - 1].get('search_text', '')}")) for i in range(1, n + 1)]
+            have = [(i, h) for i, h in listed if h]
+            if not have:
+                res["reply"] = "None of these listings state a battery life, so I can't say which lasts longer without guessing."
+            else:
+                have.sort(key=lambda x: -x[1])
+                top = have[0]
+                others = ", ".join(f"{name(i)} {h:g} hrs" for i, h in have[1:4])
+                missing = n - len(have)
+                res["reply"] = (f"{name(top[0])} lists the longest battery life: {top[1]:g} hours." + (f" Others: {others}." if others else "") +
+                                (f" {missing} of the {n} don't state battery life in their listing." if missing else ""))
+                res["focus_ref"] = top[0]
+            return res
+        if question and re.search(r"cheapest|lightest|highest rated|best rated|most (?:ram|memory|storage)", t):
+            key = ("price", min, "the lowest 2023 price") if "cheapest" in t else ("weight_lb", min, "the lowest weight") if "lightest" in t else \
+                  ("avg_rating", max, "the highest rating") if "rated" in t else ("ram_gb" if re.search("ram|memory", t) else "storage_gb", max, "the most " + ("memory" if re.search("ram|memory", t) else "storage"))
+            vals = [(i, df.iloc[i - 1].get(key[0])) for i in range(1, n + 1)]
+            vals = [(i, float(v)) for i, v in vals if v is not None and not pd.isna(v)]
+            if not vals:
+                res["reply"] = "These listings don't state that, so I can't compare them on it."
+                return res
+            i, v = key[1](vals, key=lambda x: x[1])
+            res.update(reply=f"{name(i)} has {key[2]} of these results ({price(i) if key[0] == 'price' else f'{v:g}'}).", focus_ref=i)
+            return res
+        return None
 
     # ---------- rule-based planner (no LLM) ----------
     def _apply_refinements(self, text, cat, ov, sess):
@@ -332,7 +416,11 @@ class Agent:
         sess = self.session(sid, reset)
         msg = message.strip()[:500]
         out, fallback = None, None
-        if mode == "llm" or (mode == "auto" and llm.available()):
+        if not reset:
+            out = self._answer_about_results(sess, msg)
+            if out is not None:
+                out["mode"] = "results"
+        if out is None and (mode == "llm" or (mode == "auto" and llm.available())):
             try:
                 out = self._respond_llm(sess, msg, ranker)
                 out["mode"] = "llm"
@@ -340,12 +428,21 @@ class Agent:
                 fallback = str(e)[:300]
             except Exception as e:  # never let an LLM hiccup break the page
                 fallback = f"agent error: {type(e).__name__}: {e}"[:300]
+        # The AI may ask a follow-up in plain text instead of using ask_user. Treat it as a question.
+        if out is not None and out["mode"] == "llm" and not out["clarify"] and not out["searched"] \
+                and out.get("reply") and out["reply"].rstrip().endswith("?") and sess["results"] is None:
+            out["clarify"] = True
+        # Never two questions in a row: if we already asked and can now tell the category, search instead.
+        if out is not None and out["clarify"] and sess["asked"] >= 1 and detect_category(f"{sess['pending']} {msg}".lower()):
+            out = None
+        if out is not None and out["clarify"]:
+            sess["pending"] = f"{sess['pending']} {msg}".strip()  # remember what they said, for the rules fallback
         if out is None:
             out = self._respond_rules(sess, msg, ranker)
             out["mode"] = "rules"
         out["guard_problems"] = []
         if out["clarify"]:
-            sess["asked"] += 1 if out["mode"] == "llm" else 0
+            sess["asked"] += 1 if out["mode"] == "llm" else 0  # the rules path counts its own question
         else:
             sess["asked"] = 0
             if out["reply"]:
@@ -358,6 +455,7 @@ class Agent:
             "fallback_reason": fallback, "guard": bool(out["guard_problems"]), "guard_problems": out["guard_problems"],
             "category": sess["category"], "intent": sess["intent"], "tools": out["tools"], "llm_calls": out["llm_calls"],
             "results": sess["results"] if out["searched"] else None,
+            "compare_refs": out.get("compare_refs") or [], "focus_ref": out.get("focus_ref"),
             "latency_ms": round((time.perf_counter() - t0) * 1000, 1),
         }
 

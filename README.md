@@ -12,7 +12,9 @@ Built to run at **$0**: open-source embeddings, a local SQLite event log, and fr
 
 ## Results at a glance
 
-Measured on a 30-query golden set (15 laptop, 15 headphone queries), top 10 results:
+Measured on a 30-query golden set (15 laptop, 15 headphone queries), top 10 results.
+
+> **Read these as development-set numbers.** The Step 8 ranking fixes were designed after inspecting failures on these same 30 queries, so the gains are likely optimistic. A frozen held-out test set comes next. The full leakage analysis is in [docs/AUDIT.md](docs/AUDIT.md#3-leakage-and-circularity-findings).
 
 | | Raw retrieval | Ranker A (with popularity) | Ranker B (no popularity) |
 |---|---|---|---|
@@ -37,6 +39,41 @@ Measured on a 30-query golden set (15 laptop, 15 headphone queries), top 10 resu
 The LLM handles what rules can't: "something to block noise on long flights" becomes headphones with noise cancelling, and "not sure, something under $100" gets a search instead of a second question.
 
 ---
+
+## The product experience
+
+| Page | What it does |
+|---|---|
+| **Discover** (`/`) | Natural-language search, example queries, category browsing and rule-based collections with live counts, top-rated sections built from the catalog |
+| **Search** (`/search`) | Interpreted intent, editable preference chips (budget, use cases, requirements, excluded brands), filters with facet counts, five sort orders, per-product requirement checks, "why it's here" and "why it ranks here" |
+| **Assistant** (`/assistant`) | Chat on the left, live recommendations on the right. Remembers requirements across turns, handles "cheaper", "lighter", "exclude HP", and answers "compare the top three", "why is #2 recommended?" and "which has better battery life?" from the results on screen |
+| **Compare** (`/compare`) | Side-by-side specs with best values marked, requirement matching, strengths and weaknesses computed from listed data, and a "best match" pick that names the requirements behind it, with trade-offs |
+| **Saved** (`/saved`) | Heart any product to shortlist it. Stored in the browser only; no account needed |
+
+Technical metrics are not shown to shoppers. They live in the signed-in console below.
+
+## IntentIQ Console (`/admin`)
+
+An internal app with its own sign-in, separate from the store. Every page and API is checked on the server: no session means a redirect to the sign-in page (pages) or `401` (APIs); the wrong role means `403`.
+
+| Section | What it shows (all from real sources) |
+|---|---|
+| Overview | Sessions, searches, assistant turns, CTR, zero-result and fallback rates; offline NDCG with its caveat |
+| Search Intelligence | Top queries with CTR, zero-result queries, undetected categories, CTR by position, searches per day |
+| AI Evaluation | Keyword vs semantic vs hybrid vs rankers on every metric, how each is calculated, head-to-head, weakest queries, bias audit, agent tests, and the leakage caveats |
+| Ranking Experiments | A vs B by arm with Wilson 95% intervals and a two-proportion test, refusing to call a winner under 100 sessions per arm |
+| Query Explorer | Traces one query through intent, BM25, embeddings, fusion and both rankers, with timings and score breakdowns |
+| Agent Monitoring | How turns were answered (LLM, rules, from results), fallback / clarification / safety-check rates, provider status, recent turns |
+| Model Registry | Every retrieval, ranking and LLM component, how it was built, and its offline score |
+| Catalog Management | Spec completeness per field, brands, price range, searchable product table with missing fields (read-only) |
+| User Analytics | Sessions per day, funnel (searched, opened, saved/compared), entry points |
+| System Health | Requests, p50/p95/p99 latency and error rates per endpoint group, file sizes, runtime |
+| Security and Audit Logs | Admins only: sign-ins, denied requests, CSRF failures, settings changes, active sessions, accounts |
+| Settings | Feature flags (assistant LLM on/off, force ranker A or B, chat rate limit). Admins edit, analysts read |
+
+Security design: Argon2id passwords, server-side sessions with hashed tokens, HttpOnly SameSite=Strict cookies (Secure in production), 8-hour and 60-minute idle expiry, CSRF token plus Origin check, login rate limits, strict Content-Security-Policy, and an audit log. See [docs/SECURITY.md](docs/SECURITY.md).
+
+Missing specs are shown as "Not listed", never guessed. Every price is labelled as a 2023 listing. The dashboard only shows numbers from `eval/results_*.json`, `eval/agent_results.json`, the event log, or a trace you run.
 
 ## How it works
 
@@ -94,7 +131,7 @@ flowchart LR
 
 ## Known limitations
 
-- **Small golden set.** 30 queries; differences under about 0.03 NDCG are noise.
+- **Small golden set, used for tuning.** 30 queries; differences under about 0.03 NDCG are noise, and the same queries guided the Step 8 fixes (see the audit).
 - **Label bias.** Rule-based labels reward the same specs the ranker scores; LLM-judge labels reduce that, and were spot-checked against human grades.
 - **Battery life** is read from listing text, since there is no battery field. Review-based aspect scores are the next step.
 - **2023 prices**, two categories (laptops, headphones), English only.
@@ -111,8 +148,20 @@ uv pip install -r requirements.txt
 # optional: free keys for the LLM agent (without them it uses rules)
 cp .env.example .env        # paste GROQ_API_KEY / GEMINI_API_KEY
 
+# create a console account (you'll be asked for a password; it's never stored in plain text)
+python src/admin_cli.py create-user yourname              # role: admin
+python src/admin_cli.py create-user teammate --role analyst
+
 uvicorn api:app --app-dir src --reload
-# search page: http://127.0.0.1:8000    chat agent: http://127.0.0.1:8000/agent
+# store:   http://127.0.0.1:8000
+# console: http://127.0.0.1:8000/admin
+```
+
+Run the tests (no model download, uses a synthetic catalog in a temp folder):
+
+```bash
+uv pip install -r requirements-dev.txt
+python -m pytest
 ```
 
 Reproduce the numbers:
@@ -133,13 +182,17 @@ src/
   parse.py                              rule-based intent parser
   rank.py                               scoring, explanations, brand cap
   agent.py, llm.py                      chat agent, free LLM client, rule fallback
-  api.py                                FastAPI backend, event logging, A/B assignment
+  api.py, discovery.py                  FastAPI backend, customer APIs, event logging, A/B assignment
+  security.py, admin.py, admin_cli.py   console sign-in, sessions, CSRF, rate limits, roles, audit log, flags
+  observability.py                      request IDs, structured logs, security headers, latency metrics
   evaluate.py, criteria.py              offline ranking evaluation
   judge.py                              LLM-as-judge labels + human agreement check
   evaluate_agent.py                     multi-turn agent tests
 configs/   per-category use cases and priorities (YAML)
-app/       search page and chat page
+app/       store pages; app/admin/ is the console
 eval/      golden set, labels and saved results
+tests/     pytest suite (auth, authorization, search constraints, agent) run by GitHub Actions
+docs/      AUDIT.md (capability inventory, metrics, leakage), SECURITY.md, TESTING.md
 ```
 
 ## Next steps

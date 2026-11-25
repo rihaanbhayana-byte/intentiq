@@ -64,3 +64,18 @@
   turns:
     - say: "noise cancelling headphones but not Bose"
       expect: {category: headphones, no_brand: bose, constraints: {anc: true}}
+
+- id: A11-compare-why-battery
+  turns:
+    - say: "noise cancelling headphones for flights under $300"
+      expect: {category: headphones, constraints: {anc: true}, min_results: 3}
+    - say: "compare the top three"
+      expect: {from_results: true, compare_count: 3}
+    - say: "why is the second one recommended?"
+      expect: {from_results: true, reply_has: "[2]"}
+    - say: "which one has better battery life?"
+      expect: {from_results: true}
+    - say: "show me cheaper alternatives"
+      expect: {max_price_below: 300}
+    - say: "exclude Sony"
+      expect: {no_brand: sony}

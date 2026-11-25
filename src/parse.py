@@ -30,6 +30,15 @@ PRICE_PATTERNS = [
 ]
 
 
+def retrieval_query(text):
+    """The query with budget phrases removed: "under $100" is a filter, not words to match ("100 pack")."""
+    t = text
+    for pat in PRICE_PATTERNS:
+        t = re.sub(pat, " ", t, flags=re.I)
+    t = re.sub(r"\$\s*\d[\d,]*(?:\.\d+)?\s*k?", " ", t)
+    return re.sub(r"\s+", " ", t).strip(" ,.") or text
+
+
 def parse_price(text):
     for pat in PRICE_PATTERNS:
         m = re.search(pat, text)

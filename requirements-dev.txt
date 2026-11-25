@@ -1,0 +1,12 @@
+# Lightweight set for the test suite and CI. The tests swap in a fake search module,
+# so torch, sentence-transformers and faiss are not needed here.
+fastapi==0.165.0
+uvicorn==0.54.0
+pydantic==2.14.4
+pandas==3.1.1
+pyarrow==26.0.1
+numpy==2.5.5
+pyyaml==6.0.4
+argon2-cffi==25.1.0
+httpx==0.28.1
+pytest==9.1.1

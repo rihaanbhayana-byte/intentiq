@@ -1,0 +1,2429 @@
+{
+ "run_at": "2026-11-24T21:17:12",
+ "labels": "criteria",
+ "k": 10,
+ "n_queries": 30,
+ "n_scored": 29,
+ "unanswerable": [
+  "H04"
+ ],
+ "system_names": {
+  "bm25": "Keyword (BM25)",
+  "vector": "Semantic (embeddings)",
+  "raw": "Hybrid retrieval (RRF)",
+  "A": "Hybrid + ranker A",
+  "B": "Hybrid + ranker B"
+ },
+ "overall": {
+  "bm25": {
+   "ndcg10": 0.583,
+   "ndcg5": 0.5996,
+   "p10": 0.5621,
+   "p5": 0.6207,
+   "recall10": 0.1532,
+   "mrr": 0.7161,
+   "req_sat10": 0.55,
+   "latency_p50": 9.8,
+   "latency_p95": 100.6,
+   "zero_result_rate": 0.0,
+   "queries": 29
+  },
+  "vector": {
+   "ndcg10": 0.5431,
+   "ndcg5": 0.5725,
+   "p10": 0.5276,
+   "p5": 0.5793,
+   "recall10": 0.1286,
+   "mrr": 0.7225,
+   "req_sat10": 0.5182,
+   "latency_p50": 8.4,
+   "latency_p95": 11.9,
+   "zero_result_rate": 0.0,
+   "queries": 29
+  },
+  "raw": {
+   "ndcg10": 0.6107,
+   "ndcg5": 0.6075,
+   "p10": 0.5931,
+   "p5": 0.6069,
+   "recall10": 0.1569,
+   "mrr": 0.7608,
+   "req_sat10": 0.5727,
+   "latency_p50": 8.3,
+   "latency_p95": 10.2,
+   "zero_result_rate": 0.0,
+   "queries": 29
+  },
+  "A": {
+   "ndcg10": 0.8936,
+   "ndcg5": 0.9311,
+   "p10": 0.8759,
+   "p5": 0.931,
+   "recall10": 0.1874,
+   "mrr": 0.9828,
+   "req_sat10": 0.9227,
+   "latency_p50": 16.6,
+   "latency_p95": 21.0,
+   "zero_result_rate": 0.0,
+   "queries": 29
+  },
+  "B": {
+   "ndcg10": 0.9069,
+   "ndcg5": 0.9318,
+   "p10": 0.8828,
+   "p5": 0.9241,
+   "recall10": 0.1888,
+   "mrr": 1.0,
+   "req_sat10": 0.9409,
+   "latency_p50": 16.1,
+   "latency_p95": 28.4,
+   "zero_result_rate": 0.0,
+   "queries": 29
+  }
+ },
+ "by_category": {
+  "headphones": {
+   "bm25": {
+    "ndcg10": 0.7187,
+    "ndcg5": 0.7553,
+    "p10": 0.7071,
+    "p5": 0.7714,
+    "recall10": 0.1108,
+    "mrr": 0.8714,
+    "req_sat10": 0.7,
+    "latency_p50": 9.7,
+    "latency_p95": 20.6,
+    "zero_result_rate": 0.0,
+    "queries": 14
+   },
+   "vector": {
+    "ndcg10": 0.6763,
+    "ndcg5": 0.7137,
+    "p10": 0.7,
+    "p5": 0.7429,
+    "recall10": 0.0669,
+    "mrr": 0.8631,
+    "req_sat10": 0.7091,
+    "latency_p50": 8.4,
+    "latency_p95": 10.8,
+    "zero_result_rate": 0.0,
+    "queries": 14
+   },
+   "raw": {
+    "ndcg10": 0.7619,
+    "ndcg5": 0.7624,
+    "p10": 0.75,
+    "p5": 0.7429,
+    "recall10": 0.1095,
+    "mrr": 0.9464,
+    "req_sat10": 0.7545,
+    "latency_p50": 8.2,
+    "latency_p95": 10.1,
+    "zero_result_rate": 0.0,
+    "queries": 14
+   },
+   "A": {
+    "ndcg10": 0.9351,
+    "ndcg5": 0.9648,
+    "p10": 0.9143,
+    "p5": 0.9571,
+    "recall10": 0.1186,
+    "mrr": 1.0,
+    "req_sat10": 0.9818,
+    "latency_p50": 16.8,
+    "latency_p95": 19.0,
+    "zero_result_rate": 0.0,
+    "queries": 14
+   },
+   "B": {
+    "ndcg10": 0.9298,
+    "ndcg5": 0.9437,
+    "p10": 0.9214,
+    "p5": 0.9429,
+    "recall10": 0.119,
+    "mrr": 1.0,
+    "req_sat10": 0.9909,
+    "latency_p50": 16.1,
+    "latency_p95": 24.0,
+    "zero_result_rate": 0.0,
+    "queries": 14
+   }
+  },
+  "laptops": {
+   "bm25": {
+    "ndcg10": 0.4564,
+    "ndcg5": 0.4543,
+    "p10": 0.4267,
+    "p5": 0.48,
+    "recall10": 0.1928,
+    "mrr": 0.5711,
+    "req_sat10": 0.4,
+    "latency_p50": 9.8,
+    "latency_p95": 195.6,
+    "zero_result_rate": 0.0,
+    "queries": 15
+   },
+   "vector": {
+    "ndcg10": 0.4187,
+    "ndcg5": 0.4407,
+    "p10": 0.3667,
+    "p5": 0.4267,
+    "recall10": 0.1861,
+    "mrr": 0.5912,
+    "req_sat10": 0.3273,
+    "latency_p50": 8.2,
+    "latency_p95": 24.9,
+    "zero_result_rate": 0.0,
+    "queries": 15
+   },
+   "raw": {
+    "ndcg10": 0.4695,
+    "ndcg5": 0.4628,
+    "p10": 0.4467,
+    "p5": 0.48,
+    "recall10": 0.2012,
+    "mrr": 0.5875,
+    "req_sat10": 0.3909,
+    "latency_p50": 8.3,
+    "latency_p95": 18.4,
+    "zero_result_rate": 0.0,
+    "queries": 15
+   },
+   "A": {
+    "ndcg10": 0.8548,
+    "ndcg5": 0.8996,
+    "p10": 0.84,
+    "p5": 0.9067,
+    "recall10": 0.2517,
+    "mrr": 0.9667,
+    "req_sat10": 0.8636,
+    "latency_p50": 14.9,
+    "latency_p95": 35.7,
+    "zero_result_rate": 0.0,
+    "queries": 15
+   },
+   "B": {
+    "ndcg10": 0.8855,
+    "ndcg5": 0.9206,
+    "p10": 0.8467,
+    "p5": 0.9067,
+    "recall10": 0.2539,
+    "mrr": 1.0,
+    "req_sat10": 0.8909,
+    "latency_p50": 14.9,
+    "latency_p95": 30.4,
+    "zero_result_rate": 0.0,
+    "queries": 15
+   }
+  }
+ },
+ "head_to_head": {
+  "A_vs_raw": {
+   "wins": 23,
+   "ties": 4,
+   "losses": 2
+  },
+  "B_vs_raw": {
+   "wins": 22,
+   "ties": 4,
+   "losses": 3
+  },
+  "A_vs_B": {
+   "wins": 7,
+   "ties": 13,
+   "losses": 9
+  },
+  "raw_vs_bm25": {
+   "wins": 15,
+   "ties": 3,
+   "losses": 11
+  },
+  "raw_vs_vector": {
+   "wins": 15,
+   "ties": 4,
+   "losses": 10
+  }
+ },
+ "bias": {
+  "bm25": {
+   "unique_brands": 6.73,
+   "top_brand_share": 0.337,
+   "top3": [
+    {
+     "brand": "hp",
+     "exposure": 0.146,
+     "catalog": 0.114
+    },
+    {
+     "brand": "lenovo",
+     "exposure": 0.122,
+     "catalog": 0.078
+    },
+    {
+     "brand": "asus",
+     "exposure": 0.054,
+     "catalog": 0.05
+    }
+   ],
+   "median_reviews": 110.0,
+   "share_under_20_reviews": 0.183
+  },
+  "vector": {
+   "unique_brands": 6.8,
+   "top_brand_share": 0.33,
+   "top3": [
+    {
+     "brand": "lenovo",
+     "exposure": 0.127,
+     "catalog": 0.078
+    },
+    {
+     "brand": "hp",
+     "exposure": 0.103,
+     "catalog": 0.114
+    },
+    {
+     "brand": "asus",
+     "exposure": 0.06,
+     "catalog": 0.05
+    }
+   ],
+   "median_reviews": 142.0,
+   "share_under_20_reviews": 0.16
+  },
+  "raw": {
+   "unique_brands": 6.93,
+   "top_brand_share": 0.33,
+   "top3": [
+    {
+     "brand": "hp",
+     "exposure": 0.133,
+     "catalog": 0.114
+    },
+    {
+     "brand": "lenovo",
+     "exposure": 0.127,
+     "catalog": 0.078
+    },
+    {
+     "brand": "asus",
+     "exposure": 0.053,
+     "catalog": 0.05
+    }
+   ],
+   "median_reviews": 130.0,
+   "share_under_20_reviews": 0.163
+  },
+  "A": {
+   "unique_brands": 6.97,
+   "top_brand_share": 0.28,
+   "top3": [
+    {
+     "brand": "lenovo",
+     "exposure": 0.113,
+     "catalog": 0.078
+    },
+    {
+     "brand": "hp",
+     "exposure": 0.097,
+     "catalog": 0.114
+    },
+    {
+     "brand": "asus",
+     "exposure": 0.073,
+     "catalog": 0.05
+    }
+   ],
+   "median_reviews": 241.0,
+   "share_under_20_reviews": 0.107
+  },
+  "B": {
+   "unique_brands": 6.97,
+   "top_brand_share": 0.273,
+   "top3": [
+    {
+     "brand": "lenovo",
+     "exposure": 0.123,
+     "catalog": 0.078
+    },
+    {
+     "brand": "hp",
+     "exposure": 0.1,
+     "catalog": 0.114
+    },
+    {
+     "brand": "asus",
+     "exposure": 0.067,
+     "catalog": 0.05
+    }
+   ],
+   "median_reviews": 174.5,
+   "share_under_20_reviews": 0.143
+  }
+ },
+ "queries": [
+  {
+   "id": "L01",
+   "query": "lightweight laptop for MBA, occasional video editing, long battery life, under $1000",
+   "category": "laptops",
+   "intent": {
+    "use_cases": [
+     "student",
+     "video_editing"
+    ],
+    "max_price": 1000.0,
+    "constraints": {
+     "min_ram_gb": 16,
+     "min_storage_gb": 512
+    },
+    "priorities": [
+     "portability",
+     "battery",
+     "performance"
+    ]
+   },
+   "n_relevant": 158,
+   "systems": {
+    "bm25": {
+     "ndcg10": 0.0,
+     "ndcg5": 0.0,
+     "p10": 0.0,
+     "p5": 0.0,
+     "recall10": 0.0,
+     "mrr": 0.0,
+     "req_sat10": 0.0,
+     "latency_ms": 362.9
+    },
+    "vector": {
+     "ndcg10": 0.0784,
+     "ndcg5": 0.0,
+     "p10": 0.1,
+     "p5": 0.0,
+     "recall10": 0.0063,
+     "mrr": 0.1667,
+     "req_sat10": 0.1,
+     "latency_ms": 54.0
+    },
+    "raw": {
+     "ndcg10": 0.0663,
+     "ndcg5": 0.0,
+     "p10": 0.1,
+     "p5": 0.0,
+     "recall10": 0.0063,
+     "mrr": 0.1111,
+     "req_sat10": 0.1,
+     "latency_ms": 38.8
+    },
+    "A": {
+     "ndcg10": 0.8326,
+     "ndcg5": 1.0,
+     "p10": 0.9,
+     "p5": 1.0,
+     "recall10": 0.057,
+     "mrr": 1.0,
+     "req_sat10": 0.9,
+     "latency_ms": 67.5
+    },
+    "B": {
+     "ndcg10": 0.8333,
+     "ndcg5": 0.9125,
+     "p10": 0.9,
+     "p5": 1.0,
+     "recall10": 0.057,
+     "mrr": 1.0,
+     "req_sat10": 0.9,
+     "latency_ms": 58.5
+    }
+   }
+  },
+  {
+   "id": "L02",
+   "query": "gaming laptop with 16GB RAM under 1k",
+   "category": "laptops",
+   "intent": {
+    "use_cases": [
+     "gaming"
+    ],
+    "max_price": 1000.0,
+    "constraints": {
+     "min_ram_gb": 16.0,
+     "needs_gpu": true
+    },
+    "priorities": [
+     "performance"
+    ]
+   },
+   "n_relevant": 28,
+   "systems": {
+    "bm25": {
+     "ndcg10": 0.7273,
+     "ndcg5": 1.0,
+     "p10": 0.6,
+     "p5": 1.0,
+     "recall10": 0.2143,
+     "mrr": 1.0,
+     "req_sat10": 0.6,
+     "latency_ms": 123.9
+    },
+    "vector": {
+     "ndcg10": 0.2588,
+     "ndcg5": 0.3008,
+     "p10": 0.3,
+     "p5": 0.4,
+     "recall10": 0.1071,
+     "mrr": 0.3333,
+     "req_sat10": 0.3,
+     "latency_ms": 7.2
+    },
+    "raw": {
+     "ndcg10": 0.7116,
+     "ndcg5": 0.8688,
+     "p10": 0.6,
+     "p5": 0.8,
+     "recall10": 0.2143,
+     "mrr": 1.0,
+     "req_sat10": 0.6,
+     "latency_ms": 7.4
+    },
+    "A": {
+     "ndcg10": 0.9364,
+     "ndcg5": 1.0,
+     "p10": 0.9,
+     "p5": 1.0,
+     "recall10": 0.3214,
+     "mrr": 1.0,
+     "req_sat10": 0.9,
+     "latency_ms": 22.1
+    },
+    "B": {
+     "ndcg10": 1.0,
+     "ndcg5": 1.0,
+     "p10": 1.0,
+     "p5": 1.0,
+     "recall10": 0.3571,
+     "mrr": 1.0,
+     "req_sat10": 1.0,
+     "latency_ms": 18.0
+    }
+   }
+  },
+  {
+   "id": "L03",
+   "query": "cheap laptop for college under $400",
+   "category": "laptops",
+   "intent": {
+    "use_cases": [
+     "student"
+    ],
+    "max_price": 400.0,
+    "constraints": {
+     "min_ram_gb": 8
+    },
+    "priorities": [
+     "portability",
+     "battery",
+     "value"
+    ]
+   },
+   "n_relevant": 55,
+   "systems": {
+    "bm25": {
+     "ndcg10": 0.0561,
+     "ndcg5": 0.0487,
+     "p10": 0.2,
+     "p5": 0.2,
+     "recall10": 0.0364,
+     "mrr": 0.25,
+     "req_sat10": 0.2,
+     "latency_ms": 33.5
+    },
+    "vector": {
+     "ndcg10": 0.2246,
+     "ndcg5": 0.214,
+     "p10": 0.3,
+     "p5": 0.2,
+     "recall10": 0.0545,
+     "mrr": 0.5,
+     "req_sat10": 0.3,
+     "latency_ms": 9.7
+    },
+    "raw": {
+     "ndcg10": 0.2568,
+     "ndcg5": 0.262,
+     "p10": 0.5,
+     "p5": 0.6,
+     "recall10": 0.0909,
+     "mrr": 0.3333,
+     "req_sat10": 0.5,
+     "latency_ms": 6.8
+    },
+    "A": {
+     "ndcg10": 0.7495,
+     "ndcg5": 0.7699,
+     "p10": 1.0,
+     "p5": 1.0,
+     "recall10": 0.1818,
+     "mrr": 1.0,
+     "req_sat10": 1.0,
+     "latency_ms": 14.9
+    },
+    "B": {
+     "ndcg10": 0.7623,
+     "ndcg5": 0.7896,
+     "p10": 1.0,
+     "p5": 1.0,
+     "recall10": 0.1818,
+     "mrr": 1.0,
+     "req_sat10": 1.0,
+     "latency_ms": 14.3
+    }
+   }
+  },
+  {
+   "id": "L04",
+   "query": "ultralight laptop under 3.5 lbs, 14 inch, 512GB SSD under $900",
+   "category": "laptops",
+   "intent": {
+    "use_cases": [],
+    "max_price": 900.0,
+    "constraints": {
+     "min_storage_gb": 512.0,
+     "max_weight_lb": 3.5,
+     "screen_in": 14.0
+    },
+    "priorities": [
+     "portability"
+    ]
+   },
+   "n_relevant": 40,
+   "systems": {
+    "bm25": {
+     "ndcg10": 0.0851,
+     "ndcg5": 0.1312,
+     "p10": 0.1,
+     "p5": 0.2,
+     "recall10": 0.025,
+     "mrr": 0.2,
+     "req_sat10": 0.1,
+     "latency_ms": 13.2
+    },
+    "vector": {
+     "ndcg10": 0.0,
+     "ndcg5": 0.0,
+     "p10": 0.0,
+     "p5": 0.0,
+     "recall10": 0.0,
+     "mrr": 0.0,
+     "req_sat10": 0.0,
+     "latency_ms": 7.4
+    },
+    "raw": {
+     "ndcg10": 0.0948,
+     "ndcg5": 0.1461,
+     "p10": 0.1,
+     "p5": 0.2,
+     "recall10": 0.025,
+     "mrr": 0.25,
+     "req_sat10": 0.1,
+     "latency_ms": 7.4
+    },
+    "A": {
+     "ndcg10": 0.5844,
+     "ndcg5": 0.6399,
+     "p10": 0.6,
+     "p5": 0.6,
+     "recall10": 0.15,
+     "mrr": 1.0,
+     "req_sat10": 0.5,
+     "latency_ms": 14.1
+    },
+    "B": {
+     "ndcg10": 0.5844,
+     "ndcg5": 0.6399,
+     "p10": 0.6,
+     "p5": 0.6,
+     "recall10": 0.15,
+     "mrr": 1.0,
+     "req_sat10": 0.5,
+     "latency_ms": 13.4
+    }
+   }
+  },
+  {
+   "id": "L05",
+   "query": "laptop for office work and excel under $600",
+   "category": "laptops",
+   "intent": {
+    "use_cases": [
+     "office"
+    ],
+    "max_price": 600.0,
+    "constraints": {
+     "min_ram_gb": 8
+    },
+    "priorities": []
+   },
+   "n_relevant": 196,
+   "systems": {
+    "bm25": {
+     "ndcg10": 0.168,
+     "ndcg5": 0.0437,
+     "p10": 0.3,
+     "p5": 0.2,
+     "recall10": 0.0153,
+     "mrr": 0.2,
+     "req_sat10": 0.3,
+     "latency_ms": 7.4
+    },
+    "vector": {
+     "ndcg10": 0.1357,
+     "ndcg5": 0.0,
+     "p10": 0.2,
+     "p5": 0.0,
+     "recall10": 0.0102,
+     "mrr": 0.125,
+     "req_sat10": 0.2,
+     "latency_ms": 7.2
+    },
+    "raw": {
+     "ndcg10": 0.0636,
+     "ndcg5": 0.0,
+     "p10": 0.1,
+     "p5": 0.0,
+     "recall10": 0.0051,
+     "mrr": 0.1,
+     "req_sat10": 0.1,
+     "latency_ms": 8.6
+    },
+    "A": {
+     "ndcg10": 0.9576,
+     "ndcg5": 1.0,
+     "p10": 1.0,
+     "p5": 1.0,
+     "recall10": 0.051,
+     "mrr": 1.0,
+     "req_sat10": 1.0,
+     "latency_ms": 14.9
+    },
+    "B": {
+     "ndcg10": 0.9558,
+     "ndcg5": 1.0,
+     "p10": 1.0,
+     "p5": 1.0,
+     "recall10": 0.051,
+     "mrr": 1.0,
+     "req_sat10": 1.0,
+     "latency_ms": 14.9
+    }
+   }
+  },
+  {
+   "id": "L06",
+   "query": "Legion 5",
+   "category": "laptops",
+   "intent": {
+    "use_cases": [],
+    "max_price": null,
+    "constraints": {},
+    "priorities": []
+   },
+   "n_relevant": 5,
+   "systems": {
+    "bm25": {
+     "ndcg10": 0.9435,
+     "ndcg5": 0.8304,
+     "p10": 0.5,
+     "p5": 0.8,
+     "recall10": 1.0,
+     "mrr": 1.0,
+     "req_sat10": null,
+     "latency_ms": 14.1
+    },
+    "vector": {
+     "ndcg10": 1.0,
+     "ndcg5": 1.0,
+     "p10": 0.5,
+     "p5": 1.0,
+     "recall10": 1.0,
+     "mrr": 1.0,
+     "req_sat10": null,
+     "latency_ms": 8.8
+    },
+    "raw": {
+     "ndcg10": 1.0,
+     "ndcg5": 1.0,
+     "p10": 0.5,
+     "p5": 1.0,
+     "recall10": 1.0,
+     "mrr": 1.0,
+     "req_sat10": null,
+     "latency_ms": 8.9
+    },
+    "A": {
+     "ndcg10": 1.0,
+     "ndcg5": 1.0,
+     "p10": 0.5,
+     "p5": 1.0,
+     "recall10": 1.0,
+     "mrr": 1.0,
+     "req_sat10": null,
+     "latency_ms": 14.7
+    },
+    "B": {
+     "ndcg10": 0.9896,
+     "ndcg5": 0.8688,
+     "p10": 0.5,
+     "p5": 0.8,
+     "recall10": 1.0,
+     "mrr": 1.0,
+     "req_sat10": null,
+     "latency_ms": 14.6
+    }
+   }
+  },
+  {
+   "id": "L07",
+   "query": "computer for a student that lasts all day",
+   "category": "laptops",
+   "intent": {
+    "use_cases": [
+     "student"
+    ],
+    "max_price": null,
+    "constraints": {
+     "min_ram_gb": 8
+    },
+    "priorities": [
+     "portability",
+     "battery"
+    ]
+   },
+   "n_relevant": 577,
+   "systems": {
+    "bm25": {
+     "ndcg10": 0.1321,
+     "ndcg5": 0.0487,
+     "p10": 0.5,
+     "p5": 0.2,
+     "recall10": 0.0087,
+     "mrr": 0.25,
+     "req_sat10": 0.5,
+     "latency_ms": 32.1
+    },
+    "vector": {
+     "ndcg10": 0.1808,
+     "ndcg5": 0.1568,
+     "p10": 0.5,
+     "p5": 0.4,
+     "recall10": 0.0087,
+     "mrr": 1.0,
+     "req_sat10": 0.5,
+     "latency_ms": 6.5
+    },
+    "raw": {
+     "ndcg10": 0.1618,
+     "ndcg5": 0.0924,
+     "p10": 0.6,
+     "p5": 0.4,
+     "recall10": 0.0104,
+     "mrr": 0.25,
+     "req_sat10": 0.6,
+     "latency_ms": 7.0
+    },
+    "A": {
+     "ndcg10": 0.5874,
+     "ndcg5": 0.6864,
+     "p10": 1.0,
+     "p5": 1.0,
+     "recall10": 0.0173,
+     "mrr": 1.0,
+     "req_sat10": 1.0,
+     "latency_ms": 14.8
+    },
+    "B": {
+     "ndcg10": 0.5874,
+     "ndcg5": 0.6864,
+     "p10": 1.0,
+     "p5": 1.0,
+     "recall10": 0.0173,
+     "mrr": 1.0,
+     "req_sat10": 1.0,
+     "latency_ms": 14.3
+    }
+   }
+  },
+  {
+   "id": "L08",
+   "query": "macbook air",
+   "category": "laptops",
+   "intent": {
+    "use_cases": [],
+    "max_price": null,
+    "constraints": {},
+    "priorities": []
+   },
+   "n_relevant": 1,
+   "systems": {
+    "bm25": {
+     "ndcg10": 1.0,
+     "ndcg5": 1.0,
+     "p10": 0.1,
+     "p5": 0.2,
+     "recall10": 1.0,
+     "mrr": 1.0,
+     "req_sat10": null,
+     "latency_ms": 65.7
+    },
+    "vector": {
+     "ndcg10": 1.0,
+     "ndcg5": 1.0,
+     "p10": 0.1,
+     "p5": 0.2,
+     "recall10": 1.0,
+     "mrr": 1.0,
+     "req_sat10": null,
+     "latency_ms": 8.2
+    },
+    "raw": {
+     "ndcg10": 1.0,
+     "ndcg5": 1.0,
+     "p10": 0.1,
+     "p5": 0.2,
+     "recall10": 1.0,
+     "mrr": 1.0,
+     "req_sat10": null,
+     "latency_ms": 8.7
+    },
+    "A": {
+     "ndcg10": 0.6309,
+     "ndcg5": 0.6309,
+     "p10": 0.1,
+     "p5": 0.2,
+     "recall10": 1.0,
+     "mrr": 0.5,
+     "req_sat10": null,
+     "latency_ms": 14.4
+    },
+    "B": {
+     "ndcg10": 1.0,
+     "ndcg5": 1.0,
+     "p10": 0.1,
+     "p5": 0.2,
+     "recall10": 1.0,
+     "mrr": 1.0,
+     "req_sat10": null,
+     "latency_ms": 13.8
+    }
+   }
+  },
+  {
+   "id": "L09",
+   "query": "laptop for video editing with 32GB RAM",
+   "category": "laptops",
+   "intent": {
+    "use_cases": [
+     "video_editing"
+    ],
+    "max_price": null,
+    "constraints": {
+     "min_ram_gb": 32.0,
+     "min_storage_gb": 512
+    },
+    "priorities": [
+     "performance"
+    ]
+   },
+   "n_relevant": 88,
+   "systems": {
+    "bm25": {
+     "ndcg10": 0.2051,
+     "ndcg5": 0.214,
+     "p10": 0.2,
+     "p5": 0.2,
+     "recall10": 0.0227,
+     "mrr": 0.5,
+     "req_sat10": 0.2,
+     "latency_ms": 9.8
+    },
+    "vector": {
+     "ndcg10": 0.0212,
+     "ndcg5": 0.0,
+     "p10": 0.1,
+     "p5": 0.0,
+     "recall10": 0.0114,
+     "mrr": 0.1,
+     "req_sat10": 0.1,
+     "latency_ms": 9.8
+    },
+    "raw": {
+     "ndcg10": 0.0694,
+     "ndcg5": 0.0,
+     "p10": 0.1,
+     "p5": 0.0,
+     "recall10": 0.0114,
+     "mrr": 0.125,
+     "req_sat10": 0.1,
+     "latency_ms": 8.9
+    },
+    "A": {
+     "ndcg10": 0.7826,
+     "ndcg5": 0.8539,
+     "p10": 0.8,
+     "p5": 0.8,
+     "recall10": 0.0909,
+     "mrr": 1.0,
+     "req_sat10": 0.8,
+     "latency_ms": 17.2
+    },
+    "B": {
+     "ndcg10": 0.8033,
+     "ndcg5": 1.0,
+     "p10": 0.8,
+     "p5": 1.0,
+     "recall10": 0.0909,
+     "mrr": 1.0,
+     "req_sat10": 0.8,
+     "latency_ms": 17.2
+    }
+   }
+  },
+  {
+   "id": "L10",
+   "query": "chromebook for kids under $300",
+   "category": "laptops",
+   "intent": {
+    "use_cases": [],
+    "max_price": 300.0,
+    "constraints": {},
+    "priorities": []
+   },
+   "n_relevant": 37,
+   "systems": {
+    "bm25": {
+     "ndcg10": 0.641,
+     "ndcg5": 0.4469,
+     "p10": 0.8,
+     "p5": 0.6,
+     "recall10": 0.2162,
+     "mrr": 0.3333,
+     "req_sat10": 1.0,
+     "latency_ms": 8.4
+    },
+    "vector": {
+     "ndcg10": 1.0,
+     "ndcg5": 1.0,
+     "p10": 1.0,
+     "p5": 1.0,
+     "recall10": 0.2703,
+     "mrr": 1.0,
+     "req_sat10": 1.0,
+     "latency_ms": 8.2
+    },
+    "raw": {
+     "ndcg10": 0.9266,
+     "ndcg5": 1.0,
+     "p10": 0.9,
+     "p5": 1.0,
+     "recall10": 0.2432,
+     "mrr": 1.0,
+     "req_sat10": 1.0,
+     "latency_ms": 8.2
+    },
+    "A": {
+     "ndcg10": 1.0,
+     "ndcg5": 1.0,
+     "p10": 1.0,
+     "p5": 1.0,
+     "recall10": 0.2703,
+     "mrr": 1.0,
+     "req_sat10": 1.0,
+     "latency_ms": 13.9
+    },
+    "B": {
+     "ndcg10": 1.0,
+     "ndcg5": 1.0,
+     "p10": 1.0,
+     "p5": 1.0,
+     "recall10": 0.2703,
+     "mrr": 1.0,
+     "req_sat10": 1.0,
+     "latency_ms": 13.7
+    }
+   }
+  },
+  {
+   "id": "L11",
+   "query": "17 inch laptop with a big screen under $1200",
+   "category": "laptops",
+   "intent": {
+    "use_cases": [],
+    "max_price": 1200.0,
+    "constraints": {
+     "screen_in": 17.0
+    },
+    "priorities": [
+     "display"
+    ]
+   },
+   "n_relevant": 64,
+   "systems": {
+    "bm25": {
+     "ndcg10": 0.7421,
+     "ndcg5": 0.8304,
+     "p10": 0.7,
+     "p5": 0.8,
+     "recall10": 0.1094,
+     "mrr": 1.0,
+     "req_sat10": 0.7,
+     "latency_ms": 9.7
+    },
+    "vector": {
+     "ndcg10": 0.7223,
+     "ndcg5": 1.0,
+     "p10": 0.6,
+     "p5": 1.0,
+     "recall10": 0.0938,
+     "mrr": 1.0,
+     "req_sat10": 0.6,
+     "latency_ms": 7.8
+    },
+    "raw": {
+     "ndcg10": 0.89,
+     "ndcg5": 0.8304,
+     "p10": 0.9,
+     "p5": 0.8,
+     "recall10": 0.1406,
+     "mrr": 1.0,
+     "req_sat10": 0.9,
+     "latency_ms": 7.1
+    },
+    "A": {
+     "ndcg10": 1.0,
+     "ndcg5": 1.0,
+     "p10": 1.0,
+     "p5": 1.0,
+     "recall10": 0.1562,
+     "mrr": 1.0,
+     "req_sat10": 1.0,
+     "latency_ms": 18.2
+    },
+    "B": {
+     "ndcg10": 1.0,
+     "ndcg5": 1.0,
+     "p10": 1.0,
+     "p5": 1.0,
+     "recall10": 0.1562,
+     "mrr": 1.0,
+     "req_sat10": 1.0,
+     "latency_ms": 18.3
+    }
+   }
+  },
+  {
+   "id": "L12",
+   "query": "2-in-1 touchscreen laptop for taking notes",
+   "category": "laptops",
+   "intent": {
+    "use_cases": [],
+    "max_price": null,
+    "constraints": {},
+    "priorities": []
+   },
+   "n_relevant": 117,
+   "systems": {
+    "bm25": {
+     "ndcg10": 0.5767,
+     "ndcg5": 0.5478,
+     "p10": 0.7,
+     "p5": 0.8,
+     "recall10": 0.0598,
+     "mrr": 0.5,
+     "req_sat10": null,
+     "latency_ms": 8.7
+    },
+    "vector": {
+     "ndcg10": 0.164,
+     "ndcg5": 0.0,
+     "p10": 0.3,
+     "p5": 0.0,
+     "recall10": 0.0256,
+     "mrr": 0.1429,
+     "req_sat10": null,
+     "latency_ms": 7.9
+    },
+    "raw": {
+     "ndcg10": 0.6641,
+     "ndcg5": 0.6608,
+     "p10": 0.8,
+     "p5": 0.8,
+     "recall10": 0.0684,
+     "mrr": 0.5,
+     "req_sat10": null,
+     "latency_ms": 8.1
+    },
+    "A": {
+     "ndcg10": 0.9511,
+     "ndcg5": 1.0,
+     "p10": 1.0,
+     "p5": 1.0,
+     "recall10": 0.0855,
+     "mrr": 1.0,
+     "req_sat10": null,
+     "latency_ms": 14.1
+    },
+    "B": {
+     "ndcg10": 0.9537,
+     "ndcg5": 1.0,
+     "p10": 1.0,
+     "p5": 1.0,
+     "recall10": 0.0855,
+     "mrr": 1.0,
+     "req_sat10": null,
+     "latency_ms": 13.6
+    }
+   }
+  },
+  {
+   "id": "L13",
+   "query": "powerful laptop for programming under $1500",
+   "category": "laptops",
+   "intent": {
+    "use_cases": [
+     "programming"
+    ],
+    "max_price": 1500.0,
+    "constraints": {
+     "min_ram_gb": 16
+    },
+    "priorities": [
+     "performance"
+    ]
+   },
+   "n_relevant": 264,
+   "systems": {
+    "bm25": {
+     "ndcg10": 0.4679,
+     "ndcg5": 0.3008,
+     "p10": 0.6,
+     "p5": 0.4,
+     "recall10": 0.0227,
+     "mrr": 0.3333,
+     "req_sat10": 0.6,
+     "latency_ms": 8.6
+    },
+    "vector": {
+     "ndcg10": 0.3125,
+     "ndcg5": 0.3836,
+     "p10": 0.3,
+     "p5": 0.4,
+     "recall10": 0.0114,
+     "mrr": 0.5,
+     "req_sat10": 0.3,
+     "latency_ms": 9.1
+    },
+    "raw": {
+     "ndcg10": 0.0734,
+     "ndcg5": 0.0,
+     "p10": 0.1,
+     "p5": 0.0,
+     "recall10": 0.0038,
+     "mrr": 0.1429,
+     "req_sat10": 0.1,
+     "latency_ms": 9.0
+    },
+    "A": {
+     "ndcg10": 0.9364,
+     "ndcg5": 1.0,
+     "p10": 0.9,
+     "p5": 1.0,
+     "recall10": 0.0341,
+     "mrr": 1.0,
+     "req_sat10": 0.9,
+     "latency_ms": 17.6
+    },
+    "B": {
+     "ndcg10": 1.0,
+     "ndcg5": 1.0,
+     "p10": 1.0,
+     "p5": 1.0,
+     "recall10": 0.0379,
+     "mrr": 1.0,
+     "req_sat10": 1.0,
+     "latency_ms": 18.3
+    }
+   }
+  },
+  {
+   "id": "L14",
+   "query": "thin and light laptop for travel",
+   "category": "laptops",
+   "intent": {
+    "use_cases": [
+     "travel"
+    ],
+    "max_price": null,
+    "constraints": {},
+    "priorities": [
+     "portability",
+     "battery"
+    ]
+   },
+   "n_relevant": 192,
+   "systems": {
+    "bm25": {
+     "ndcg10": 0.5914,
+     "ndcg5": 0.5855,
+     "p10": 0.7,
+     "p5": 0.8,
+     "recall10": 0.0365,
+     "mrr": 1.0,
+     "req_sat10": null,
+     "latency_ms": 9.8
+    },
+    "vector": {
+     "ndcg10": 0.5585,
+     "ndcg5": 0.7021,
+     "p10": 0.7,
+     "p5": 1.0,
+     "recall10": 0.0365,
+     "mrr": 1.0,
+     "req_sat10": null,
+     "latency_ms": 12.4
+    },
+    "raw": {
+     "ndcg10": 0.4658,
+     "ndcg5": 0.3594,
+     "p10": 0.8,
+     "p5": 0.8,
+     "recall10": 0.0417,
+     "mrr": 1.0,
+     "req_sat10": null,
+     "latency_ms": 9.6
+    },
+    "A": {
+     "ndcg10": 0.8738,
+     "ndcg5": 0.9125,
+     "p10": 0.9,
+     "p5": 1.0,
+     "recall10": 0.0469,
+     "mrr": 1.0,
+     "req_sat10": null,
+     "latency_ms": 17.6
+    },
+    "B": {
+     "ndcg10": 0.8134,
+     "ndcg5": 0.9125,
+     "p10": 0.8,
+     "p5": 1.0,
+     "recall10": 0.0417,
+     "mrr": 1.0,
+     "req_sat10": null,
+     "latency_ms": 17.0
+    }
+   }
+  },
+  {
+   "id": "L15",
+   "query": "budget gaming laptop with RTX under $800",
+   "category": "laptops",
+   "intent": {
+    "use_cases": [
+     "gaming"
+    ],
+    "max_price": 800.0,
+    "constraints": {
+     "min_ram_gb": 16,
+     "needs_gpu": true
+    },
+    "priorities": [
+     "performance",
+     "value"
+    ]
+   },
+   "n_relevant": 32,
+   "systems": {
+    "bm25": {
+     "ndcg10": 0.5101,
+     "ndcg5": 0.786,
+     "p10": 0.4,
+     "p5": 0.8,
+     "recall10": 0.125,
+     "mrr": 1.0,
+     "req_sat10": 0.2,
+     "latency_ms": 9.0
+    },
+    "vector": {
+     "ndcg10": 0.6236,
+     "ndcg5": 0.8539,
+     "p10": 0.5,
+     "p5": 0.8,
+     "recall10": 0.1562,
+     "mrr": 1.0,
+     "req_sat10": 0.2,
+     "latency_ms": 9.3
+    },
+    "raw": {
+     "ndcg10": 0.5989,
+     "ndcg5": 0.7227,
+     "p10": 0.5,
+     "p5": 0.6,
+     "recall10": 0.1562,
+     "mrr": 1.0,
+     "req_sat10": 0.2,
+     "latency_ms": 8.3
+    },
+    "A": {
+     "ndcg10": 1.0,
+     "ndcg5": 1.0,
+     "p10": 1.0,
+     "p5": 1.0,
+     "recall10": 0.3125,
+     "mrr": 1.0,
+     "req_sat10": 0.5,
+     "latency_ms": 17.2
+    },
+    "B": {
+     "ndcg10": 1.0,
+     "ndcg5": 1.0,
+     "p10": 1.0,
+     "p5": 1.0,
+     "recall10": 0.3125,
+     "mrr": 1.0,
+     "req_sat10": 0.6,
+     "latency_ms": 16.6
+    }
+   }
+  },
+  {
+   "id": "H01",
+   "query": "noise cancelling headphones for flights and commuting",
+   "category": "headphones",
+   "intent": {
+    "use_cases": [
+     "travel"
+    ],
+    "max_price": null,
+    "constraints": {
+     "anc": true
+    },
+    "priorities": [
+     "comfort",
+     "battery",
+     "noise_cancelling"
+    ]
+   },
+   "n_relevant": 429,
+   "systems": {
+    "bm25": {
+     "ndcg10": 0.599,
+     "ndcg5": 0.5339,
+     "p10": 1.0,
+     "p5": 1.0,
+     "recall10": 0.0233,
+     "mrr": 1.0,
+     "req_sat10": 1.0,
+     "latency_ms": 11.1
+    },
+    "vector": {
+     "ndcg10": 0.9008,
+     "ndcg5": 0.9125,
+     "p10": 1.0,
+     "p5": 1.0,
+     "recall10": 0.0233,
+     "mrr": 1.0,
+     "req_sat10": 1.0,
+     "latency_ms": 11.1
+    },
+    "raw": {
+     "ndcg10": 0.8645,
+     "ndcg5": 1.0,
+     "p10": 1.0,
+     "p5": 1.0,
+     "recall10": 0.0233,
+     "mrr": 1.0,
+     "req_sat10": 1.0,
+     "latency_ms": 9.3
+    },
+    "A": {
+     "ndcg10": 0.9113,
+     "ndcg5": 1.0,
+     "p10": 1.0,
+     "p5": 1.0,
+     "recall10": 0.0233,
+     "mrr": 1.0,
+     "req_sat10": 1.0,
+     "latency_ms": 19.4
+    },
+    "B": {
+     "ndcg10": 0.9134,
+     "ndcg5": 1.0,
+     "p10": 1.0,
+     "p5": 1.0,
+     "recall10": 0.0233,
+     "mrr": 1.0,
+     "req_sat10": 1.0,
+     "latency_ms": 35.1
+    }
+   }
+  },
+  {
+   "id": "H02",
+   "query": "wireless earbuds for the gym under $50",
+   "category": "headphones",
+   "intent": {
+    "use_cases": [
+     "workout"
+    ],
+    "max_price": 50.0,
+    "constraints": {
+     "wireless": true,
+     "form_factor": "in-ear"
+    },
+    "priorities": [
+     "durability"
+    ]
+   },
+   "n_relevant": 334,
+   "systems": {
+    "bm25": {
+     "ndcg10": 0.8049,
+     "ndcg5": 0.8688,
+     "p10": 0.8,
+     "p5": 0.8,
+     "recall10": 0.024,
+     "mrr": 1.0,
+     "req_sat10": 0.8,
+     "latency_ms": 14.5
+    },
+    "vector": {
+     "ndcg10": 0.5414,
+     "ndcg5": 0.5734,
+     "p10": 0.9,
+     "p5": 0.8,
+     "recall10": 0.0269,
+     "mrr": 0.5,
+     "req_sat10": 0.9,
+     "latency_ms": 7.1
+    },
+    "raw": {
+     "ndcg10": 0.7559,
+     "ndcg5": 0.6992,
+     "p10": 0.8,
+     "p5": 0.6,
+     "recall10": 0.024,
+     "mrr": 1.0,
+     "req_sat10": 0.8,
+     "latency_ms": 7.2
+    },
+    "A": {
+     "ndcg10": 0.9537,
+     "ndcg5": 1.0,
+     "p10": 1.0,
+     "p5": 1.0,
+     "recall10": 0.0299,
+     "mrr": 1.0,
+     "req_sat10": 1.0,
+     "latency_ms": 16.9
+    },
+    "B": {
+     "ndcg10": 0.9537,
+     "ndcg5": 1.0,
+     "p10": 1.0,
+     "p5": 1.0,
+     "recall10": 0.0299,
+     "mrr": 1.0,
+     "req_sat10": 1.0,
+     "latency_ms": 14.5
+    }
+   }
+  },
+  {
+   "id": "H03",
+   "query": "studio headphones wired over-ear under $200",
+   "category": "headphones",
+   "intent": {
+    "use_cases": [
+     "studio"
+    ],
+    "max_price": 200.0,
+    "constraints": {
+     "wired": true,
+     "form_factor": "over-ear"
+    },
+    "priorities": [
+     "sound_quality"
+    ]
+   },
+   "n_relevant": 124,
+   "systems": {
+    "bm25": {
+     "ndcg10": 0.6835,
+     "ndcg5": 0.8304,
+     "p10": 0.6,
+     "p5": 0.8,
+     "recall10": 0.0484,
+     "mrr": 1.0,
+     "req_sat10": 0.6,
+     "latency_ms": 8.4
+    },
+    "vector": {
+     "ndcg10": 0.1834,
+     "ndcg5": 0.1696,
+     "p10": 0.2,
+     "p5": 0.2,
+     "recall10": 0.0161,
+     "mrr": 0.3333,
+     "req_sat10": 0.2,
+     "latency_ms": 8.5
+    },
+    "raw": {
+     "ndcg10": 0.8358,
+     "ndcg5": 0.8539,
+     "p10": 0.8,
+     "p5": 0.8,
+     "recall10": 0.0645,
+     "mrr": 1.0,
+     "req_sat10": 0.8,
+     "latency_ms": 8.5
+    },
+    "A": {
+     "ndcg10": 0.9337,
+     "ndcg5": 1.0,
+     "p10": 0.9,
+     "p5": 1.0,
+     "recall10": 0.0726,
+     "mrr": 1.0,
+     "req_sat10": 0.9,
+     "latency_ms": 18.8
+    },
+    "B": {
+     "ndcg10": 0.9306,
+     "ndcg5": 1.0,
+     "p10": 0.9,
+     "p5": 1.0,
+     "recall10": 0.0726,
+     "mrr": 1.0,
+     "req_sat10": 0.9,
+     "latency_ms": 18.0
+    }
+   }
+  },
+  {
+   "id": "H04",
+   "query": "airpods pro",
+   "category": "headphones",
+   "intent": {
+    "use_cases": [],
+    "max_price": null,
+    "constraints": {},
+    "priorities": []
+   },
+   "n_relevant": 0,
+   "systems": {
+    "bm25": {
+     "ndcg10": null,
+     "ndcg5": null,
+     "p10": 0.0,
+     "p5": 0.0,
+     "recall10": null,
+     "mrr": 0.0,
+     "req_sat10": null,
+     "latency_ms": 10.1
+    },
+    "vector": {
+     "ndcg10": null,
+     "ndcg5": null,
+     "p10": 0.0,
+     "p5": 0.0,
+     "recall10": null,
+     "mrr": 0.0,
+     "req_sat10": null,
+     "latency_ms": 10.1
+    },
+    "raw": {
+     "ndcg10": null,
+     "ndcg5": null,
+     "p10": 0.0,
+     "p5": 0.0,
+     "recall10": null,
+     "mrr": 0.0,
+     "req_sat10": null,
+     "latency_ms": 9.1
+    },
+    "A": {
+     "ndcg10": null,
+     "ndcg5": null,
+     "p10": 0.0,
+     "p5": 0.0,
+     "recall10": null,
+     "mrr": 0.0,
+     "req_sat10": null,
+     "latency_ms": 15.5
+    },
+    "B": {
+     "ndcg10": null,
+     "ndcg5": null,
+     "p10": 0.0,
+     "p5": 0.0,
+     "recall10": null,
+     "mrr": 0.0,
+     "req_sat10": null,
+     "latency_ms": 13.7
+    }
+   }
+  },
+  {
+   "id": "H05",
+   "query": "headset with microphone for zoom calls under $80",
+   "category": "headphones",
+   "intent": {
+    "use_cases": [
+     "calls"
+    ],
+    "max_price": 80.0,
+    "constraints": {},
+    "priorities": [
+     "microphone",
+     "comfort"
+    ]
+   },
+   "n_relevant": 739,
+   "systems": {
+    "bm25": {
+     "ndcg10": 0.8455,
+     "ndcg5": 0.9026,
+     "p10": 1.0,
+     "p5": 1.0,
+     "recall10": 0.0135,
+     "mrr": 1.0,
+     "req_sat10": 1.0,
+     "latency_ms": 10.9
+    },
+    "vector": {
+     "ndcg10": 0.5874,
+     "ndcg5": 0.6568,
+     "p10": 1.0,
+     "p5": 1.0,
+     "recall10": 0.0135,
+     "mrr": 1.0,
+     "req_sat10": 1.0,
+     "latency_ms": 7.1
+    },
+    "raw": {
+     "ndcg10": 0.6156,
+     "ndcg5": 0.5594,
+     "p10": 1.0,
+     "p5": 1.0,
+     "recall10": 0.0135,
+     "mrr": 1.0,
+     "req_sat10": 1.0,
+     "latency_ms": 7.1
+    },
+    "A": {
+     "ndcg10": 0.8943,
+     "ndcg5": 0.9125,
+     "p10": 1.0,
+     "p5": 1.0,
+     "recall10": 0.0135,
+     "mrr": 1.0,
+     "req_sat10": 1.0,
+     "latency_ms": 16.5
+    },
+    "B": {
+     "ndcg10": 0.8257,
+     "ndcg5": 0.7995,
+     "p10": 1.0,
+     "p5": 1.0,
+     "recall10": 0.0135,
+     "mrr": 1.0,
+     "req_sat10": 1.0,
+     "latency_ms": 16.1
+    }
+   }
+  },
+  {
+   "id": "H06",
+   "query": "gaming headset with mic",
+   "category": "headphones",
+   "intent": {
+    "use_cases": [
+     "gaming"
+    ],
+    "max_price": null,
+    "constraints": {},
+    "priorities": [
+     "microphone",
+     "comfort"
+    ]
+   },
+   "n_relevant": 42,
+   "systems": {
+    "bm25": {
+     "ndcg10": 0.9337,
+     "ndcg5": 1.0,
+     "p10": 0.9,
+     "p5": 1.0,
+     "recall10": 0.2143,
+     "mrr": 1.0,
+     "req_sat10": null,
+     "latency_ms": 13.1
+    },
+    "vector": {
+     "ndcg10": 0.5811,
+     "ndcg5": 0.6844,
+     "p10": 0.5,
+     "p5": 0.6,
+     "recall10": 0.119,
+     "mrr": 1.0,
+     "req_sat10": null,
+     "latency_ms": 7.1
+    },
+    "raw": {
+     "ndcg10": 0.7846,
+     "ndcg5": 1.0,
+     "p10": 0.7,
+     "p5": 1.0,
+     "recall10": 0.1667,
+     "mrr": 1.0,
+     "req_sat10": null,
+     "latency_ms": 7.6
+    },
+    "A": {
+     "ndcg10": 0.8572,
+     "ndcg5": 1.0,
+     "p10": 0.8,
+     "p5": 1.0,
+     "recall10": 0.1905,
+     "mrr": 1.0,
+     "req_sat10": null,
+     "latency_ms": 16.6
+    },
+    "B": {
+     "ndcg10": 0.863,
+     "ndcg5": 1.0,
+     "p10": 0.8,
+     "p5": 1.0,
+     "recall10": 0.1905,
+     "mrr": 1.0,
+     "req_sat10": null,
+     "latency_ms": 16.2
+    }
+   }
+  },
+  {
+   "id": "H07",
+   "query": "sleep earbuds for side sleepers",
+   "category": "headphones",
+   "intent": {
+    "use_cases": [
+     "sleep"
+    ],
+    "max_price": null,
+    "constraints": {
+     "form_factor": "in-ear"
+    },
+    "priorities": [
+     "comfort"
+    ]
+   },
+   "n_relevant": 749,
+   "systems": {
+    "bm25": {
+     "ndcg10": 0.2025,
+     "ndcg5": 0.214,
+     "p10": 0.2,
+     "p5": 0.2,
+     "recall10": 0.0027,
+     "mrr": 0.5,
+     "req_sat10": 0.2,
+     "latency_ms": 9.8
+    },
+    "vector": {
+     "ndcg10": 0.6332,
+     "ndcg5": 0.8688,
+     "p10": 0.5,
+     "p5": 0.8,
+     "recall10": 0.0067,
+     "mrr": 1.0,
+     "req_sat10": 0.5,
+     "latency_ms": 9.5
+    },
+    "raw": {
+     "ndcg10": 0.4291,
+     "ndcg5": 0.3392,
+     "p10": 0.4,
+     "p5": 0.2,
+     "recall10": 0.0053,
+     "mrr": 1.0,
+     "req_sat10": 0.4,
+     "latency_ms": 9.8
+    },
+    "A": {
+     "ndcg10": 1.0,
+     "ndcg5": 1.0,
+     "p10": 1.0,
+     "p5": 1.0,
+     "recall10": 0.0134,
+     "mrr": 1.0,
+     "req_sat10": 1.0,
+     "latency_ms": 18.3
+    },
+    "B": {
+     "ndcg10": 1.0,
+     "ndcg5": 1.0,
+     "p10": 1.0,
+     "p5": 1.0,
+     "recall10": 0.0134,
+     "mrr": 1.0,
+     "req_sat10": 1.0,
+     "latency_ms": 17.2
+    }
+   }
+  },
+  {
+   "id": "H08",
+   "query": "bass heavy headphones under $100",
+   "category": "headphones",
+   "intent": {
+    "use_cases": [],
+    "max_price": 100.0,
+    "constraints": {},
+    "priorities": [
+     "bass"
+    ]
+   },
+   "n_relevant": 1158,
+   "systems": {
+    "bm25": {
+     "ndcg10": 0.821,
+     "ndcg5": 0.7896,
+     "p10": 1.0,
+     "p5": 1.0,
+     "recall10": 0.0086,
+     "mrr": 1.0,
+     "req_sat10": 1.0,
+     "latency_ms": 9.4
+    },
+    "vector": {
+     "ndcg10": 1.0,
+     "ndcg5": 1.0,
+     "p10": 1.0,
+     "p5": 1.0,
+     "recall10": 0.0086,
+     "mrr": 1.0,
+     "req_sat10": 1.0,
+     "latency_ms": 9.3
+    },
+    "raw": {
+     "ndcg10": 1.0,
+     "ndcg5": 1.0,
+     "p10": 1.0,
+     "p5": 1.0,
+     "recall10": 0.0086,
+     "mrr": 1.0,
+     "req_sat10": 1.0,
+     "latency_ms": 8.5
+    },
+    "A": {
+     "ndcg10": 1.0,
+     "ndcg5": 1.0,
+     "p10": 1.0,
+     "p5": 1.0,
+     "recall10": 0.0086,
+     "mrr": 1.0,
+     "req_sat10": 1.0,
+     "latency_ms": 14.5
+    },
+    "B": {
+     "ndcg10": 1.0,
+     "ndcg5": 1.0,
+     "p10": 1.0,
+     "p5": 1.0,
+     "recall10": 0.0086,
+     "mrr": 1.0,
+     "req_sat10": 1.0,
+     "latency_ms": 13.9
+    }
+   }
+  },
+  {
+   "id": "H09",
+   "query": "wireless over-ear headphones with long battery",
+   "category": "headphones",
+   "intent": {
+    "use_cases": [],
+    "max_price": null,
+    "constraints": {
+     "wireless": true,
+     "form_factor": "over-ear"
+    },
+    "priorities": [
+     "battery"
+    ]
+   },
+   "n_relevant": 165,
+   "systems": {
+    "bm25": {
+     "ndcg10": 0.5541,
+     "ndcg5": 0.8539,
+     "p10": 0.4,
+     "p5": 0.8,
+     "recall10": 0.0242,
+     "mrr": 1.0,
+     "req_sat10": 0.4,
+     "latency_ms": 31.8
+    },
+    "vector": {
+     "ndcg10": 0.3828,
+     "ndcg5": 0.4542,
+     "p10": 0.5,
+     "p5": 0.6,
+     "recall10": 0.0303,
+     "mrr": 1.0,
+     "req_sat10": 0.5,
+     "latency_ms": 8.4
+    },
+    "raw": {
+     "ndcg10": 0.3938,
+     "ndcg5": 0.3957,
+     "p10": 0.4,
+     "p5": 0.4,
+     "recall10": 0.0242,
+     "mrr": 1.0,
+     "req_sat10": 0.4,
+     "latency_ms": 10.0
+    },
+    "A": {
+     "ndcg10": 0.8164,
+     "ndcg5": 0.8152,
+     "p10": 0.9,
+     "p5": 1.0,
+     "recall10": 0.0545,
+     "mrr": 1.0,
+     "req_sat10": 0.9,
+     "latency_ms": 17.1
+    },
+    "B": {
+     "ndcg10": 0.891,
+     "ndcg5": 0.9125,
+     "p10": 1.0,
+     "p5": 1.0,
+     "recall10": 0.0606,
+     "mrr": 1.0,
+     "req_sat10": 1.0,
+     "latency_ms": 16.1
+    }
+   }
+  },
+  {
+   "id": "H10",
+   "query": "Sony WH-1000XM4",
+   "category": "headphones",
+   "intent": {
+    "use_cases": [],
+    "max_price": null,
+    "constraints": {},
+    "priorities": []
+   },
+   "n_relevant": 2,
+   "systems": {
+    "bm25": {
+     "ndcg10": 0.9197,
+     "ndcg5": 0.9197,
+     "p10": 0.2,
+     "p5": 0.4,
+     "recall10": 1.0,
+     "mrr": 1.0,
+     "req_sat10": null,
+     "latency_ms": 9.2
+    },
+    "vector": {
+     "ndcg10": 0.6131,
+     "ndcg5": 0.6131,
+     "p10": 0.1,
+     "p5": 0.2,
+     "recall10": 0.5,
+     "mrr": 1.0,
+     "req_sat10": null,
+     "latency_ms": 6.6
+    },
+    "raw": {
+     "ndcg10": 0.8503,
+     "ndcg5": 0.8503,
+     "p10": 0.2,
+     "p5": 0.4,
+     "recall10": 1.0,
+     "mrr": 1.0,
+     "req_sat10": null,
+     "latency_ms": 6.9
+    },
+    "A": {
+     "ndcg10": 0.8772,
+     "ndcg5": 0.8772,
+     "p10": 0.2,
+     "p5": 0.4,
+     "recall10": 1.0,
+     "mrr": 1.0,
+     "req_sat10": null,
+     "latency_ms": 12.0
+    },
+    "B": {
+     "ndcg10": 0.8066,
+     "ndcg5": 0.6131,
+     "p10": 0.2,
+     "p5": 0.2,
+     "recall10": 1.0,
+     "mrr": 1.0,
+     "req_sat10": null,
+     "latency_ms": 11.1
+    }
+   }
+  },
+  {
+   "id": "H11",
+   "query": "cheap wired earbuds under $20",
+   "category": "headphones",
+   "intent": {
+    "use_cases": [],
+    "max_price": 20.0,
+    "constraints": {
+     "wired": true,
+     "form_factor": "in-ear"
+    },
+    "priorities": []
+   },
+   "n_relevant": 135,
+   "systems": {
+    "bm25": {
+     "ndcg10": 1.0,
+     "ndcg5": 1.0,
+     "p10": 1.0,
+     "p5": 1.0,
+     "recall10": 0.0741,
+     "mrr": 1.0,
+     "req_sat10": 1.0,
+     "latency_ms": 8.3
+    },
+    "vector": {
+     "ndcg10": 0.9266,
+     "ndcg5": 1.0,
+     "p10": 0.9,
+     "p5": 1.0,
+     "recall10": 0.0667,
+     "mrr": 1.0,
+     "req_sat10": 0.9,
+     "latency_ms": 7.8
+    },
+    "raw": {
+     "ndcg10": 1.0,
+     "ndcg5": 1.0,
+     "p10": 1.0,
+     "p5": 1.0,
+     "recall10": 0.0741,
+     "mrr": 1.0,
+     "req_sat10": 1.0,
+     "latency_ms": 7.3
+    },
+    "A": {
+     "ndcg10": 1.0,
+     "ndcg5": 1.0,
+     "p10": 1.0,
+     "p5": 1.0,
+     "recall10": 0.0741,
+     "mrr": 1.0,
+     "req_sat10": 1.0,
+     "latency_ms": 13.4
+    },
+    "B": {
+     "ndcg10": 1.0,
+     "ndcg5": 1.0,
+     "p10": 1.0,
+     "p5": 1.0,
+     "recall10": 0.0741,
+     "mrr": 1.0,
+     "req_sat10": 1.0,
+     "latency_ms": 12.4
+    }
+   }
+  },
+  {
+   "id": "H12",
+   "query": "noise cancelling earbuds under $100",
+   "category": "headphones",
+   "intent": {
+    "use_cases": [],
+    "max_price": 100.0,
+    "constraints": {
+     "anc": true,
+     "form_factor": "in-ear"
+    },
+    "priorities": [
+     "noise_cancelling"
+    ]
+   },
+   "n_relevant": 238,
+   "systems": {
+    "bm25": {
+     "ndcg10": 1.0,
+     "ndcg5": 1.0,
+     "p10": 1.0,
+     "p5": 1.0,
+     "recall10": 0.042,
+     "mrr": 1.0,
+     "req_sat10": 1.0,
+     "latency_ms": 8.9
+    },
+    "vector": {
+     "ndcg10": 0.9364,
+     "ndcg5": 1.0,
+     "p10": 0.9,
+     "p5": 1.0,
+     "recall10": 0.0378,
+     "mrr": 1.0,
+     "req_sat10": 0.9,
+     "latency_ms": 8.6
+    },
+    "raw": {
+     "ndcg10": 0.8205,
+     "ndcg5": 0.8304,
+     "p10": 0.8,
+     "p5": 0.8,
+     "recall10": 0.0336,
+     "mrr": 1.0,
+     "req_sat10": 0.8,
+     "latency_ms": 10.3
+    },
+    "A": {
+     "ndcg10": 1.0,
+     "ndcg5": 1.0,
+     "p10": 1.0,
+     "p5": 1.0,
+     "recall10": 0.042,
+     "mrr": 1.0,
+     "req_sat10": 1.0,
+     "latency_ms": 17.0
+    },
+    "B": {
+     "ndcg10": 1.0,
+     "ndcg5": 1.0,
+     "p10": 1.0,
+     "p5": 1.0,
+     "recall10": 0.042,
+     "mrr": 1.0,
+     "req_sat10": 1.0,
+     "latency_ms": 16.1
+    }
+   }
+  },
+  {
+   "id": "H13",
+   "query": "waterproof earbuds for swimming",
+   "category": "headphones",
+   "intent": {
+    "use_cases": [],
+    "max_price": null,
+    "constraints": {
+     "form_factor": "in-ear"
+    },
+    "priorities": [
+     "durability"
+    ]
+   },
+   "n_relevant": 140,
+   "systems": {
+    "bm25": {
+     "ndcg10": 0.1546,
+     "ndcg5": 0.1312,
+     "p10": 0.2,
+     "p5": 0.2,
+     "recall10": 0.0143,
+     "mrr": 0.2,
+     "req_sat10": 0.2,
+     "latency_ms": 9.6
+    },
+    "vector": {
+     "ndcg10": 0.2394,
+     "ndcg5": 0.1461,
+     "p10": 0.3,
+     "p5": 0.2,
+     "recall10": 0.0214,
+     "mrr": 0.25,
+     "req_sat10": 0.3,
+     "latency_ms": 6.6
+    },
+    "raw": {
+     "ndcg10": 0.316,
+     "ndcg5": 0.1461,
+     "p10": 0.4,
+     "p5": 0.2,
+     "recall10": 0.0286,
+     "mrr": 0.25,
+     "req_sat10": 0.4,
+     "latency_ms": 7.1
+    },
+    "A": {
+     "ndcg10": 1.0,
+     "ndcg5": 1.0,
+     "p10": 1.0,
+     "p5": 1.0,
+     "recall10": 0.0714,
+     "mrr": 1.0,
+     "req_sat10": 1.0,
+     "latency_ms": 14.8
+    },
+    "B": {
+     "ndcg10": 1.0,
+     "ndcg5": 1.0,
+     "p10": 1.0,
+     "p5": 1.0,
+     "recall10": 0.0714,
+     "mrr": 1.0,
+     "req_sat10": 1.0,
+     "latency_ms": 15.2
+    }
+   }
+  },
+  {
+   "id": "H14",
+   "query": "kids headphones with volume limit",
+   "category": "headphones",
+   "intent": {
+    "use_cases": [],
+    "max_price": null,
+    "constraints": {},
+    "priorities": []
+   },
+   "n_relevant": 188,
+   "systems": {
+    "bm25": {
+     "ndcg10": 1.0,
+     "ndcg5": 1.0,
+     "p10": 1.0,
+     "p5": 1.0,
+     "recall10": 0.0532,
+     "mrr": 1.0,
+     "req_sat10": null,
+     "latency_ms": 9.5
+    },
+    "vector": {
+     "ndcg10": 1.0,
+     "ndcg5": 1.0,
+     "p10": 1.0,
+     "p5": 1.0,
+     "recall10": 0.0532,
+     "mrr": 1.0,
+     "req_sat10": null,
+     "latency_ms": 10.7
+    },
+    "raw": {
+     "ndcg10": 1.0,
+     "ndcg5": 1.0,
+     "p10": 1.0,
+     "p5": 1.0,
+     "recall10": 0.0532,
+     "mrr": 1.0,
+     "req_sat10": null,
+     "latency_ms": 9.6
+    },
+    "A": {
+     "ndcg10": 1.0,
+     "ndcg5": 1.0,
+     "p10": 1.0,
+     "p5": 1.0,
+     "recall10": 0.0532,
+     "mrr": 1.0,
+     "req_sat10": null,
+     "latency_ms": 15.5
+    },
+    "B": {
+     "ndcg10": 1.0,
+     "ndcg5": 1.0,
+     "p10": 1.0,
+     "p5": 1.0,
+     "recall10": 0.0532,
+     "mrr": 1.0,
+     "req_sat10": null,
+     "latency_ms": 14.0
+    }
+   }
+  },
+  {
+   "id": "H15",
+   "query": "bluetooth headphones for running that stay in",
+   "category": "headphones",
+   "intent": {
+    "use_cases": [
+     "workout"
+    ],
+    "max_price": null,
+    "constraints": {
+     "wireless": true,
+     "form_factor": "in-ear"
+    },
+    "priorities": [
+     "durability"
+    ]
+   },
+   "n_relevant": 753,
+   "systems": {
+    "bm25": {
+     "ndcg10": 0.543,
+     "ndcg5": 0.5296,
+     "p10": 0.6,
+     "p5": 0.6,
+     "recall10": 0.008,
+     "mrr": 0.5,
+     "req_sat10": 0.5,
+     "latency_ms": 11.2
+    },
+    "vector": {
+     "ndcg10": 0.9432,
+     "ndcg5": 0.9125,
+     "p10": 1.0,
+     "p5": 1.0,
+     "recall10": 0.0133,
+     "mrr": 1.0,
+     "req_sat10": 0.6,
+     "latency_ms": 9.3
+    },
+    "raw": {
+     "ndcg10": 1.0,
+     "ndcg5": 1.0,
+     "p10": 1.0,
+     "p5": 1.0,
+     "recall10": 0.0133,
+     "mrr": 1.0,
+     "req_sat10": 0.7,
+     "latency_ms": 8.0
+    },
+    "A": {
+     "ndcg10": 0.8481,
+     "ndcg5": 0.9026,
+     "p10": 1.0,
+     "p5": 1.0,
+     "recall10": 0.0133,
+     "mrr": 1.0,
+     "req_sat10": 1.0,
+     "latency_ms": 17.1
+    },
+    "B": {
+     "ndcg10": 0.8336,
+     "ndcg5": 0.8869,
+     "p10": 1.0,
+     "p5": 1.0,
+     "recall10": 0.0133,
+     "mrr": 1.0,
+     "req_sat10": 1.0,
+     "latency_ms": 16.1
+    }
+   }
+  }
+ ],
+ "definitions": {
+  "ndcg10": "Graded ranking quality of the top 10 (2 = great, 1 = acceptable, 0 = wrong), 1.0 = ideal order.",
+  "p10": "Share of the top 10 graded acceptable or better.",
+  "recall10": "Share of all relevant catalog products found in the top 10.",
+  "mrr": "1 / position of the first relevant result.",
+  "req_sat10": "Share of the top 10 meeting every parsed requirement (missing specs count as not met)."
+ }
+}
