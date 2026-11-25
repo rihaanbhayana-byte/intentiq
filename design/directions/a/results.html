@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IntentIQ · Direction A · Results</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<nav class="nav"><div class="wrap">
+  <a class="logo" href="#"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></svg></span>IntentIQ</a>
+  <div class="nav-links"><a>Discover</a><a class="on">Search</a><a>Assistant</a><a>Compare</a><a>Saved</a></div>
+  <div class="nav-right"><span class="kbd">⌘K</span><a class="btn btn-primary">Ask the assistant</a></div>
+</div></nav>
+<div class="wrap">
+  <div class="rhead"><div class="sbar">
+    <svg viewBox="0 0 24 24" width="18" fill="none" stroke="#7d8394" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="q"><a class="btn">Auto</a><a class="btn btn-primary">Search</a></div></div>
+  <div class="layout">
+    <aside class="panel" id="panel"></aside>
+    <main id="main"></main>
+  </div>
+</div>
+<script src="../mock_data.js"></script>
+<script>
+const M = window.MOCK, U = M.understanding, R = M.results;
+document.getElementById("q").value = M.query;
+const ico = {
+  spark: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.8 5.6L19.5 9.5l-5.7 1.9L12 17l-1.8-5.6L4.5 9.5l5.7-1.9z"/></svg>',
+  check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>',
+  warn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 8v5M12 16.5v.5"/><circle cx="12" cy="12" r="9"/></svg>',
+};
+const label = { quiet: "Quiet", portability: "Light to carry", battery: "Long battery", performance: "Fast", min_ram_gb: "16 GB+ RAM" };
+const stated = [...U.needs.filter(n => n.source === "stated").map(n => [label[n.name] || n.name, n.because])];
+const inferred = [...U.requirements.filter(r => r.source === "inferred").map(r => [label[r.key] || r.key, r.because]), ...U.needs.filter(n => n.source === "inferred").map(n => [label[n.name] || n.name, n.because])];
+const pct = Math.round(U.confidence * 100);
+document.getElementById("panel").innerHTML = `
+  <div class="read-title">${ico.spark}How I read this</div>
+  <div class="conf"><div class="conf-row"><span>Confidence</span><span class="mono">${pct}%</span></div><div class="meter"><i style="width:${pct}%"></i></div></div>
+  <h4>Category</h4><div class="tok"><span class="t stated">Laptops</span></div>
+  <h4>You asked for</h4><div class="tok">${stated.map(([t]) => `<span class="t stated">${t}<span class="x">×</span></span>`).join("")}<span class="t" style="color:var(--muted)">+ Budget</span></div>
+  <h4>I inferred</h4><div class="tok">${inferred.map(([t, b]) => `<span class="t inferred">${t} <small>from “${b}”</small><span class="x">×</span></span>`).join("")}</div>
+  <h4>Couldn't use</h4><div class="tok">${U.unresolved.length ? U.unresolved.map(u => `<span class="t unres">${u}</span>`).join("") : '<span class="sub" style="font-size:13px">Nothing. Every word mapped to a requirement.</span>'}</div>
+  <div class="legend"><span class="ls">Stated</span><span class="li">Inferred</span></div>`;
+const score = (p) => Math.round(Math.min(0.99, p.score) * 100);
+const ring = (v) => `<div class="score"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" stroke="rgba(255,255,255,.08)" stroke-width="6" fill="none"/><circle cx="32" cy="32" r="27" stroke="url(#g)" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="${2 * Math.PI * 27}" stroke-dashoffset="${2 * Math.PI * 27 * (1 - v / 100)}"/><defs><linearGradient id="g"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#38bdf8"/></linearGradient></defs></svg><b>${v}</b><span>match</span></div>`;
+const why = (p, n) => `<ul class="why">${p.why.slice(0, n).map(w => `<li class="${/wanted|not |likely loud/.test(w) ? "warn" : ""}">${/wanted|not |likely loud/.test(w) ? ico.warn : ico.check}${w}</li>`).join("")}</ul>`;
+const specs = (p) => `<div class="specs">${p.specs.filter(s => ["processor", "ram_gb", "storage_gb", "weight_lb", "screen_in"].includes(s.key)).map(s => `<span class="spec">${s.value}${s.unit ? " " + s.unit : ""}</span>`).join("")}</div>`;
+const first = R[0];
+document.getElementById("main").innerHTML = `
+  <div class="res-top"><div><h1>${M.total} laptops ranked for you</h1><p class="sub"><b>Ranked on fit to your words.</b> ${M.match_summary.all_met} of the top ${M.match_summary.shown} also meet what I inferred.</p></div><a class="btn">Best match ▾</a></div>
+  <article class="pick">
+    <div class="plate"><img src="${first.image}"></div>
+    <div>
+      <div class="row head" style="justify-content:space-between;align-items:flex-start">
+        <div><span class="tag">${ico.spark}Top pick for you</span><h2>${first.title.replace(/ - .*/, "")}</h2><div class="brand">${first.brand}</div></div>
+        ${ring(score(first))}
+      </div>
+      ${specs(first)}
+      <div style="font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin:6px 0 8px">Why this fits</div>
+      ${why(first, 4)}
+      <div class="row" style="justify-content:space-between">
+        <div class="row"><span class="price">$${first.price.toLocaleString()}<small>2023 price</small></span><span class="stars"><b>★ ${first.rating}</b> · ${first.reviews} reviews</span></div>
+        <div class="row" style="gap:8px"><a class="btn">Compare</a><a class="btn">♡ Save</a><a class="btn btn-primary">View details</a></div>
+      </div>
+    </div>
+  </article>
+  <div class="list">${R.slice(1, 5).map((p, i) => `
+    <article class="card item"><div class="plate"><img src="${p.image}"></div>
+      <div><span class="rank">#${i + 2} · ${p.brand}</span><h3>${p.title.slice(0, 92)}</h3>${why(p, 2)}</div>
+      <div class="side"><span class="mini-score">${score(p)} match</span><span class="price" style="font-size:18px">$${Math.round(p.price).toLocaleString()}</span><span class="stars"><b>★ ${p.rating}</b> · ${p.reviews}</span></div>
+    </article>`).join("")}</div>`;
+</script>
+</body></html>

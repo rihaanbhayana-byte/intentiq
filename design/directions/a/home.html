@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IntentIQ · Direction A · Home</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<nav class="nav"><div class="wrap">
+  <a class="logo" href="#"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></svg></span>IntentIQ</a>
+  <div class="nav-links"><a class="on">Discover</a><a>Search</a><a>Assistant</a><a>Compare</a><a>Saved</a></div>
+  <div class="nav-right"><span class="kbd">⌘K</span><a class="btn btn-ghost">Saved · 3</a><a class="btn btn-primary">Ask the assistant</a></div>
+</div></nav>
+<header class="hero">
+  <div class="mesh"><i></i><i></i><i></i></div><div class="grid-bg"></div>
+  <div class="wrap hero-in">
+    <span class="eyebrow"><b>Intent v2</b> Reads stated needs, inferred needs, and what it couldn't use</span>
+    <h1 class="display">Describe what you need.<br><span class="grad-text">We'll find what fits.</span></h1>
+    <p class="lede">IntentIQ turns plain language into requirements, ranks real products against them, and shows the evidence behind every pick.</p>
+    <div class="ask"><div class="ask-in">
+      <svg class="spark" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.8 5.6L19.5 9.5l-5.7 1.9L12 17l-1.8-5.6L4.5 9.5l5.7-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z" opacity=".7"/></svg>
+      <input value="" placeholder="A quiet laptop for coding on long flights, under $1,200…">
+      <a class="btn btn-primary" style="height:44px;padding:0 18px">Find matches <span class="kbd" style="color:#fff;border-color:rgba(255,255,255,.35)">↵</span></a>
+    </div></div>
+    <div class="ask-meta"><span>2,053 products</span><span>·</span><span>Laptops and headphones</span><span>·</span><span>Every pick explained</span></div>
+    <div class="chips" id="chips"></div>
+    <div class="stats"><div><b>2,053</b>real products</div><div><b>120</b>held-out test queries</div><div><b>0</b>paid placements</div></div>
+  </div>
+</header>
+<section class="sec"><div class="wrap">
+  <div class="sec-head"><div><h2>Start from an intent</h2><p class="sub">Each one is a rule over the catalog with a live count. Nothing is paid placement.</p></div><a class="btn">Browse all</a></div>
+  <div class="cards4" id="intents"></div>
+</div></section>
+<script src="../mock_data.js"></script>
+<script>
+const spark = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.8 5.6L19.5 9.5l-5.7 1.9L12 17l-1.8-5.6L4.5 9.5l5.7-1.9z"/></svg>';
+document.getElementById("chips").innerHTML = ["Quiet laptop for coding on flights", "Noise cancelling for a noisy open office", "Earbuds that won't fall out when running", "Gaming laptop with an RTX under $1,300", "Wired studio headphones for mixing"].map(t => `<a class="chip">${spark}${t}</a>`).join("");
+const R = window.MOCK.results;
+const intents = [["Quiet enough for a library", "Laptops · 162 fit", 0], ["Lightest for carrying all day", "Laptops · 192 fit", 4], ["Room for video editing", "16 GB+ · 312 fit", 1], ["Under $500, still fast", "Laptops · 255 fit", 3]];
+document.getElementById("intents").innerHTML = intents.map(([t, m, i]) => `<a class="card intent-card"><div class="plate"><img src="${R[i].image}"></div><h3>${t}</h3><div class="meta"><span>${m}</span><span>→</span></div></a>`).join("");
+</script>
+</body></html>
