@@ -398,9 +398,11 @@ class Agent:
         n = 0 if df is None else len(df)
         ids = set(df["product_id"].astype(str)) if n else set()
         problems = []
-        for m in re.finditer(r"\[(\d{1,2})\]", text):
-            if not 1 <= int(m.group(1)) <= n:
-                problems.append(f"ref [{m.group(1)}] is not in the results")
+        # Models don't always use [3]; "(ref 3)", "ref #3" and "#3" are product references too and get the same check.
+        for m in re.finditer(r"\[(\d{1,2})\]|\bref\.?\s*#?\s*(\d{1,2})\b|(?<![\w$])#(\d{1,2})\b", text, re.I):
+            k = m.group(1) or m.group(2) or m.group(3)
+            if not 1 <= int(k) <= n:
+                problems.append(f"ref [{k}] is not in the results")
         for m in re.finditer(r"\b(B0[A-Z0-9]{8})\b", text):
             if m.group(1) not in ids:
                 problems.append(f"product id {m.group(1)} is not in the results")

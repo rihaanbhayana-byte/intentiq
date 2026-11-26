@@ -74,3 +74,12 @@ def test_assistant_is_rate_limited_per_ip(client):
 @pytest.mark.parametrize("msg", ["", "x" * 501])
 def test_message_length_is_validated(client, msg):
     assert client.post("/api/assistant/chat", json={"message": msg, "session_id": "t-len"}).status_code == 400
+
+
+def test_safety_check_also_reads_ref_n_style_references(app_module):
+    """The LLM sometimes writes "(ref 3)" instead of "[3]"; invented refs in that style must be caught too."""
+    import pandas as pd
+    agent = app_module.agent
+    sess = {"results": pd.DataFrame({"product_id": ["B0H0000001", "B0H0000002"]}), "intent": {}, "known_prices": {99.99}}
+    assert agent.verify("The first one (ref 1) and ref #2 both work.", sess) == []
+    assert len(agent.verify("Try (ref 9), or #7.", sess)) == 2

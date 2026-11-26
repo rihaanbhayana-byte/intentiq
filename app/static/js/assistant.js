@@ -46,6 +46,7 @@ function bubble(role, content, meta) {
   return b;
 }
 function richText(text) {
+  text = text.replace(/\(\s*ref\.?\s*#?\s*(\d{1,2})\s*\)|\bref\.?\s*#?\s*(\d{1,2})\b/gi, (_, a, b) => `[${a || b}]`); // "(ref 1)" -> [1]
   // [3] becomes a button that scrolls to product 3; **bold** is rendered; other markdown symbols are dropped.
   return text.split("\n").map((l) => l.replace(/^\s*(#{1,4}\s+|[-*•]\s+)/, "")).filter((l) => l.trim()).map((line) =>
     el("p", {}, line.split(/(\*\*[^*]+\*\*|\[\d{1,2}\])/).map((part) => {
