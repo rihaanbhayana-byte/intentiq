@@ -1,9 +1,9 @@
-import { $, el, api, icon, renderChrome, productCard, getSaved, compareUrl } from "./core.js";
+import { $, el, api, icon, renderChrome, productCard, getSaved, compareUrl, stateBox } from "./core.js";
 
 renderChrome("/saved");
 const main = $("#main");
 main.append(el("div", { class: "wrap" },
-  el("header", { class: "saved-top" },
+  el("header", { class: "page-top" },
     el("div", {}, el("div", { class: "eyebrow" }, "Saved products"), el("h1", {}, "Your shortlist"),
       el("p", { class: "sub" }, "Saved in this browser only. Nothing is sent to an account."))),
   el("div", { id: "body" }, el("div", { class: "skeleton", style: "height:320px" }))));
@@ -13,9 +13,8 @@ async function render() {
   const body = $("#body");
   const saved = getSaved();
   if (!saved.length) {
-    body.replaceChildren(el("div", { class: "state panel" }, icon("heart", 28, { style: "color:var(--faint)" }), el("h3", {}, "Nothing saved yet"),
-      el("p", {}, "Tap the heart on any product to keep it here while you decide."),
-      el("a", { class: "btn btn-primary", href: "/" }, "Start browsing")));
+    body.replaceChildren(el("div", { class: "glass" }, stateBox({ ic: "heart", title: "Nothing saved yet", text: "Tap the heart on any product to keep it here while you decide.",
+      actions: [el("a", { class: "btn btn-primary", href: "/" }, "Start browsing")] })));
     return;
   }
   try {
@@ -27,7 +26,7 @@ async function render() {
         ps.length >= 2 ? el("a", { class: "btn btn-sm", href: compareUrl(ps.slice(0, 4).map((p) => p.id)) }, "Compare these") : null),
       el("div", { class: "grid" }, ps.map((p) => productCard(p, { why: false, reqs: false, detail: false }))))));
     if (d.products.length < saved.length) body.append(el("p", { class: "sub" }, `${saved.length - d.products.length} saved item(s) are no longer in the catalog.`));
-  } catch (e) { body.replaceChildren(el("div", { class: "state" }, el("h3", {}, "Couldn't load your saved products"), el("p", {}, e.message))); }
+  } catch (e) { body.replaceChildren(stateBox({ error: true, title: "Couldn't load your saved products", text: e.message, actions: [el("button", { class: "btn", onclick: render }, "Try again")] })); }
 }
 document.addEventListener("saved:change", () => setTimeout(render, 250));
 render();

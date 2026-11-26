@@ -1,9 +1,9 @@
 // IntentIQ Console. Every request goes to /admin/api/*, which checks the session and role on the server;
 // this script only renders what the server allows. All DOM is built with textContent (no innerHTML of data).
-import { el, icon, money, COMP_LABEL } from "/static/js/core.js";
+import { el, icon, money, COMP_LABEL, themeButton } from "/static/js/core.js";
 
 const SECTIONS = [
-  ["Monitor", [["overview", "Overview", "chart"], ["health", "System Health", "spark"]]],
+  ["Monitor", [["overview", "AI Ops Overview", "chart"], ["health", "System Health", "spark"]]],
   ["Search", [["search", "Search Intelligence", "search"], ["queries", "Query Explorer", "sliders"], ["experiments", "Ranking Experiments", "wave"]]],
   ["AI", [["evaluation", "AI Evaluation", "check"], ["agent", "Agent Monitoring", "chat"], ["traces", "Request Traces", "spark"], ["models", "Model Registry", "cpu"]]],
   ["Data", [["catalog", "Catalog Management", "storage"], ["analytics", "User Analytics", "eye"]]],
@@ -39,13 +39,42 @@ const when = (ts) => (ts ? new Date(ts * 1000).toLocaleString([], { dateStyle: "
 const bytes = (b) => (b === null || b === undefined ? "missing" : b > 1e6 ? `${(b / 1e6).toFixed(1)} MB` : `${Math.max(1, Math.round(b / 1e3))} KB`);
 const dur = (s) => (s < 3600 ? `${Math.round(s / 60)} min` : s < 86400 ? `${(s / 3600).toFixed(1)} h` : `${(s / 86400).toFixed(1)} days`);
 function card(title, sub, ...kids) { return el("section", { class: "panel ins-card" }, el("div", { class: "ins-card-head" }, el("h2", {}, title), sub ? el("p", { class: "sub" }, sub) : null), ...kids); }
-function tile(label, value, note, tone) { return el("div", { class: "tile" }, el("div", { class: "tile-label" }, label), el("div", { class: "tile-value" }, value), note ? el("div", { class: `tile-note ${tone || ""}` }, note) : null); }
+function tile(label, value, note, tone, ic) { return el("div", { class: `tile ${tone === "accent" ? "accent" : ""}` }, el("div", { class: "tile-label" }, ic ? icon(ic, 14) : null, label), el("div", { class: "tile-value" }, value), note ? el("div", { class: `tile-note ${tone || ""}` }, note) : null); }
 function tiles(...t) { return el("div", { class: "tiles", style: "margin-bottom:16px" }, t.filter(Boolean)); }
-function table(head, rows, { numeric = [], empty = "No data yet." } = {}) {
+// Tables longer than 8 rows get a filter box (matches any cell text).
+function table(head, rows, { numeric = [], empty = "No data yet.", filter = rows.length > 8 } = {}) {
   if (!rows.length) return el("p", { class: "empty" }, empty);
-  return el("div", { class: "table-scroll" }, el("table", { class: "data" },
-    el("thead", {}, el("tr", {}, head.map((h, i) => el("th", { scope: "col", class: numeric.includes(i) ? "num" : null }, h)))),
-    el("tbody", {}, rows.map((r) => el("tr", {}, r.map((c, i) => el("td", { class: numeric.includes(i) ? "num" : null }, c ?? "—")))))));
+  const tbody = el("tbody", {}, rows.map((r) => el("tr", {}, r.map((c, i) => el("td", { class: numeric.includes(i) ? "num" : null }, c ?? "—")))));
+  const t = el("div", { class: "table-scroll" }, el("table", { class: "data" },
+    el("thead", {}, el("tr", {}, head.map((h, i) => el("th", { scope: "col", class: numeric.includes(i) ? "num" : null }, h)))), tbody));
+  if (!filter) return t;
+  const count = el("span", { class: "tf-count" }, `${rows.length} rows`);
+  const box = el("input", { class: "input tf", type: "search", placeholder: "Filter rows…", "aria-label": "Filter table rows", oninput: () => {
+    const q = box.value.trim().toLowerCase(); let n = 0;
+    for (const tr of tbody.rows) { const show = !q || tr.textContent.toLowerCase().includes(q); tr.hidden = !show; n += show; }
+    count.textContent = q ? `${n} of ${rows.length} rows` : `${rows.length} rows`;
+  } });
+  return el("div", {}, el("div", { class: "tf-bar" }, icon("search", 14), box, count), t);
+}
+// Small multi-series line chart (SVG). series: [{name, points: [{x: label, y: value}]}]
+function lineChart(series, { height = 160, fmt = f3, yMin = null, yMax = null } = {}) {
+  const pts = series.flatMap((s) => s.points.map((p) => p.y)).filter((v) => v !== null && v !== undefined);
+  if (!pts.length) return el("p", { class: "empty" }, "No runs yet.");
+  const lo = yMin ?? Math.max(0, Math.min(...pts) - 0.05), hi = yMax ?? Math.min(1, Math.max(...pts) + 0.05);
+  const n = Math.max(...series.map((s) => s.points.length)), W = 600, H = height, P = 28;
+  const x = (i) => P + (n <= 1 ? (W - 2 * P) / 2 : (i * (W - 2 * P)) / (n - 1)), y = (v) => H - P - ((v - lo) / Math.max(1e-6, hi - lo)) * (H - 2 * P);
+  const colors = ["url(#lg)", "#94a3b8", "#fbbf24", "#f472b6"];
+  const grid = [lo, (lo + hi) / 2, hi].map((v) => `<line x1="${P}" x2="${W - P}" y1="${y(v)}" y2="${y(v)}" class="gl"/><text x="2" y="${y(v) + 4}" class="gt">${fmt(v)}</text>`).join("");
+  const lines = series.map((s, si) => {
+    let prev = false;
+    const d = s.points.map((p, i) => { if (p.y == null) return ""; const c = `${prev ? "L" : "M"}${x(i)},${y(p.y)}`; prev = true; return c; }).join("");
+    const dots = s.points.map((p, i) => (p.y == null ? "" : `<circle cx="${x(i)}" cy="${y(p.y)}" r="3.5" fill="${si ? colors[si] : "#8b8cff"}"><title>${s.name} · ${p.x}: ${fmt(p.y)}</title></circle>`)).join("");
+    return `<path d="${d}" fill="none" stroke="${colors[si % colors.length]}" stroke-width="2.4" stroke-linecap="round"/>${dots}`;
+  }).join("");
+  const svg = el("svg", { __svg: true, viewBox: `0 0 ${W} ${H}`, class: "linechart", role: "img", "aria-label": series.map((s) => s.name).join(", "),
+    html: `<defs><linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#38bdf8"/></linearGradient></defs>${grid}${lines}` +
+      (series[0]?.points || []).map((p, i) => `<text x="${x(i)}" y="${H - 6}" class="gt" text-anchor="middle">${String(p.x).split(" · ")[0].replace(/_test$/, "")}</text>`).join("") });
+  return el("div", {}, svg, el("div", { class: "legend" }, series.map((s, si) => el("span", {}, el("i", { style: `background:${si ? colors[si] : "var(--grad)"}` }), s.name))));
 }
 function tableToggle(head, rows, open = false) {
   const t = table(head, rows);
@@ -81,23 +110,53 @@ function caveats(list) {
 const SHORT = { bm25: "Keyword", vector: "Semantic", raw: "Hybrid", A: "Hybrid + ranker A", B: "Hybrid + ranker B" };
 const ORDER = ["bm25", "vector", "raw", "A", "B"];
 
-// ---------- 1. Overview ----------
+// ---------- 1. AI Ops Overview ----------
+const SYS = { old: "Before (rules v1)", rules: "Intent v2 · rules", llm: "Intent v2 · LLM" };
 async function overview(c) {
   const d = await req(`overview?days=${days}`);
-  const o = d.offline?.overall;
-  add(c, daysPicker(() => show("overview")), note(d.data_note),
-    tiles(tile("Sessions", num(d.sessions), `last ${d.days} days`), tile("Searches", num(d.searches)), tile("Assistant messages", num(d.assistant_messages)),
-      tile("Click-through rate", pct(d.ctr, 1), `${num(d.clicks)} clicks / ${num(d.impressions)} impressions`),
-      tile("Zero-result searches", pct(d.zero_result_rate, 1)), tile("Assistant fell back to rules", pct(d.llm_fallback_rate, 1), "LLM unavailable or timed out")),
+  const ops = d.ai_ops || {}, s = ops.search || {}, a = ops.assistant || {};
+  const all = [s, a];
+  const sum = (k) => all.reduce((t, x) => t + (x[k] || 0), 0);
+  const reqs = sum("n"), calls = sum("calls"), toks = sum("pt") + sum("ct"), cost = sum("cost");
+  const lowConf = s.n ? (s.low_conf || 0) / s.n : null, fallbacks = reqs ? sum("fallbacks") / reqs : null;
+  const B = d.benchmark || { runs: {}, history: [] };
+  const before = B.runs.baseline_test?.systems?.old, now = B.runs.intent_v2_test?.systems || {};
+  const bRow = (label, k, f = f3) => [label, before ? f(before[k]) : "—", ...["rules", "llm"].map((x) => (now[x] ? f(now[x][k]) : "—"))];
+  // one shared x axis: each recorded run, in order; a system without a value in a run is a gap
+  const runs = [...new Map(B.history.map((r) => [`${r.run_at}|${r.name}`, `${r.name} · ${r.git || ""}`])).entries()];
+  const hist = {};
+  for (const sys of [...new Set(B.history.map((r) => r.system))])
+    hist[sys] = runs.map(([key, label]) => { const r = B.history.find((h) => `${h.run_at}|${h.name}` === key && h.system === sys); return { x: label, y: r ? r.ndcg10_B_e2e : null }; });
+  add(c, daysPicker(() => show("overview")),
+    tiles(
+      tile("Requests traced", num(reqs), `${num(s.n || 0)} searches · ${num(a.n || 0)} assistant turns`, "accent", "spark"),
+      tile("Search latency", s.p50_ms != null ? `${num(Math.round(s.p50_ms))} ms` : "—", s.p95_ms != null ? `p50 · p95 ${num(Math.round(s.p95_ms))} ms` : "no searches yet", null, "bolt"),
+      tile("Assistant latency", a.p50_ms != null ? `${num(Math.round(a.p50_ms))} ms` : "—", a.p95_ms != null ? `p50 · p95 ${num(Math.round(a.p95_ms))} ms` : "no turns yet", null, "chat"),
+      tile("LLM calls", num(calls), `${num(toks)} tokens · ${num(sum("errors"))} errors`, null, "cpu"),
+      tile("Cost at list price", `$${cost.toFixed(4)}`, "free tiers: real cost $0", null, "chart"),
+      tile("Low-confidence reads", pct(lowConf, 1), `${pct(fallbacks, 1)} of requests fell back to rules`, lowConf > 0.2 ? "down" : null, "warn")),
     el("div", { class: "two" },
-      card("Offline ranking quality", o ? `NDCG@10 on the 30-query development set, ${d.offline_labels === "llm" ? "LLM-judge" : "rule-based"} labels.` : "Not measured yet.",
-        o ? barList(ORDER.map((n) => ({ label: SHORT[n], value: o[n]?.ndcg10 }))) : el("p", {}, el("code", {}, "python src/evaluate.py --labels eval/labels_llm.csv")),
-        o ? el("p", { class: "sub" }, el("span", { class: "pill warn" }, "Development set"), " Rules were tuned on these queries. ", el("a", { href: "/admin/evaluation", "data-nav": "evaluation" }, "See the caveats")) : null),
+      card("Held-out benchmark (test split, 88 queries)", "Frozen before Intent v2 and never used for tuning. Category worked out by the system itself; criteria labels.",
+        before ? table(["Metric", SYS.old, SYS.rules, SYS.llm], [
+          bRow("NDCG@10 end-to-end", "ndcg10_B_e2e"), bRow("NDCG@10, category given", "ndcg10_B_oracle"), bRow("Category accuracy", "category_acc", (v) => pct(v, 1)),
+          bRow("Right action", "action_acc", (v) => pct(v, 1)), bRow("Stated constraints F1", "constraints_f1"), bRow("Needs F1", "needs_f1")], { filter: false })
+          : el("p", {}, el("code", {}, "python src/evaluate_v2.py --systems old rules llm --split test")),
+        el("p", { class: "sub" }, el("span", { class: "pill warn" }, "Caveat"), " Queries and labels were written by the team that built the system. ", el("a", { href: "/admin/evaluation", "data-nav": "evaluation" }, "Details"))),
+      card("Eval scores over time", "NDCG@10 end-to-end on the test split, one point per recorded run (eval/history.jsonl).",
+        lineChart(Object.entries(hist).map(([k, pts]) => ({ name: SYS[k] || k, points: pts })), { yMin: 0.4, yMax: 0.9 }))),
+    el("div", { class: "two" },
+      card("Usage", `Last ${d.days} days. ${d.data_note}`, el("dl", { class: "kv" },
+        el("dt", {}, "Sessions"), el("dd", {}, num(d.sessions)), el("dt", {}, "Searches"), el("dd", {}, num(d.searches)),
+        el("dt", {}, "Assistant messages"), el("dd", {}, num(d.assistant_messages)),
+        el("dt", {}, "Click-through rate"), el("dd", {}, `${pct(d.ctr, 1)} (${num(d.clicks)} / ${num(d.impressions)})`),
+        el("dt", {}, "Zero-result searches"), el("dd", {}, pct(d.zero_result_rate, 1)),
+        el("dt", {}, "Assistant fell back to rules"), el("dd", {}, pct(d.llm_fallback_rate, 1)))),
       card("System", null, el("dl", { class: "kv" },
         el("dt", {}, "Catalog"), el("dd", {}, Object.entries(d.catalog).map(([k, v]) => `${num(v)} ${k}`).join(" · ")),
         el("dt", {}, "Uptime"), el("dd", {}, dur(d.health.uptime_s)),
         el("dt", {}, "Requests, last hour"), el("dd", {}, num(d.health.requests_last_hour)),
         el("dt", {}, "Server errors, last hour"), el("dd", {}, pct(d.health.server_error_rate, 1)),
+        el("dt", {}, "Intent model"), el("dd", {}, d.flags.intent_llm_enabled ? (d.llm_configured.length ? `LLM (${d.llm_configured.join(", ")}) with rule fallback` : "rules (no API key)") : "rules (LLM switched off)"),
         el("dt", {}, "Assistant LLM"), el("dd", {}, d.flags.assistant_llm_enabled ? (d.llm_configured.length ? `on (${d.llm_configured.join(", ")})` : "on, but no API key: rules only") : "switched off in Settings"),
         el("dt", {}, "Ranker assignment"), el("dd", {}, d.flags.ranker_assignment === "ab" ? "A/B test, 50/50 by session" : `everyone gets ranker ${d.flags.ranker_assignment}`)))));
 }
@@ -290,7 +349,7 @@ async function traces(c) {
   const qs = new URLSearchParams({ days, kind: traceKind, flag: traceFlag });
   const d = await req(`traces?${qs}`);
   const s = d.summary || {};
-  const sel = (opts, cur, on) => { const e = el("select", { class: "select" }, opts.map(([v, l]) => el("option", { value: v, selected: v === cur ? "" : null }, l))); e.addEventListener("change", () => { on(e.value); show("traces"); }); return e; };
+  const sel = (opts, cur, on) => { const e = el("select", { class: "input", style: "width:auto;height:32px;font-size:13px" }, opts.map(([v, l]) => el("option", { value: v, selected: v === cur ? "" : null }, l))); e.addEventListener("change", () => { on(e.value); show("traces"); }); return e; };
   const detail = el("div");
   const open = async (id) => {
     const t = await req(`traces/${id}`);
@@ -441,7 +500,7 @@ async function settings(c) {
 // ---------- shell ----------
 const VIEWS = { overview, search: searchIntel, evaluation, experiments, queries, agent, traces, models, catalog, analytics, health, audit, settings };
 const LEAD = {
-  overview: "Live usage, offline quality and system state at a glance.",
+  overview: "How the AI is doing right now: traced requests, latency, LLM usage and cost, held-out quality and its trend.",
   search: "What shoppers search for, where search fails and how results get clicked.",
   evaluation: "Offline relevance evaluation of every retrieval and ranking system, with how each number is computed.",
   experiments: "The live A/B test between rankers, with confidence intervals.",
@@ -480,7 +539,7 @@ function sectionFromPath() { const s = location.pathname.replace(/^\/admin\/?/, 
 async function boot() {
   try { ME = await req("me"); } catch { return; }
   const side = el("aside", { class: "side", "aria-label": "Console navigation" },
-    el("a", { class: "logo", href: "/admin", "data-nav": "overview" }, el("span", { class: "logo-mark" }, icon("spark", 17, { stroke: "#fff" })), el("span", {}, "IntentIQ", el("small", {}, "Console"))),
+    el("a", { class: "logo", href: "/admin", "data-nav": "overview" }, el("span", { class: "logo-mark" }, icon("spark", 15, { stroke: "#fff", "stroke-width": "2.2" })), el("span", {}, "IntentIQ", el("small", {}, "Console"))),
     SECTIONS.map(([group, items]) => [el("h4", {}, group), items.map(([k, t, ic, role]) => el("a", { class: "nav-i", href: `/admin${k === "overview" ? "" : "/" + k}`, "data-nav": k },
       icon(ic, 16), t, role === "admin" && ME.role !== "admin" ? el("span", { class: "lock pill", title: "Admins only" }, "admin") : null))]),
     el("div", { class: "foot" }, el("a", { href: "/", target: "_blank", rel: "noopener" }, "Open the store ↗"), el("div", {}, "Data: Amazon Reviews 2023 (McAuley Lab)")));
@@ -488,7 +547,7 @@ async function boot() {
   const top = el("header", { class: "top" },
     el("button", { class: "btn btn-sm btn-ghost btn-icon menu-toggle", "aria-label": "Menu", onclick: () => side.classList.toggle("open") }, icon("menu")),
     el("div", {}, el("div", { class: "crumb" }, "IntentIQ Console"), el("h1", { id: "title" }, "")),
-    el("div", { class: "who" }, el("span", { class: `role ${ME.role}` }, ME.role), el("span", { class: "uname" }, ME.username), signOut));
+    el("div", { class: "who" }, themeButton(), el("span", { class: `role ${ME.role}` }, ME.role), el("span", { class: "uname" }, ME.username), signOut));
   document.querySelector("#shell").replaceChildren(side, el("div", {}, top, el("main", { class: "content", id: "content", tabindex: "-1" })));
   document.addEventListener("click", (e) => {
     const a = e.target.closest("a[data-nav]");

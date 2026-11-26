@@ -1,4 +1,4 @@
-import { $, el, api, icon, money, productCard, renderChrome, productImage, toast } from "./core.js";
+import { $, el, api, icon, money, productCard, renderChrome, productImage, stateBox } from "./core.js";
 
 renderChrome("/");
 const main = $("#main");
@@ -10,82 +10,78 @@ function go(q, cat = "", filters = null) {
   location.href = `/search?${p}`;
 }
 
-const input = el("input", { name: "q", "aria-label": "Describe what you're looking for", autocomplete: "off",
-  placeholder: "e.g. a light laptop for my MBA with some video editing, under $1,000" });
-const examples = el("div", { class: "chips", style: "justify-content:center;margin-top:18px" });
-const stats = el("div", { class: "hero-stats" });
+const input = el("input", { name: "q", "aria-label": "Describe what you need", autocomplete: "off",
+  placeholder: "A quiet laptop for coding on long flights, under $1,200…" });
+const examples = el("div", { class: "chips", "aria-label": "Example requests" });
+const stats = el("div", { class: "stats" });
+const meta = el("div", { class: "ask-meta" });
 
 main.append(
-  el("section", { class: "hero" }, el("div", { class: "wrap narrow" },
-    el("div", { class: "eyebrow" }, "Intelligent product discovery"),
-    el("h1", {}, "Find what fits your life."),
-    el("p", { class: "lede" }, "Describe what you need in your own words. IntentIQ works out the requirements behind it, ranks real products against them, and tells you why each one made the list, including where it falls short."),
-    el("form", { class: "searchbar", role: "search", onsubmit: (e) => { e.preventDefault(); const q = input.value.trim(); if (q) go(q); else input.focus(); } },
-      icon("search", 20, { style: "color:var(--muted)" }), input,
-      el("button", { class: "btn btn-primary", type: "submit" }, "Search")),
-    examples,
-    el("p", { class: "assist-link" }, "Not sure what you need? ", el("a", { href: "/assistant" }, "Talk it through with the shopping assistant →")),
-    stats)),
-  el("section", { class: "wrap", id: "banner", "aria-label": "Featured search" }),
+  el("section", { class: "home-hero" },
+    el("div", { class: "mesh", "aria-hidden": "true" }, el("i"), el("i"), el("i")), el("div", { class: "grid-bg", "aria-hidden": "true" }),
+    el("div", { class: "wrap" },
+      el("span", { class: "pill-eyebrow" }, el("b", {}, "Intent v2"), "Reads what you said, what it inferred, and what it couldn't use"),
+      el("h1", { class: "display" }, "Describe what you need.", el("br"), el("span", { class: "grad-text" }, "We'll find what fits.")),
+      el("p", { class: "lede" }, "IntentIQ turns plain language into requirements, ranks real products against them, and shows the evidence behind every pick."),
+      el("form", { class: "ask", role: "search", onsubmit: (e) => { e.preventDefault(); const q = input.value.trim(); if (q) go(q); else input.focus(); } },
+        el("div", { class: "ask-in" }, icon("sparkle", 20), input,
+          el("button", { class: "btn btn-primary btn-lg", type: "submit" }, "Find matches", el("span", { class: "kbd" }, "↵")))),
+      meta, examples, stats)),
   el("section", { class: "wrap section", "aria-labelledby": "col-h" },
-    el("div", { class: "section-head" }, el("div", {}, el("h2", { id: "col-h" }, "Try asking for…"),
-      el("p", { class: "sub" }, "Each collection is a rule over the catalog, with live counts. Nothing is hand-picked."))),
-    el("div", { class: "col-grid", id: "cols" }, Array.from({ length: 8 }, () => el("div", { class: "skeleton", style: "height:210px;border-radius:14px" })))),
+    el("div", { class: "section-head" }, el("div", {}, el("h2", { id: "col-h" }, "Start from an intent"),
+      el("p", { class: "sub" }, "Each one is a rule over the catalog with a live count. Nothing is paid placement."))),
+    el("div", { class: "intent-grid", id: "cols" }, Array.from({ length: 8 }, () => el("div", { class: "skeleton", style: "height:280px;border-radius:22px" })))),
   el("div", { id: "sections" }),
   el("section", { class: "wrap section", id: "categories", "aria-labelledby": "cat-h" },
     el("div", { class: "section-head" }, el("div", {}, el("div", { class: "eyebrow" }, "Browse"), el("h2", { id: "cat-h" }, "Shop by category"))),
-    el("div", { class: "cat-grid", id: "cats" }, Array.from({ length: 2 }, () => el("div", { class: "skeleton", style: "height:150px;border-radius:14px" })))),
+    el("div", { class: "cat-grid", id: "cats" }, Array.from({ length: 2 }, () => el("div", { class: "skeleton", style: "height:148px;border-radius:22px" })))),
   el("section", { class: "wrap section", "aria-labelledby": "how" },
-    el("h2", { id: "how", class: "sr-only" }, "How IntentIQ works"),
+    el("div", { class: "section-head" }, el("div", {}, el("div", { class: "eyebrow" }, "How it works"), el("h2", { id: "how" }, "Intent first, then evidence"))),
     el("div", { class: "steps" }, [
-      ["1", "Understands your need", "“Video editing” becomes 16 GB+ RAM. “Long flights” becomes noise cancelling. Your budget becomes a hard limit."],
-      ["2", "Searches by meaning and keywords", "Semantic search finds what you mean, keyword search catches exact models, and the two are fused."],
-      ["3", "Ranks and explains", "Every product is scored on your requirements, preferences and review quality, with the reasons shown."],
-    ].map(([n, t, d]) => el("div", { class: "step" }, el("span", { class: "step-n" }, n), el("h3", {}, t), el("p", {}, d))))),
+      ["1", "Reads your intent", "An AI model maps your words to requirements and preferences. Code checks every field, marks what it inferred, and tells you what it couldn't use."],
+      ["2", "Searches by meaning and keywords", "Semantic search finds what you mean, keyword search catches exact models, and the two are fused before ranking."],
+      ["3", "Ranks on evidence", "Every product is scored on your requirements, preferences and review quality. Misses are shown, not hidden."],
+    ].map(([n, t, d]) => el("div", { class: "step glass" }, el("span", { class: "step-n" }, n), el("h3", {}, t), el("p", {}, d))))),
   el("section", { class: "wrap section" }, el("div", { class: "cta" },
-    el("div", {}, el("div", { class: "eyebrow", style: "color:#c7cbf7" }, "Shopping assistant"),
+    el("div", {}, el("div", { class: "eyebrow" }, "Shopping assistant"),
       el("h2", {}, "Rather talk it through?"),
-      el("p", {}, "Tell the assistant who it's for and how they'll use it. Then refine as you go: “cheaper”, “lighter”, “exclude HP”, “compare the top three”.")),
-    el("a", { class: "btn btn-lg", href: "/assistant" }, icon("chat", 16), "Start a conversation"))),
+      el("p", {}, "Tell the assistant who it's for and how they'll use it, then refine: “cheaper”, “lighter”, “exclude HP”, “compare the top three”.")),
+    el("a", { class: "btn btn-primary btn-lg", href: "/assistant" }, icon("sparkle", 15), "Start a conversation"))),
 );
 
 (async () => {
   try {
-    const [meta, feat] = await Promise.all([api("/api/meta"), api("/api/featured")]);
-    examples.replaceChildren(...meta.examples.slice(0, 5).map((q) => el("button", { class: "chip example-chip", type: "button", onclick: () => go(q) }, q)));
+    const [m, feat] = await Promise.all([api("/api/meta"), api("/api/featured")]);
+    examples.replaceChildren(...m.examples.slice(0, 5).map((q) => el("button", { class: "chip example-chip", type: "button", onclick: () => go(q) }, icon("sparkle", 13), q)));
+    const brands = m.categories.reduce((a, c) => a + c.brands, 0);
+    meta.replaceChildren(el("span", {}, `${m.total.toLocaleString()} products`), el("span", {}, "·"),
+      el("span", {}, m.categories.map((c) => c.label).join(" and ")), el("span", {}, "·"), el("span", {}, "Every pick explained"));
     stats.replaceChildren(
-      el("span", {}, el("strong", {}, meta.total.toLocaleString()), " products"),
-      el("span", {}, el("strong", {}, meta.categories.length), " categories"),
-      el("span", {}, el("strong", {}, meta.categories.reduce((a, c) => a + c.brands, 0).toLocaleString()), " brands"),
-      el("span", {}, "2023 Amazon data, ", el("a", { href: "#about" }, "about the data")));
-    const catIcon = { laptops: "laptop", headphones: "headphones" };
-    const catBlurb = { laptops: "From $200 Chromebooks to creator workstations. Filter by memory, weight, screen and graphics.",
-      headphones: "Earbuds, over-ear and studio headphones. Filter by type, connection and noise cancelling." };
-    $("#cats").replaceChildren(...meta.categories.map((c) => el("a", { class: "cat-card", href: `/search?q=${encodeURIComponent(c.id === "laptops" ? "laptop" : "headphones")}&cat=${c.id}` },
-      el("span", { class: "cat-icon" }, icon(catIcon[c.id] || "spark", 26)),
-      el("div", {}, el("h3", {}, c.label), el("p", {}, catBlurb[c.id] || ""),
-        el("div", { class: "cat-meta" }, `${c.count.toLocaleString()} products · ${c.brands} brands · ${money(c.price_min)}–${money(c.price_max)} (2023 prices)`)),
-      icon("arrow", 18, { class: "cat-arrow" }))));
-    const star = feat.sections[0] && feat.sections[0].products.find((p) => p.image) || null;
-    const lead = feat.collections.find((c) => c.id === "ultralight") || feat.collections[0];
-    if (lead) $("#banner").replaceChildren(el("button", { class: "banner", type: "button", onclick: () => go(lead.query, lead.category, lead.filters) },
-      el("div", { class: "banner-text" }, el("span", { class: "try" }, "Try it"), el("h2", {}, lead.prompt),
-        el("p", {}, `${lead.count.toLocaleString()} matching products, ranked against what you need and explained.`),
-        el("span", { class: "btn btn-primary banner-cta" }, "See the picks", icon("arrow", 16))),
-      el("div", { class: "banner-img" }, productImage({ image: lead.image || (star && star.image), category: lead.category }))));
-    $("#cols").replaceChildren(...feat.collections.map((c) => el("button", { class: "col-card", type: "button", onclick: () => go(c.query, c.category, c.filters),
+      el("div", {}, el("b", {}, m.total.toLocaleString()), "real products"),
+      el("div", {}, el("b", {}, brands.toLocaleString()), "brands"),
+      el("div", {}, el("b", {}, "120"), "held-out test queries"),
+      el("div", {}, el("b", {}, "0"), "paid placements"));
+    $("#cols").replaceChildren(...feat.collections.map((c) => el("button", { class: "intent-card fade-in", type: "button", onclick: () => go(c.query, c.category, c.filters),
       "aria-label": `${c.prompt}. ${c.count} products` },
-      el("div", { class: "col-img" }, productImage({ image: c.image, category: c.category })),
-      el("div", { class: "col-text" }, el("span", { class: "col-prompt" }, c.prompt),
-        el("span", { class: "col-meta" }, `${c.title} · ${c.count.toLocaleString()} products`)))));
+      el("div", { class: "col-img" }, productImage({ image: c.image, cutout: c.cutout, category: c.category })),
+      el("span", { class: "ic-prompt" }, c.prompt),
+      el("span", { class: "ic-meta" }, el("span", {}, c.title), el("b", {}, `${c.count.toLocaleString()} fit →`)))));
+    const catBlurb = { laptops: "From $200 Chromebooks to creator workstations. Memory, weight, screen and graphics.",
+      headphones: "Earbuds, over-ear and studio headphones. Type, connection and noise cancelling." };
+    const cover = (cat) => feat.collections.find((c) => c.category === cat && (c.cutout || c.image)) || {};
+    $("#cats").replaceChildren(...m.categories.map((c) => el("a", { class: "cat-card glass", href: `/search?q=${encodeURIComponent(c.id === "laptops" ? "laptop" : "headphones")}&cat=${c.id}` },
+      el("div", { class: "col-img" }, productImage({ ...cover(c.id), category: c.id })),
+      el("div", {}, el("h3", {}, c.label), el("p", {}, catBlurb[c.id] || ""),
+        el("div", { class: "cat-meta" }, `${c.count.toLocaleString()} products · ${c.brands} brands · ${money(c.price_min)}–${money(c.price_max)}`)),
+      icon("arrow", 18, { style: "color:var(--faint)" }))));
     $("#sections").replaceChildren(...feat.sections.map((s) => el("section", { class: "wrap section", "aria-label": s.title },
       el("div", { class: "section-head" }, el("div", {}, el("h2", {}, s.title), el("p", { class: "sub" }, s.subtitle)),
         el("button", { class: "btn btn-sm", onclick: () => go(s.category === "laptops" ? "laptop" : "headphones", s.category, s.filters) }, "See all", icon("arrow", 14))),
       el("div", { class: "rail" }, s.products.map((p) => productCard(p, { why: false, reqs: false, detail: false, compact: true }))))));
   } catch (e) {
-    toast(e.message);
-    $("#cats").replaceChildren(el("div", { class: "state" }, el("h3", {}, "Couldn't load the catalog"), el("p", {}, e.message)));
-    $("#cols").replaceChildren();
+    $("#cols").replaceChildren(stateBox({ error: true, title: "Couldn't load the catalog", text: e.message,
+      actions: [el("button", { class: "btn", onclick: () => location.reload() }, "Try again")] }));
+    $("#cats").replaceChildren();
   }
 })();
 input.focus();

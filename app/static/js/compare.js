@@ -1,4 +1,4 @@
-import { $, el, api, icon, money, renderChrome, sid, getCompare, toggleCompare, productImage, specValue, ratingLine, openProduct, feedback } from "./core.js";
+import { $, el, api, icon, money, renderChrome, sid, getCompare, toggleCompare, productImage, specValue, ratingLine, openProduct, feedback, stateBox } from "./core.js";
 
 renderChrome("/compare");
 const params = new URLSearchParams(location.search);
@@ -7,16 +7,17 @@ if (ids.length < 2) ids = getCompare().map((x) => x.id);
 let query = params.get("q") || "";
 let onlyDiff = false, data = null;
 const main = $("#main");
-const qInput = el("input", { class: "input", value: query, placeholder: "e.g. for video editing, under $1,000", "aria-label": "What do you need it for?" });
+const qInput = el("input", { value: query, placeholder: "e.g. for video editing, under $1,000", "aria-label": "What do you need it for?" });
 const body = el("div", { "aria-live": "polite" });
 
 main.append(el("div", { class: "wrap" },
-  el("div", { class: "cmp-top" },
+  el("div", { class: "page-top" },
     el("div", {}, el("div", { class: "eyebrow" }, "Compare"), el("h1", {}, "Side by side"),
-      el("p", { class: "sub" }, "Specs come from the listings. Anything missing is marked “Not listed”, never guessed.")),
+      el("p", { class: "sub" }, "Specs come from the listings. The best value in each row is highlighted; anything missing is “Not listed”, never guessed.")),
     el("form", { class: "need-form", onsubmit: (e) => { e.preventDefault(); query = qInput.value.trim(); load(); } },
-      el("label", { for: "need" }, "Match against your needs"), el("div", { style: "display:flex;gap:8px" }, Object.assign(qInput, { id: "need" }),
-        el("button", { class: "btn btn-primary", type: "submit" }, "Update")))),
+      el("label", { for: "need" }, "Match against your needs"),
+      el("div", { class: "ask" }, el("div", { class: "ask-in" }, icon("sparkle", 16), Object.assign(qInput, { id: "need" }),
+        el("button", { class: "btn btn-sm btn-primary", type: "submit" }, "Update"))))),
   body));
 
 function sync() {
@@ -27,15 +28,15 @@ function sync() {
 
 async function load() {
   if (ids.length < 2) {
-    body.replaceChildren(el("div", { class: "state panel" }, icon("chart", 28), el("h3", {}, "Pick at least two products"),
-      el("p", {}, "Tick “Compare” on any product card, in search or in the assistant, then come back here."),
-      el("div", { style: "display:flex;gap:10px;justify-content:center;margin-top:12px" }, el("a", { class: "btn btn-primary", href: "/search" }, "Find products"), el("a", { class: "btn", href: "/assistant" }, "Ask the assistant"))));
+    body.replaceChildren(el("div", { class: "glass" }, stateBox({ ic: "chart", title: "Pick at least two products",
+      text: "Tick “Compare” on any product, in search or in the assistant, then come back here.",
+      actions: [el("a", { class: "btn btn-primary", href: "/search" }, "Find products"), el("a", { class: "btn", href: "/assistant" }, "Ask the assistant")] })));
     return;
   }
   sync();
   body.replaceChildren(el("div", { class: "skeleton", style: "height:160px;margin-bottom:16px" }), el("div", { class: "skeleton", style: "height:520px" }));
   try { data = await api("/api/compare", { ids, query, session_id: sid }); render(); }
-  catch (e) { body.replaceChildren(el("div", { class: "state panel" }, el("h3", {}, "Couldn't compare these"), el("p", {}, e.message))); }
+  catch (e) { body.replaceChildren(stateBox({ error: true, title: "Couldn't compare these", text: e.message, actions: [el("button", { class: "btn", onclick: load }, "Try again")] })); }
 }
 
 const BETTER = { price: "low", ram_gb: "high", storage_gb: "high", weight_lb: "low", battery_hours: "high", screen_in: null, rating: "high", reviews: "high", adjusted: "high" };
@@ -63,16 +64,16 @@ function render() {
   const reqKeys = [...new Set(P.flatMap((p) => (p.requirements || []).map((r) => r.key)))];
   const sym = { met: "✓ Meets", missed: "✕ Misses", unknown: "? Not listed" };
   body.replaceChildren(
-    el("section", { class: "rec panel fade-in", "aria-label": "Recommendation" },
+    el("section", { class: "rec fade-in", "aria-label": "Recommendation" },
       el("div", { class: "rec-img" }, productImage(P.find((p) => p.id === rec.id))),
-      el("div", {}, el("span", { class: "tag ai" }, icon("spark", 12), "Best match for your request"),
+      el("div", {}, el("span", { class: "tag ai" }, icon("sparkle", 12), "Best match for your request"),
         el("h2", {}, rec.title),
         el("p", { class: "sub" }, `Based on ${rec.based_on}. ${rec.method}.`),
         el("ul", { class: "rec-list" }, rec.reasons.map((r) => el("li", {}, icon("check", 15, { style: "color:var(--good)" }), el("span", {}, r[0].toUpperCase() + r.slice(1)))),
           rec.tradeoffs.map((t) => el("li", { class: "trade" }, el("span", { class: "tri", "aria-hidden": "true" }, "⇄"), el("span", {}, "Trade-off vs the runner-up: it " + t)))))),
     el("div", { class: "cmp-tools" }, d.chips.length ? el("div", { class: "chips" }, el("span", { class: "sub", style: "margin:0" }, "Your needs:"), d.chips.map((c) => el("span", { class: "chip pref soft" }, c.label))) : el("span"),
       el("label", { class: "cmp-toggle" }, el("input", { type: "checkbox", checked: onlyDiff, onchange: (e) => { onlyDiff = e.target.checked; render(); } }), "Show only differences")),
-    el("div", { class: "table-scroll panel" }, el("table", { class: "cmp" },
+    el("div", { class: "table-scroll glass" }, el("table", { class: "cmp" },
       el("colgroup", {}, el("col", { style: "width:180px" }), P.map(() => el("col", {}))),
       el("thead", {}, el("tr", {}, el("th", { scope: "col" }, el("span", { class: "sr-only" }, "Attribute")), P.map((p) => el("th", { scope: "col", class: p.id === rec.id ? "pick" : "" },
         el("div", { class: "head-card" },

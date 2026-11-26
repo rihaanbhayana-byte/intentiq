@@ -8,3 +8,5 @@ data/*.parquet
 data/*.npy
 data/*.db
 data/images/
+# Screenshots of the console audit log contain usernames, emails and IPs
+docs/design/**/console-audit.*

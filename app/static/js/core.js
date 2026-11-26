@@ -3,6 +3,18 @@
 export const $ = (s, root = document) => root.querySelector(s);
 export const $$ = (s, root = document) => [...root.querySelectorAll(s)];
 
+// replaceChildren/append turn null into the text "null". Every page builds optional children (`cond ? node : null`),
+// so both skip null/undefined/false here, matching el() below.
+for (const proto of [Element.prototype, DocumentFragment.prototype]) {
+  for (const name of ["replaceChildren", "append"]) {
+    const orig = proto[name];
+    if (orig.__iq) continue;
+    const wrapped = function (...kids) { return orig.apply(this, kids.filter((k) => k !== null && k !== undefined && k !== false)); };
+    wrapped.__iq = true;
+    proto[name] = wrapped;
+  }
+}
+
 export function el(tag, attrs = {}, ...kids) {
   const n = document.createElementNS(tag === "svg" || attrs.__svg ? "http://www.w3.org/2000/svg" : "http://www.w3.org/1999/xhtml", tag);
   for (const [k, v] of Object.entries(attrs)) {
@@ -46,6 +58,10 @@ const ICON = {
   feather: '<path d="M20 4c-6 0-12 4-13 13l-3 3M7 17h7M10 13h6"/>',
   heart: '<path d="M12 20s-7-4.4-9-9a4.8 4.8 0 0 1 9-3 4.8 4.8 0 0 1 9 3c-2 4.6-9 9-9 9z"/>',
   sliders: '<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>',
+  sparkle: '<path d="M12 2.5l1.9 5.6 5.6 1.9-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.9z" fill="currentColor" stroke="none"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z" fill="currentColor" stroke="none" opacity=".7"/>',
+  warn: '<circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.5"/>',
+  theme: '<g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g><path class="moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',
+  bolt: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
 };
 export function icon(name, size = 18, extra = {}) {
   return el("svg", { __svg: true, width: size, height: size, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor",
@@ -91,11 +107,40 @@ export function specLine(p) {
     .map((s) => (s.key === "has_anc" ? (s.value === "Yes" ? "Noise cancelling" : null) : specValue(s))).filter(Boolean).join(" · ");
 }
 export function placeholder(cat) { return icon(cat === "headphones" ? "headphones" : "laptop", 64, { class: "ph" }); }
+// Cut-out first (transparent product on the dark tile, made offline by src/cutouts.py). Without one, the original
+// photo is shown as "raw": blended away in light mode, on a soft dimmed plate in dark mode, never a harsh white box.
 export function productImage(p, alt = "") {
-  if (!p.image) return placeholder(p.category);
-  const img = el("img", { src: p.image, alt, loading: "lazy", referrerpolicy: "no-referrer" });
-  img.addEventListener("error", () => img.replaceWith(placeholder(p.category)));
+  const src = p.cutout || p.image;
+  if (!src) return placeholder(p.category);
+  const img = el("img", { src, alt, loading: "lazy", decoding: "async", referrerpolicy: "no-referrer", class: p.cutout ? "cut" : "raw" });
+  img.addEventListener("error", () => {
+    if (img.classList.contains("cut") && p.image) { img.className = "raw"; img.src = p.image; }
+    else img.replaceWith(placeholder(p.category));
+  });
   return img;
+}
+// A miss or caveat in an explanation ("8GB RAM (you wanted 16GB)", "heavy at 5.1 lb") is shown in amber, not green.
+export const isWarn = (w) => /you wanted|\(limit|not listed|not the brand|^no dedicated gpu$|^not (wireless|wired|in-ear|on-ear|over-ear|open-ear)$|likely loud|heavy at|ranked lower|entry-level|basic cpu|you didn't want/i.test(w);
+// Match score: the ranker's weighted fit (requirements, preferences, review quality, relevance), 0-100.
+export const matchScore = (p) => (typeof p.score === "number" ? Math.max(1, Math.min(99, Math.round(p.score * 100))) : null);
+const MATCH_HELP = "Match score: how well this fits your request, combining your requirements, preferences, review quality and search relevance. Open “Why it ranks here” for the breakdown.";
+export function scoreRing(p) {
+  const v = matchScore(p); if (v === null) return null;
+  const C = 2 * Math.PI * 27;
+  const id = "g" + Math.random().toString(36).slice(2, 7);
+  return el("div", { class: "ring", title: MATCH_HELP, role: "img", "aria-label": `Match score ${v} out of 100` },
+    el("svg", { __svg: true, viewBox: "0 0 64 64", html: `<defs><linearGradient id="${id}"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#38bdf8"/></linearGradient></defs>
+      <circle class="trk" cx="32" cy="32" r="27" stroke-width="6" fill="none"/><circle cx="32" cy="32" r="27" stroke="url(#${id})" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - v / 100)}"/>` }),
+    el("b", {}, String(v)), el("span", {}, "match"));
+}
+export function matchPill(p) { const v = matchScore(p); return v === null ? null : el("span", { class: "match", title: MATCH_HELP }, `${v} match`); }
+export function evidence(lines, n = 4) {
+  if (!lines || !lines.length) return null;
+  return el("ul", { class: "evidence" }, lines.slice(0, n).map((w) => el("li", { class: isWarn(w) ? "warn" : "" }, icon(isWarn(w) ? "warn" : "check", 15), el("span", {}, w))));
+}
+export function stateBox({ ic = "sparkle", title, text, actions = [], error = false }) {
+  return el("div", { class: `state ${error ? "error" : ""} fade-in` }, el("span", { class: "state-ic" }, icon(error ? "warn" : ic, 24)),
+    el("h3", {}, title), text ? el("p", {}, text) : null, actions.length ? el("div", { class: "acts" }, actions) : null);
 }
 
 export function toast(msg) {
@@ -116,11 +161,11 @@ export function renderChrome(active) {
   const header = el("header", { class: "nav" },
     el("div", { class: "wrap" },
       el("a", { class: "logo", href: "/", "aria-label": "IntentIQ home" },
-        el("span", { class: "logo-mark" }, icon("spark", 17, { stroke: "#fff" })), "IntentIQ"),
+        el("span", { class: "logo-mark" }, icon("spark", 15, { stroke: "#fff", "stroke-width": "2.2" })), "IntentIQ"),
       el("nav", { class: "nav-links", "aria-label": "Main" }, links.map(([h, t]) => el("a", { href: h, "aria-current": h === active ? "page" : null }, t,
         h === "/saved" ? el("span", { class: "nav-count", id: "saved-count", hidden: !getSaved().length || null }, String(getSaved().length)) : null))),
-      el("div", { class: "nav-right" }, active !== "/" && active !== "/search" ? form : null,
-        el("a", { class: "btn btn-sm btn-primary", href: "/assistant" }, icon("chat", 15), "Ask the assistant"), menuBtn)),
+      el("div", { class: "nav-right" }, active !== "/" && active !== "/search" ? form : null, themeButton(),
+        el("a", { class: "btn btn-sm btn-primary hide-sm", href: "/assistant" }, icon("sparkle", 14), "Ask the assistant"), menuBtn)),
     mobile);
   document.body.prepend(el("a", { class: "skip", href: "#main" }, "Skip to content"), header);
   document.body.append(el("footer", { class: "footer" }, el("div", { class: "wrap" },
@@ -129,6 +174,14 @@ export function renderChrome(active) {
       "IntentIQ is a portfolio project, not a store, and isn't affiliated with Amazon."),
     el("p", {}, "Results are ranked by how well each product matches what you asked for, then by review quality. Nothing is sponsored."))));
   if (!location.pathname.startsWith("/admin")) mountTray();
+}
+
+export function themeButton() {
+  const cur = () => document.documentElement.getAttribute("data-theme") || "dark";
+  const b = el("button", { class: "btn btn-ghost btn-sm btn-icon theme-btn", type: "button", "aria-label": "Switch between dark and light theme",
+    title: "Switch theme", onclick: () => { const t = cur() === "dark" ? "light" : "dark"; document.documentElement.setAttribute("data-theme", t);
+      try { localStorage.setItem("iq_theme", t); } catch {} } }, icon("theme", 17));
+  return b;
 }
 
 // ---------- saved products (this browser only) ----------
@@ -165,7 +218,7 @@ export function toggleCompare(p, on, query = "") {
   if (on) {
     if (list.length && list[0].category !== p.category) { toast("Compare products from one category at a time."); return false; }
     if (list.length >= 4) { toast("You can compare up to 4 products."); return false; }
-    if (!list.some((x) => x.id === p.id)) list.push({ id: p.id, category: p.category, title: p.title, brand: p.brand, image: p.image });
+    if (!list.some((x) => x.id === p.id)) list.push({ id: p.id, category: p.category, title: p.title, brand: p.brand, image: p.image, cutout: p.cutout || null });
     feedback("compare", p, null, query);
   } else list = list.filter((x) => x.id !== p.id);
   if (query) try { localStorage.setItem("iq_compare_q", query); } catch {}
@@ -182,8 +235,8 @@ function renderTray() {
   const t = $("#tray"); if (!t) return;
   const list = getCompare();
   t.replaceChildren(
-    el("div", { class: "thumbs" }, list.map((x) => el("div", { class: "thumb", title: x.title }, x.image ? el("img", { src: x.image, alt: "", referrerpolicy: "no-referrer" }) : placeholder(x.category)))),
-    el("span", { style: "font-size:14px;font-weight:600" }, `${list.length} selected`),
+    el("div", { class: "thumbs" }, list.map((x) => el("div", { class: "thumb", title: x.title }, productImage(x)))),
+    el("span", { class: "tray-n" }, `${list.length} selected`),
     el("button", { class: "btn btn-sm btn-ghost", onclick: clearCompare }, "Clear"),
     el("a", { class: "btn btn-sm btn-accent", href: compareUrl(), "aria-disabled": list.length < 2 ? "true" : null,
       onclick: (e) => { if (list.length < 2) { e.preventDefault(); toast("Pick at least 2 products."); } } }, "Compare"));
@@ -244,7 +297,7 @@ export function productCard(p, opt = {}) {
   const open = () => openProduct(p.id, query, p);
   const link = el("a", { class: "btn btn-sm btn-ghost", href: p.url, target: "_blank", rel: "noopener noreferrer", onclick: () => feedback("click", p, p.position, query) }, "Listing", icon("ext", 14));
   const whyList = why && p.why && p.why.length ? el("div", { class: "why" }, el("strong", {}, "Why it's here"),
-    el("ul", {}, p.why.slice(0, compact ? 2 : 4).map((w) => el("li", {}, w)))) : null;
+    el("ul", {}, p.why.slice(0, compact ? 2 : 3).map((w) => el("li", { class: isWarn(w) ? "warn" : "" }, w)))) : null;
   return el("article", { class: "card fade-in", "data-id": p.id },
     el("div", { class: "media", onclick: open, role: "presentation" }, productImage(p),
       rank ? el("span", { class: "rankpill" }, `#${rank}`) : null, badgeRow(p),
@@ -266,21 +319,46 @@ export function spotlightCard(p, opt = {}) {
   const open = () => openProduct(p.id, query, p);
   const stated = (p.requirements || []).filter((r) => r.source !== "inferred");
   const met = stated.filter((r) => r.status === "met").length, total = stated.length;
+  const keys = p.category === "laptops" ? ["processor", "ram_gb", "storage_gb", "screen_in", "weight_lb", "battery_hours"] : ["form_factor", "connection", "has_anc", "battery_hours", "weight_lb"];
+  const specs = keys.map((k) => p.specs.find((s) => s.key === k)).filter((s) => s && specValue(s) !== null && !(s.key === "has_anc" && s.value !== "Yes"))
+    .map((s) => el("span", { class: "spec" }, s.key === "has_anc" ? "ANC" : specValue(s)));
   return el("article", { class: "spotlight fade-in", "data-id": p.id },
-    el("div", { class: "spot-media media", onclick: open, role: "presentation" }, productImage(p), badgeRow(p)),
+    el("div", { class: "spot-media", onclick: open, role: "presentation" }, productImage(p), badgeRow(p)),
     el("div", { class: "spot-body" },
-      el("div", { class: "spot-eyebrow" }, icon("spark", 14), "Top pick for you", total ? el("span", { class: "spot-fit" }, `${met}/${total} of your requirements met`) : null),
-      el("div", { class: "brand" }, p.brand || ""),
-      el("h2", { class: "spot-title" }, el("button", { class: "title", onclick: open }, p.title)),
-      el("div", { class: "price-row" }, el("div", { class: "price big" }, money(p.price), el("small", {}, "2023 price")), ratingLine(p)),
-      el("div", { class: "specline" }, specLine(p)),
+      el("div", { class: "spot-head" },
+        el("div", {}, el("span", { class: "spot-eyebrow" }, icon("sparkle", 12), "Top pick for you"),
+          el("h2", { class: "spot-title" }, el("button", { class: "title", onclick: open }, p.title)),
+          el("div", { class: "brand" }, p.brand || "", total ? el("span", { class: "spot-fit" }, ` · ${met}/${total} of your requirements met`) : null)),
+        scoreRing(p)),
+      specs.length ? el("div", { class: "specs" }, specs) : null,
       reqBadges(p.requirements),
-      p.why && p.why.length ? el("ul", { class: "spot-why" }, p.why.slice(0, 5).map((w) => el("li", {}, icon("check", 14), el("span", {}, w)))) : null,
-      el("div", { class: "spot-actions" }, el("button", { class: "btn btn-primary", onclick: open }, icon("eye", 15), "Quick view"),
-        el("a", { class: "btn", href: p.url, target: "_blank", rel: "noopener noreferrer", onclick: () => feedback("click", p, p.position, query) }, "View listing", icon("ext", 14)),
-        el("label", { class: "btn btn-ghost" }, compareBox(p, query), "Compare"), saveButton(p, query, "btn btn-ghost btn-icon save-inline")),
+      p.why && p.why.length ? el("div", { class: "spot-label" }, "Why this fits") : null,
+      p.why && p.why.length ? el("ul", { class: "spot-why" }, p.why.slice(0, 5).map((w) => el("li", { class: isWarn(w) ? "warn" : "" }, icon(isWarn(w) ? "warn" : "check", 15), el("span", {}, w)))) : null,
+      el("div", { class: "spot-foot" },
+        el("div", { class: "price-row", style: "gap:14px" }, el("div", { class: "price big" }, money(p.price), el("small", {}, "2023 price")), ratingLine(p)),
+        el("div", { class: "spot-actions" },
+          el("label", { class: "btn btn-sm" }, compareBox(p, query), "Compare"), saveButton(p, query, "btn btn-sm btn-icon save-inline"),
+          el("button", { class: "btn btn-sm btn-primary", onclick: open }, "View details"))),
       breakdown(p)));
 }
+// Ranked row for search results: image, title + evidence, match score and price.
+export function productRow(p, opt = {}) {
+  const { query = "", rank = null } = opt;
+  const open = () => openProduct(p.id, query, p);
+  return el("article", { class: "row fade-in", "data-id": p.id },
+    el("div", { class: "media", onclick: open, role: "presentation" }, productImage(p)),
+    el("div", { class: "row-main" },
+      el("div", { class: "rk" }, rank ? `#${rank} · ` : "", p.brand || ""),
+      el("button", { class: "row-title", onclick: open, "aria-label": `${p.title}, view details` }, p.title),
+      evidence(p.why, 2),
+      el("div", { class: "specline" }, specLine(p))),
+    el("div", { class: "row-side" },
+      matchPill(p),
+      el("div", { class: "price" }, money(p.price)),
+      ratingLine(p),
+      el("div", { class: "actions" }, el("label", { class: "btn btn-sm", title: "Add to compare" }, compareBox(p, query), "Compare"), saveButton(p, query, "btn btn-sm btn-icon save-inline"))));
+}
+export function skeletonRows(n = 5) { return el("div", { class: "rows" }, Array.from({ length: n }, () => el("div", { class: "skeleton sk-row" }))); }
 export function skeletonGrid(n = 8) { return el("div", { class: "grid" }, Array.from({ length: n }, () => el("div", { class: "skeleton sk-card" }))); }
 
 // ---------- product quick view ----------

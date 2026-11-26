@@ -1,4 +1,4 @@
-import { $, el, api, icon, money, productCard, renderChrome, sid, toast, compareUrl, productImage, specValue, reqBadges } from "./core.js";
+import { $, el, api, icon, money, productCard, renderChrome, sid, toast, compareUrl, productImage, specValue, reqBadges, stateBox, openProduct, matchScore } from "./core.js";
 
 renderChrome("/assistant");
 const main = $("#main");
@@ -9,7 +9,7 @@ const STARTERS = ["Something good for my dad", "A laptop for my MBA with some vi
 const log = el("div", { class: "log", role: "log", "aria-live": "polite", "aria-label": "Conversation" });
 const suggest = el("div", { class: "chips suggest", "aria-label": "Suggestions" });
 const input = el("textarea", { rows: 1, maxlength: 500, "aria-label": "Message", placeholder: "Ask, or refine: cheaper, lighter, exclude HP…" });
-const sendBtn = el("button", { class: "btn btn-primary btn-icon", type: "submit", "aria-label": "Send" }, icon("arrow", 18));
+const sendBtn = el("button", { class: "btn btn-primary btn-icon", type: "submit", "aria-label": "Send" }, icon("arrow", 17));
 const modeTag = el("span", { class: "tag" }, "Ready");
 const prefsBox = el("div", { class: "chips", "aria-label": "Your preferences" });
 const cmpBox = el("div", { id: "cmp-inline" });
@@ -19,11 +19,11 @@ const tabs = el("div", { class: "tabs", role: "tablist" });
 
 main.append(el("div", { class: "split" },
   el("section", { class: "chat-col", id: "chat-panel", "aria-label": "Conversation" },
-    el("div", { class: "chat-head" }, el("div", {}, el("h1", {}, "Shopping assistant"), el("p", { class: "sub" }, "Ask in your own words, then refine.")),
+    el("div", { class: "chat-head" }, el("div", {}, el("h1", {}, icon("sparkle", 16), "Assistant"), el("p", { class: "sub" }, "Researches, compares and explains. Refine as you go.")),
       el("div", { style: "display:flex;gap:8px;align-items:center" }, modeTag,
         el("button", { class: "btn btn-sm", onclick: newChat }, "New chat"))),
     log, suggest,
-    el("form", { class: "composer", onsubmit: (e) => { e.preventDefault(); send(input.value); } }, input, sendBtn),
+    el("form", { class: "composer", onsubmit: (e) => { e.preventDefault(); send(input.value); } }, el("div", { class: "composer-in" }, input, sendBtn)),
     el("p", { class: "fine" }, "Answers use only products in the 2023 catalog. Prices are historical.")),
   el("section", { class: "reco-col", id: "reco-panel", "aria-label": "Recommendations" },
     recoHead, prefsBox, cmpBox, recos)));
@@ -39,8 +39,8 @@ function renderTabs() {
 }
 
 function bubble(role, content, meta) {
-  const b = el("div", { class: `msg ${role} fade-in` }, role === "bot" ? el("span", { class: "avatar", "aria-hidden": "true" }, icon("spark", 14, { stroke: "#fff" })) : null,
-    el("div", {}, el("div", { class: "bubble" }, content), meta ? el("div", { class: "meta" }, meta) : null));
+  const b = el("div", { class: `msg ${role} fade-in` }, role === "bot" ? el("span", { class: "avatar", "aria-hidden": "true" }, icon("spark", 14, { stroke: "#fff", "stroke-width": "2.2" })) : null,
+    el("div", {}, el("div", { class: "bubble" }, content), meta ? el("div", { class: "meta" }, icon("check", 12), meta) : null));
   log.append(b);
   log.scrollTop = log.scrollHeight;
   return b;
@@ -54,6 +54,26 @@ function richText(text) {
       const b = part.match(/^\*\*([^*]+)\*\*$/);
       return b ? el("strong", {}, b[1]) : part.replace(/\*\*/g, "");
     })));
+}
+// Reveal the reply word by word (the reply is complete and already verified; this is presentation only).
+function stream(node, text) {
+  const words = text.replace(/\*\*/g, "").split(/(\s+)/);
+  const caret = el("span", { class: "caret" });
+  const span = el("span");
+  node.replaceChildren(span, caret);
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return Promise.resolve();
+  const per = Math.max(8, Math.min(28, 1100 / Math.max(1, words.length)));
+  return new Promise((res) => {
+    let i = 0;
+    const tick = () => { span.textContent += words.slice(i, i + 2).join(""); i += 2; log.scrollTop = log.scrollHeight; if (i < words.length) setTimeout(tick, per); else res(); };
+    tick();
+  });
+}
+function inlineCards(ps) {
+  return el("div", { class: "inline-cards" }, ps.map((p, i) => el("button", { class: "mini", type: "button", onclick: () => openProduct(p.id, searchText.join(". ")), "aria-label": `Product ${i + 1}: ${p.title}` },
+    el("div", { class: "media" }, productImage(p)),
+    el("span", { class: "mt" }, el("b", { class: "mono" }, `[${i + 1}] `), p.title),
+    el("span", { class: "mp" }, money(p.price), matchScore(p) !== null ? el("i", {}, `${matchScore(p)} match`) : null))));
 }
 function focusRef(n) {
   const card = $(`.recos article:nth-of-type(${n})`);
@@ -78,14 +98,21 @@ async function send(text) {
   if (!text || busy) return;
   busy = true; sendBtn.disabled = true; input.value = ""; input.style.height = "auto";
   bubble("user", text);
-  const typing = bubble("bot", el("span", { class: "typing", "aria-label": "Thinking" }, el("i"), el("i"), el("i")));
+  const stepText = el("span", {}, "Reading your request…");
+  const typing = bubble("bot", el("span", { class: "thinking", "aria-label": "Thinking" }, el("span", { class: "orb" }), stepText));
+  const steps = ["Reading your request…", "Searching the catalog…", "Ranking against your needs…", "Checking every claim…"];
+  let si = 0; const ticker = setInterval(() => { si = Math.min(si + 1, steps.length - 1); stepText.textContent = steps[si]; }, 900);
   try {
     const d = await api("/api/assistant/chat", { message: text, session_id: sid, reset });
     reset = false;
-    typing.remove();
-    const metaBits = [d.mode === "results" ? "Answered from the products shown" : "Checked against the catalog"];
+    clearInterval(ticker); typing.remove();
+    const metaBits = [d.mode === "results" ? "Answered from the products shown" : "Every product and price checked against the catalog"];
     if (d.guard) metaBits.push("replaced an answer we couldn't verify");
-    bubble("bot", richText(d.reply), metaBits.join(" · "));
+    const msg = bubble("bot", el("span"), null);
+    await stream(msg.querySelector(".bubble"), d.reply);
+    msg.querySelector(".bubble").replaceChildren(...richText(d.reply));
+    msg.lastChild.append(el("div", { class: "meta" }, icon("check", 12), metaBits.join(" · ")));
+    if (d.updated && d.products && d.products.length && !d.clarify) msg.lastChild.append(inlineCards(d.products.slice(0, 3)));
     if (d.mode !== "results") modeTag.className = `tag ${d.mode === "llm" ? "ai" : ""}`;
     if (d.mode !== "results") modeTag.replaceChildren(el("span", { class: "dot" }), d.mode === "llm" ? "AI assistant" : "Quick mode");
     if (d.mode !== "results") modeTag.title = d.mode === "llm" ? "Answers are written by an AI model and checked against the catalog." : "The AI model is busy or off, so answers come from fast built-in rules. Results are still from the catalog.";
@@ -94,7 +121,7 @@ async function send(text) {
     if (d.focus_ref) setTimeout(() => focusRef(d.focus_ref), 150);
     if (d.compare_ids && d.compare_ids.length >= 2) showCompare(d.compare_ids);
   } catch (e) {
-    typing.remove();
+    clearInterval(ticker); typing.remove();
     bubble("bot", el("p", {}, `Sorry, something went wrong: ${e.message}`));
   } finally { busy = false; sendBtn.disabled = false; suggestions(); input.focus(); }
 }
@@ -107,7 +134,7 @@ function renderRight(d) {
     el("p", { class: "sub" }, products.length ? "Ranked against your requirements. Click a [number] in the chat to jump to it." : "Products appear here as soon as the assistant searches.")),
     products.length ? el("a", { class: "btn btn-sm", href: compareUrl(products.slice(0, 3).map((p) => p.id)), onclick: () => { try { localStorage.setItem("iq_compare_q", searchText.join(". ")); } catch {} } }, "Compare top 3") : "");
   prefsBox.replaceChildren(...(d.chips || []).map(prefChip));
-  if (!products.length) { recos.replaceChildren(el("div", { class: "state empty" }, icon("spark", 28), el("h3", {}, "Nothing to show yet"), el("p", {}, "Tell the assistant what you're shopping for."))); return; }
+  if (!products.length) { recos.replaceChildren(stateBox({ title: "Picks appear here", text: "Tell the assistant what you're shopping for. It searches, ranks and explains, and you can refine as you go." })); return; }
   recos.replaceChildren(...products.map((p) => productCard(p, { query: searchText.join(". "), rank: p.position })));
 }
 
@@ -124,7 +151,7 @@ function prefChip(c) {
     return el("span", { class: "chip pref" }, "Under $", inp, x("max_price"));
   }
   if (c.kind === "exclude_brand") return el("span", { class: "chip pref" }, c.label, x(`brand:${c.key}`));
-  if (c.kind === "requirement" || c.kind === "priority") return el("span", { class: `chip pref ${c.kind === "priority" ? "soft" : ""}` }, c.label, x(c.key));
+  if (c.kind === "requirement" || c.kind === "priority") return el("span", { class: `chip pref ${c.source === "inferred" ? "inferred" : "stated"}`, title: c.source === "inferred" ? "Inferred from what you said" : "You asked for this" }, c.label, x(c.key));
   return el("span", { class: "chip pref soft", title: "From what you said. Say “not for gaming” to change it." }, c.label);
 }
 
@@ -133,7 +160,7 @@ async function showCompare(ids) {
   try {
     const d = await api("/api/compare", { ids, query: searchText.join(". "), session_id: sid });
     const keys = d.products[0].specs.map((s) => s.key);
-    cmpBox.replaceChildren(el("div", { class: "cmp-mini panel fade-in" },
+    cmpBox.replaceChildren(el("div", { class: "cmp-mini glass fade-in" },
       el("div", { class: "cmp-mini-head" }, el("strong", {}, "Side by side"), el("span", { style: "flex:1" }),
         el("a", { class: "btn btn-sm", href: compareUrl(ids) }, "Full comparison"), el("button", { class: "btn btn-sm btn-ghost btn-icon", "aria-label": "Close comparison", onclick: () => cmpBox.replaceChildren() }, icon("close", 14))),
       el("div", { class: "table-scroll" }, el("table", { class: "cmp-table" },

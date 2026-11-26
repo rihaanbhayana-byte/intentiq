@@ -206,7 +206,33 @@ def overview(days: int = 7, sess=analyst):
         "health": {"requests_last_hour": h["requests"], "server_error_rate": h["server_error_rate"], "uptime_s": h["uptime_s"]},
         "llm_configured": [p["name"] for p in llm.available()], "flags": {f["key"]: f["value"] for f in security.all_flags()},
         "data_note": "Online numbers are real events logged by this app. On a local machine they are your own test sessions, not real customers.",
+        "ai_ops": tracing.summary(_since(days)),
+        "benchmark": benchmark_summary(),
     }
+
+
+def benchmark_summary():
+    """Held-out benchmark v2 (test split): the frozen baseline vs the current systems, plus eval history over time."""
+    base = ROOT / "eval" / "benchmark_v2" / "results"
+    out = {"runs": {}, "history": []}
+    for name in ("baseline_test", "intent_v2_test"):
+        p = base / f"{name}.json"
+        try:
+            j = json.loads(p.read_text())
+        except (OSError, ValueError):
+            continue
+        out["runs"][name] = {"run_at": j["run_at"], "git": j["git"], "labels": j["labels"],
+                             "systems": {k: {m: v.get(m) for m in ("n", "category_acc", "action_acc", "constraints_f1", "needs_f1",
+                                                                  "ndcg10_B_e2e", "ndcg10_B_oracle", "intent_ms_p50")}
+                                         for k, v in j["summary"].items()}}
+    try:
+        for line in (ROOT / "eval" / "history.jsonl").read_text().splitlines():
+            r = json.loads(line)
+            if r.get("split") == "test":
+                out["history"].append({k: r.get(k) for k in ("run_at", "git", "name", "system", "ndcg10_B_e2e", "category_acc", "constraints_f1")})
+    except (OSError, ValueError):
+        pass
+    return out
 
 
 # ---------- 2. Search Intelligence ----------

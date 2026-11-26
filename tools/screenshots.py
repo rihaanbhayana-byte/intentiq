@@ -17,8 +17,9 @@ from playwright.sync_api import sync_playwright
 FLAGSHIP = "quiet laptop for coding on flights"
 STORE = [("home", "/"), ("search", f"/search?q={FLAGSHIP.replace(' ', '%20')}"), ("search-out-of-scope", "/search?q=gaming%20monitor%20144hz"),
          ("assistant", "/assistant"), ("compare", "/compare?ids={ids}"), ("saved", "/saved")]
+# "audit" is left out by default: the audit log shows real usernames, emails typed at sign-in and IPs.
 CONSOLE = ["overview", "search", "evaluation", "experiments", "queries", "agent", "traces", "models", "catalog",
-           "analytics", "health", "audit", "settings"]
+           "analytics", "health", "settings"]
 
 
 def settle(page):
@@ -37,6 +38,7 @@ def main():
     ap.add_argument("--user", default=os.environ.get("IQ_SHOT_USER"))
     ap.add_argument("--password", default=os.environ.get("IQ_SHOT_PASS"))
     ap.add_argument("--only", nargs="*")
+    ap.add_argument("--include-audit", action="store_true", help="also capture the audit log (contains personal data; never commit it)")
     a = ap.parse_args()
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -60,6 +62,7 @@ def main():
                 c2 = browser.new_context(viewport={"width": 390, "height": 844} if mobile else {"width": 1440, "height": 900},
                                          color_scheme="light" if light else "dark", device_scale_factor=2 if mobile else 1,
                                          storage_state=ctx.storage_state())
+                c2.add_init_script(f"try {{ localStorage.setItem('iq_theme', '{'light' if light else 'dark'}'); }} catch (e) {{}}")
                 pg = c2.new_page()
             pg.goto(a.base + path)
             settle(pg)
@@ -84,12 +87,13 @@ def main():
         shot("home-mobile", "/", mobile=True)
         shot("search-light", STORE[1][1], light=True)
         shot("home-light", "/", light=True)
+        shot("compare-light", STORE[4][1].replace("{ids}", ",".join(ids)), light=True)
         shot("console-login", "/admin/login", full=False)
         if a.user and a.password:
             page.goto(a.base + "/admin/login")
             page.request.post(a.base + "/admin/api/login", data=json.dumps({"username": a.user, "password": a.password}),
                               headers={"content-type": "application/json", "origin": a.base})
-            for sec in CONSOLE:
+            for sec in CONSOLE + (["audit"] if a.include_audit else []):
                 shot(f"console-{sec}", "/admin" if sec == "overview" else f"/admin/{sec}")
         browser.close()
 

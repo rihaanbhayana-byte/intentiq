@@ -308,7 +308,7 @@ def old_agent():
 
 @router.get("/classic", include_in_schema=False)
 def classic():
-    return FileResponse(APP / "index.html")
+    return RedirectResponse("/")  # the pre-v5 single page was retired in the Aurora redesign
 
 
 # ---------- catalog endpoints ----------

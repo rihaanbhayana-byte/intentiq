@@ -70,6 +70,9 @@ The LLM handles what rules can't: "something to block noise on long flights" bec
 
 ## The product experience
 
+Built on the "Aurora" design system (dark first, light mode too; see [docs/DESIGN.md](docs/DESIGN.md) and the
+before/after screenshots in `docs/design/`).
+
 | Page | What it does |
 |---|---|
 | **Discover** (`/`) | Natural-language search, example queries, category browsing and rule-based collections with live counts, top-rated sections built from the catalog |
@@ -183,6 +186,14 @@ python src/admin_cli.py create-user teammate --role analyst
 uvicorn api:app --app-dir src --reload
 # store:   http://127.0.0.1:8000
 # console: http://127.0.0.1:8000/admin
+```
+
+Optional: product cut-outs for the dark UI (about 35 minutes on a laptop CPU, ~115 MB, git-ignored; without them
+the UI shows the original photos on a neutral tile). Details in [docs/DESIGN.md](docs/DESIGN.md).
+
+```bash
+uv pip install -r requirements-images.txt
+python src/cutouts.py
 ```
 
 Run the tests (no model download, uses a synthetic catalog in a temp folder):
