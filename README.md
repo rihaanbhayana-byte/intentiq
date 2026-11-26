@@ -28,6 +28,7 @@ End-to-end means the system has to work out the category itself; a misread reque
 | Needs F1 | 0.588 | **0.758** | 0.715 |
 | NDCG@10 end-to-end (ranker B, criteria labels) | 0.505 | 0.718 | **0.765** |
 | NDCG@10 with the category given | 0.665 | 0.745 | **0.778** |
+| NDCG@10 end-to-end, **LLM-judge labels** (pooled from all systems) | 0.522 | 0.741 | **0.761** |
 | Intent latency, interactive p50 | <1 ms | 1 ms | 474 ms (cached repeats: instant) |
 
 - **Honest gap:** the old README's 0.889 NDCG was a development-set number; the same system scores **0.505**
@@ -36,7 +37,11 @@ End-to-end means the system has to work out the category itself; a misread reque
   vague, implied and out-of-catalog requests, where rules can't follow the meaning.
 - **Author bias:** the queries and labels were written by the same developer/AI pair that built the system.
   Freezing them first removes tuning leakage, not that bias. A second human labeller is a next step.
-- Reproduce: `python src/evaluate_v2.py --systems old rules llm --split test`.
+- **Two independent label sources agree.** Criteria labels check specs mechanically; the LLM judge (Groq
+  `gpt-oss-120b`) grades the union of every system's top 10 blind to which system returned it, so no system is
+  penalised for surfacing unlabelled products. Report: [eval/benchmark_v2/results/judge_report.md](eval/benchmark_v2/results/judge_report.md).
+- Reproduce: `python src/evaluate_v2.py --systems old rules llm --split test`, then
+  `python src/judge_v2.py --results baseline_test intent_v2_test`.
 
 ### v1 golden set (development numbers, kept for history)
 

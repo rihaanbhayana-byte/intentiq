@@ -879,3 +879,290 @@ H32,B0BQTKVGS8,0,"In‑ear, no low latency"
 H32,B0B93CX7GC,0,"In‑ear, no low latency"
 H32,B0C61SWSG9,0,"Earbuds, no low latency"
 H32,B0C1VBSGM2,1,"In‑ear, not typical PC headset"
+H33,B08BR4TNVR,0,Has active noise cancelling.
+H33,B09GV2PSSP,0,Has active noise cancelling.
+H33,B0BN6MVJK6,0,Has active noise cancelling.
+H33,B0C23GTG5V,1,Open ear but incorrectly listed with ANC.
+H33,B09FCH48PX,0,Has active noise cancelling.
+H33,B0BL7JMJ4M,0,Has active noise cancelling.
+H33,B0BRNCNSRT,0,Has noise cancelling.
+H33,B0833GMD7K,0,Has active noise cancelling.
+H33,B0BL5YHZPC,0,Has active noise cancelling.
+H33,B0054JJ0QW,0,Has noise cancelling.
+H33,B0BVBDSFY9,1,"Bone conduction, but incorrectly listed with ANC."
+H33,B0BVLGGGBM,0,Has noise cancelling.
+H33,B07R8W95V1,1,"No ANC, but in-ear design blocks surroundings."
+H33,B0C6Q4N2W2,2,"Open-ear, no ANC, lets you hear surroundings."
+H33,B0BRNTHSLP,1,"Sleep headband, no ANC, lets surroundings in."
+H33,B0C6GLTGQQ,1,"Wired earbuds, no ANC, in-ear style blocks some sound."
+H33,B0C6KFTY3Q,2,"Bone conduction, no ANC, perfect for walking."
+H33,B09VNXS8K8,2,"Bone conduction, no ANC, great for walking."
+H33,B0BW4PQQK6,1,"No ANC, but in-ear design blocks surroundings."
+H33,B0C5V62B6Q,2,"Open-ear design, no ANC, great for walking."
+H33,B0BD7L35RP,2,"Bone conduction, no ANC, great for walking."
+H33,B08M9QRMWJ,1,"No ANC, but in-ear design blocks surroundings."
+H33,B0BK8BSR5Q,1,"Wired in-ear, no ANC, blocks surroundings."
+H35,B08PFW1S1V,1,"Q20, not Q30 but similar."
+H35,B097MRW46F,0,"Earbuds, not headphones."
+H35,B08TMJFSV3,0,"Earbuds, not headphones."
+H35,B0BN8J8XD5,1,"Q35, different model."
+H35,B09ND7KKPD,0,"Earbuds, no ANC."
+H35,B08YN7QX1Q,0,"Neckband, not headphones."
+H35,B0BLG1T9CY,1,"Q45, higher tier model."
+H35,B09GVDYMYJ,0,"Earbuds, not headphones."
+H35,B0BBL4XMZ5,0,"Earbuds with hooks, not headphones."
+H35,B0C1KX2J75,0,"Wrong brand, not Anker."
+H35,B0851QDBJM,0,"Wired earbuds, not headphones."
+H37,B074XNNTD6,2,"Wired, has mic, under $25."
+H37,B0787KLT56,1,"Kids size, might be too small."
+H37,B097YFRTRV,2,"Wireless, has mic, exactly $25."
+H37,B09B3SWW2C,1,"Kids headphones, volume limited."
+H37,B09J4QFYDR,1,"Kids headphones, volume limited."
+H37,B0BVLDTNCB,2,"Wired, mentions online classes, under budget."
+H37,B07V3RB9C1,2,"Wired, mic, designed for school/laptop."
+H37,B07NYZ3HVP,2,"Wired, mic, for school online classes."
+H37,B0BHVDMGDX,1,"Kids headphones, volume limited."
+H37,B0BMWZTDJ1,0,"Sleep headband, wrong type for classes."
+H37,B0B613SXNV,2,"Wired, has mic, under budget."
+H37,B0BQXLTL62,1,"Kids headphones, volume limited."
+H39,B09ND7KKPD,1,Only 28h battery
+H39,B0BMZFTYR9,2,"130h battery, top choice"
+H39,B09D51KTMH,1,54h good but not highest
+H39,B0B37WTM91,1,Only 22h battery
+H39,B0BCFBKLSR,1,"23h battery, not longest"
+H39,B097MRW46F,1,50h decent but not top
+H39,B09Y4JMLD3,1,60h decent but not top
+H39,B09S1BSZQB,0,Battery life unspecified
+H39,B09W5DX5JH,0,Battery life unspecified
+H39,B0BR3NC79H,0,Battery life unspecified
+H39,B0C6KGG6N7,2,"130h battery, top choice"
+H39,B0BNL6KYJZ,1,30h moderate battery
+H41,B09WTY86N6,2,"Great match, kids/toddler headphones with volume limit."
+H41,B0878WB2Q5,2,"Great match, specifically designed for toddlers."
+H41,B01K1W9S90,2,"Good match, lightweight wired toddler headset."
+H41,B07P5QKVJY,2,"Good match, lightweight foldable kids headphones."
+H41,B083J19CCD,2,"Great match, toddler headphones with volume limit."
+H41,B07MBQLXR5,2,"Good match, lightweight foldable kids headphones."
+H41,B0BD8DTFC7,2,"Great match, explicitly mentions toddler and airplane travel."
+H41,B0787KLT56,2,"Good match, popular lightweight kids headphones."
+H41,B07N8336B9,2,"Great match, specifically designed for toddlers."
+H41,B09V2PW7HZ,2,"Great match, wireless/wired toddler headphones with volume limit."
+H41,B01NBAOLOR,1,"Acceptable, but tailored more for school/student than toddler specifically."
+H41,B0BRXDR9GF,0,"Wrong product type, open-ear sports headphones for adults."
+H41,B0B68XB5Y9,1,"Acceptable kids headphones, but has distracting LED lights for travel."
+H41,B0B9H3NN8T,1,"Targeted for kids and adults, less ideal for a toddler."
+H41,B08952VZ14,0,In-ear earbuds are not suitable or safe for toddlers.
+H41,B09Y52ZR89,0,"In-ear wireless earbuds meant for adults, not toddlers."
+H41,B09MDB838W,0,In-ear earbuds are not suitable for toddlers.
+H41,B0BQ3KHZH6,0,"Professional trucker headset, completely wrong for a toddler."
+H41,B0BB9Y3GGX,0,"Headband sleep earphones, wrong product type for a toddler."
+H43,B07XFMHQDP,2,Meets all criteria
+H43,B0BFR3QPWR,1,No sweatproof rating
+H43,B08Y8VTQTC,2,Full match
+H43,B0C5WV8GJ9,0,Not earbuds
+H43,B0BLNHCMS7,2,Full match
+H43,B0B9XMKD4Y,2,Full match with hooks
+H43,B07KR62YBD,2,Full match
+H43,B0BB9Y3GGX,0,"Headband, not earbuds"
+H43,B07T7KVXJH,2,"Sweatproof, under budget"
+H43,B07JXRT88Z,0,"Bone conduction, not earbuds"
+H43,B08W89Y1F4,0,"Price at limit, no sweatproof"
+H43,B09BZYBD5M,1,Unclear sweatproof rating
+H43,B0BYSBT5CV,1,Missing sweatproof info
+H43,B0BC8JS6L1,2,Full match
+H43,B08CZH7D2H,2,Full match
+H44,B091K4WYD1,2,Over-ear with bass drivers.
+H44,B07CYZGQ12,1,"Generic wireless headphones, weak bass."
+H44,B07NSW2VJ6,1,"Mentions rich bass, but in-ear."
+H44,B00BEBAIAQ,1,Basic earbuds lacking bass focus.
+H44,B008D64IG0,1,"Studio headphones, high price."
+H44,B0BQCF4N32,2,Over-ear with deep bass.
+H44,B092LF5MYD,1,In-ear with powerful bass.
+H44,B09NLZGYNV,1,In-ear with deep bass.
+H44,B09414PJ6Q,1,Generic wireless over-ear.
+H44,B008PA65II,1,In-ear with powerful bass.
+H44,B0BG8NKBV6,1,"Standard HiFi IEMs, not bass-focused."
+H44,B097YFRTRV,2,Over-ear with deep bass.
+H45,B00NT08MAI,2,exact model
+H45,B00R426FEC,0,different model
+H45,B0C5B67Q9F,0,different model
+H45,B07SW82DSW,0,different brand
+H45,B082MXJVH3,0,different brand
+H45,B008D64IG0,0,different brand
+H45,B08PFW1S1V,0,different brand
+H45,B0BQTKVGS8,0,different brand
+H45,B07XW39HZQ,0,different brand
+H45,B00S5JL3MC,0,different brand
+H45,B08128X9M9,0,different brand
+H45,B00WU0PYXG,0,different model
+H45,B07CPJKVFC,0,different model
+H45,B07CPHBFFJ,0,different model
+H45,B01E6PHUY8,0,different model
+H45,B06XYZB4VQ,0,different model
+H45,B01M8LCUX3,0,different model
+H45,B086Z33YFX,0,different model
+H46,B08128X9M9,0,"Over-ear headphones, not IEMs."
+H46,B091K4WYD1,0,"Over-ear headphones, not IEMs."
+H46,B07WWX18K5,2,In-ear monitor designed for music.
+H46,B07GVFP1LB,0,"Over-ear headphones, not IEMs."
+H46,B07ZPRPRL1,0,"Over-ear studio headphones, not IEMs."
+H46,B08H5NYYRF,2,Popular industry-standard stage monitoring IEMs.
+H46,B06XY9NNNN,0,"Over-ear headphones, not in-ear."
+H46,B084TGWPD9,2,Noise-isolating IEMs built for musicians.
+H46,B00NLPUD7Q,0,Over-ear studio monitor headphones.
+H46,B0833X5GNK,1,"Gaming earbuds, less ideal for stage."
+H46,B092LF5MYD,1,"Basic earbuds, not built for stage."
+H46,B013GI20IC,1,"HiFi earbuds, not dedicated stage monitors."
+H46,B09J4M1LRX,2,In-ear monitor headphones for musicians.
+H46,B08GKXNN2Y,2,Hybrid IEMs specifically for musicians.
+H46,B008PA65II,1,"General earbuds with mic, not stage IEMs."
+H46,B07V2KTV4F,2,Multi-driver in-ear monitors for stage use.
+H46,B09DYPP64D,2,Affordable budget in-ear monitors for stage.
+H46,B0C52KB2PX,2,Wired in-ear monitors with detachable cable.
+H46,B0BCDKXJKQ,2,Hybrid IEMs explicitly marketed for musicians.
+H47,B07CYZGQ12,2,Supports both Bluetooth and cable
+H47,B0C58R2R5V,2,Dual‑mode earbuds meet requirement
+H47,B08D6L124J,2,Both wireless and wired supported
+H47,B09414PJ6Q,0,"Wireless‑only, no cable option"
+H47,B08GHHBPFB,0,Wireless‑only bone‑conduction
+H47,B0BN8J8XD5,0,"Wireless‑only, no wired mode"
+H47,B0BZ3WYJL1,0,Wireless‑only earbuds
+H47,B09HDYLNRW,2,Dual‑mode over‑ear headphones
+H47,B0BQCF4N32,0,"Wireless‑only, no cable"
+H47,B086LL8V2G,0,Wireless‑only true‑wireless earbuds
+H47,B0C37395NW,0,"Wireless‑only, no wired option"
+H47,B09RP4KW7Q,0,Listed as wireless only
+H47,B0105VDCZ8,0,"Wired‑only, no Bluetooth"
+H47,B08VNLSM15,2,Both Bluetooth and cable supported
+H47,B09DYPP64D,2,Dual‑mode in‑ear monitors
+H47,B007ZLLH22,0,Not a headphone product
+H48,B09GVDYMYJ,1,Over preferred budget.
+H48,B09BYCKXY4,2,Budget ANC earbuds.
+H48,B0913F9PD5,1,Too expensive for budget.
+H48,B08KFPPJ3Y,1,A bit pricey for budget.
+H48,B0C5B1LW2Y,0,"Over-ear, query implies earbuds."
+H48,B09D8VNMVL,2,Affordable ANC earbuds.
+H48,B0BTLSMVNY,2,Reasonable budget ANC option.
+H48,B09Y52ZR89,1,"Unclear ANC quality, very cheap."
+H48,B09YXK3QDQ,0,Way over budget.
+H48,B0BGRL2618,1,Missing true active noise cancellation.
+H48,B0B8FQ9YP2,0,Too expensive.
+H48,B08BR4TNVR,0,Over-ear headphones.
+H48,B09QKF94X6,2,Budget ANC earbuds.
+H48,B07F6ZWB53,0,Wired earbuds.
+H48,B0B31K2V1G,2,Affordable ANC earbuds.
+H49,B0C5B1LW2Y,2,Matches noise cancelling headphones well
+H49,B0BLG1T9CY,2,"Strong ANC, wireless, good price"
+H49,B07G7VT8KQ,2,"Premium ANC headphones, great rating"
+H49,B00YSQBRZE,2,"Wired ANC headphones, classic model"
+H49,B09GV2PSSP,2,"Budget ANC wireless headphones, decent"
+H49,B075X9M9R4,2,"High‑res ANC, lightweight"
+H49,B09KQC7Z4S,2,Top‑tier ANC wireless headphones
+H49,B0BL5YHZPC,1,"Earbuds, not over‑ear headphones"
+H49,B09HJD942J,1,"On‑ear style, less preferred"
+H49,B00WU0PYXG,2,"Wired ANC over‑ear, solid"
+H49,B00AKI9LJ8,1,"Headset style, not typical headphones"
+H50,B0054JJ0QW,1,Slightly over budget
+H50,B0B1MNFSG9,0,"Sleep headband, not call‑ready"
+H50,B0105VDCZ8,0,Well above $100 budget
+H50,B0BL16VNVD,1,"Bone conduction, limited music quality"
+H50,B09KVHV2MF,1,"No noise cancel, cheap build"
+H50,B074XNNTD6,1,"Low comfort, cheap"
+H50,B00JYFT4PO,0,"Sleep focus, no mic"
+H50,B09TX54X2K,2,"Designed for telework, fits budget"
+H50,B0BRNTHSLP,0,"Sleep headband, unsuitable for calls"
+H50,B01LYQL4DH,2,"Good telework headset, within budget"
+H50,B0BYDCK2RZ,0,"Sleep headband, not for calls"
+H50,B0BS8RPM5D,1,"Bone conduction, subpar music"
+H50,B0BH29Q9CX,0,"Sleep mask, not call‑ready"
+H50,B0BLJX2YLY,2,"Comfortable ANC, good value"
+H50,B0BMSZVHGQ,1,"Bone conduction, cheap sound"
+H50,B07CYZGQ12,2,"Comfortable over‑ear, great price"
+H50,B0BWH9Y3JS,1,"In‑ear, low comfort"
+H50,B0BHSWMN3Q,1,"In‑ear, limited comfort"
+V01,B09CTFJ9NH,1,Headband style is unconventional for standard walks.
+V01,B00HX0RTKO,0,"Kids headphones, wrong demographic."
+V01,B095CHFCCM,0,"Unclear product specs, appears to be accessories or hearing aids."
+V01,B074F3YW3R,2,Great wireless sport earbuds for listening on walks.
+V01,B0BNC1QBH6,2,Good lightweight wireless on-ear headphones.
+V01,B0C6KFTY3Q,2,Bone conduction open-ear design is ideal for safe outdoor walks.
+V01,B09GFWZGK8,1,Wired headphones can be inconvenient with a cord on walks.
+V01,B00WUBFFCU,1,"Wired and retro style, not ideal for modern mobile listening."
+V01,B0BRNTHSLP,1,"Headband style, meant for sleeping primarily."
+V01,B08BY7LS39,0,Kids headphones with volume limiting.
+V01,B0B613SXNV,1,"Wired headphones, less convenient for walking."
+V01,B084ZFGCMM,1,Wired sport/portable headphones.
+V01,B0BCL7DVJ3,2,Good affordable wireless earbuds with ANC.
+V01,B0B3JDDJG5,2,Open-ear bone conduction is great for walking and hearing surroundings.
+V01,B09KKP7F12,2,High quality wireless sports earbuds.
+V01,B07KR62YBD,2,Affordable wireless sports earbuds.
+V01,B08VF2YL71,2,Solid wireless earbuds suitable for daily listening.
+V01,B0B5Y69NPM,2,Premium bone conduction open-ear headphones.
+V01,B08B4DK999,1,Wired earbuds intended for students.
+V01,B0BMV4HZ5F,2,"Wireless earbuds with earhooks, great for active walks."
+V01,B08N8B6S7D,1,Over-ear headphones might be bulky for casual walks.
+V01,B0C2WWCFQB,1,"Expensive office-focused headset, overkill for podcasts on walks."
+V01,B09T77MS2W,1,"On-ear ANC headphones, short battery life."
+V04,B09GV2PSSP,2,"Strong ANC, over‑ear, good price"
+V04,B09L7YVTZ9,2,"Effective ANC, comfortable over‑ear"
+V04,B0B8N4T9CN,2,"High‑end ANC, low latency"
+V04,B0BL16VNVD,1,"Bone conduction, limited isolation"
+V04,B08BR4TNVR,2,"Solid ANC, budget friendly"
+V04,B0BLJX2YLY,2,"Cheap ANC, decent performance"
+V04,B096WPKZNR,2,"Premium ANC earbuds, high price"
+V04,B0BLG1T9CY,2,"Premium ANC, over‑ear comfort"
+V04,B0C52WNWY6,1,"Very cheap, likely weak ANC"
+V04,B0BMG1TPXC,2,"Good ANC, reasonable price"
+V04,B0BS8RPM5D,0,"Bone conduction, poor noise isolation"
+V04,B0B6ZFWTCR,0,"Bone conduction, inadequate for focus"
+V04,B0BYXHZX9C,0,"No ANC, unsuitable"
+V06,B08CSHM6L3,0,"Extremely weak specs, unable to edit videos."
+V06,B0932QXJ85,0,"Low RAM and eMMC storage, poor for video editing."
+V06,B0BN84C552,0,"Chromebook with low RAM, unsuitable for editing."
+V06,B0B5HVSQ2L,0,Underpowered processor and low RAM.
+V06,B09YWN484G,1,"Decent ultrabook, but 8GB RAM is tight for editing."
+V06,B09G1QT4NL,1,"Good processor and weight, but 8GB RAM limits editing."
+V06,B0C3RCQDM9,0,Low RAM and weak dual-core processor.
+V06,B0C2FHKNBD,0,"Low RAM and weak processor, cannot handle video editing."
+V06,B08W9S22BF,1,"Only 4GB RAM, too weak for smooth editing."
+V06,B0BSLFYW49,0,Weak Celeron processor and 4GB RAM.
+V06,B09Q85RSP4,0,Chromebook with low storage and weak processor.
+V06,B0B3HYW8G8,2,"Great specs, dedicated GPU, and 16GB RAM."
+V06,B09888HRRC,2,"Powerful i7, dedicated GPU, and 16GB RAM."
+V06,B09YVTK8LN,2,Excellent gaming laptop with powerful CPU and GPU.
+V06,B0BW85W1YX,2,Top-tier specs with high-end GPU and 64GB RAM.
+V06,B09ZHN7YY1,2,High-end lightweight laptop with 32GB RAM and i7.
+V06,B08YCZ328B,2,"Powerful gaming laptop, great for video editing."
+V06,B0BZR3P522,2,Strong specs with i7 and dedicated graphics.
+V06,B07T1DZGKQ,2,Capable i7 processor and 16GB RAM for editing.
+V06,B08ZZ13HNM,1,"Good i7 and 16GB RAM, but lacks a dedicated GPU."
+V06,B0BM6R4JFC,2,Powerful i7 processor and 16GB RAM.
+V06,B09V7VY3YR,1,"Good RAM and storage, but weaker i3 processor."
+V09,B08Z7R21ZN,2,"Great gaming laptop, solves space issue."
+V09,B0BW85W1YX,2,Excellent modern specs for PC gaming.
+V09,B08PXMJ6VB,1,Graphics card (GTX 1650) is quite weak for modern gaming.
+V09,B0BY2XGBCZ,2,"High-end performance, great for a new gamer."
+V09,B0B675BTLQ,2,"Great value, solid specs for the price."
+V09,B0C59WG9B9,1,Entry-level GPU and a bit heavy.
+V09,B07V7K96MY,0,Outdated hardware and very weak GPU (GTX 1050 Ti) for the price.
+V09,B0919D9RK4,1,Very expensive for an RTX 3060.
+V09,B08F82FJT1,2,"Top-tier performance, though pricey."
+V09,B07X5Y6L4V,1,Previous generation hardware and small storage.
+V09,B0BZLT5W12,1,"Only 512GB storage, which fills up fast with modern games."
+V09,B08DRK4KWW,0,Weak specs with only 8GB RAM and an outdated GTX 1650.
+V10,B0845ML6WD,2,"Good price, IPX4, wireless"
+V10,B0C3R2WCKX,2,"IPX7 waterproof, solid value"
+V10,B07XFMHQDP,2,"Cheap, IPX7, wireless"
+V10,B0BJPWZP9N,1,"Bulky, low rating"
+V10,B087DYH27L,2,"Higher price, decent features"
+V10,B07T7KVXJH,1,"Very cheap, quality concerns"
+V10,B074F3YW3R,2,"Premium, excellent for gym"
+V10,B07KR62YBD,2,"IPX7, noise cancel, good"
+V10,B08Y8VTQTC,2,"IPX7, affordable, good"
+V10,B086L5PLSM,1,Missing waterproof rating
+V10,B0C6KFTY3Q,2,"Bone conduction, waterproof, MP3"
+V10,B0B9XMKD4Y,2,"Hooks secure, IPX7"
+V10,B094ZNRZMD,1,"Sleep design, not ideal"
+V10,B0BPY84R7W,1,"Low rating, unclear waterproof"
+V10,B0BMV6SGVL,1,"Open ear, no sweatproof"
+V10,B0BYDCK2RZ,0,"Sleep headband, unsuitable"
