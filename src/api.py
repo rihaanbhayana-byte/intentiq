@@ -263,3 +263,7 @@ admin.setup(discovery)
 security.db().close()  # create the auth tables at startup
 app.include_router(admin.router)
 app.mount("/static", StaticFiles(directory=ROOT / "app" / "static"), name="static")
+# Product cut-outs from src/cutouts.py (git-ignored; regenerate with `python src/cutouts.py`).
+_media = Path(os.environ.get("IQ_DATA_DIR", ROOT / "data")) / "images" / "cutouts"
+_media.mkdir(parents=True, exist_ok=True)
+app.mount("/media/cutouts", StaticFiles(directory=_media), name="cutouts")

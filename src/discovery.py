@@ -5,6 +5,7 @@ agent.py (assistant). Nothing here invents products, specs or metrics: every val
 catalog, the ranker, the event log or the saved evaluation files.
 """
 import json
+import os
 import math
 import re
 import sqlite3
@@ -104,6 +105,17 @@ def spec_list(r):
     return out
 
 
+# ---------- product imagery ----------
+CUTOUT_DIR = Path(os.environ.get("IQ_DATA_DIR", ROOT / "data")) / "images" / "cutouts"
+
+
+def cutout_url(pid):
+    """URL of the transparent cut-out made by src/cutouts.py, or None (the UI then uses the original photo on a
+    tinted tile). Checked on disk each time, so cut-outs appear as the offline job produces them."""
+    pid = str(pid)
+    return f"/media/cutouts/{pid}.webp" if re.fullmatch(r"[A-Z0-9]{10}", pid) and (CUTOUT_DIR / f"{pid}.webp").exists() else None
+
+
 def product(r, intent=None, detail=False):
     cat = r["category"]
     prior = CTX["prior"].get(cat, 4.2)
@@ -111,7 +123,7 @@ def product(r, intent=None, detail=False):
         "id": str(r["product_id"]), "category": cat, "title": str(r["title"]), "brand": val(r.get("brand")),
         "price": val(r.get("price")), "price_note": "2023 listed price",
         "rating": val(r.get("avg_rating")), "reviews": int(val(r.get("num_ratings")) or 0),
-        "image": val(r.get("image_url")), "url": f"https://www.amazon.com/dp/{r['product_id']}",
+        "image": val(r.get("image_url")), "cutout": cutout_url(r["product_id"]), "url": f"https://www.amazon.com/dp/{r['product_id']}",
         "specs": spec_list(r), "adjusted_rating": round(bayes(r, prior), 2),
     }
     if "final" in r.index:
@@ -346,7 +358,8 @@ def featured():
         cover = next((r for r in _top(sub, 12) if val(r.get("image_url")) and val(r.get("image_url")) not in used), None)
         image = val(cover.get("image_url")) if cover is not None else None
         used.add(image)
-        out["collections"].append({**col, "count": int(len(sub)), "image": image})
+        out["collections"].append({**col, "count": int(len(sub)), "image": image,
+                                   "cutout": cutout_url(cover["product_id"]) if cover is not None else None})
     plan = [("Highly rated laptops", "Adjusted for number of reviews", "laptops", {}),
             ("Highly rated noise cancelling", "Real ratings from 2023 buyers", "headphones", {"anc": True}),
             ("Light laptops under $800", "Under 3.5 lb and $800", "laptops", {"max_weight": 3.5, "price_max": 800}),
