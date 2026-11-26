@@ -64,3 +64,767 @@ L05,B07FPB9SB1,1,"Chromebook, low storage"
 L05,B08CSHM6L3,1,"Chromebook, low storage"
 L05,B096JQY4YR,1,"Chromebook, low storage"
 L05,B08HYX7RXX,1,"Chromebook, low storage and higher price"
+L06,B09YVTK8LN,2,"Meets price, RTX, strong specs"
+L06,B08P3HNZ2W,2,"Meets price, RTX, solid performance"
+L06,B0B719QF9J,2,Excellent RTX 3070 within budget
+L06,B087RSQGSV,2,"Meets price, RTX, larger but acceptable"
+L06,B0C59WG9B9,1,Heavy weight reduces portability
+L06,B0BXJ3QFQS,2,Meets price and RTX requirements
+L06,B09MNH49SL,2,"Larger screen, still within budget"
+L06,B0B3HYW8G8,2,"Good value, RTX 3050Ti"
+L06,B0912CGY5Q,0,No RTX GPU
+L06,B088PVQFL3,0,No RTX GPU
+L06,B0BZLT5W12,2,"RTX GPU, fits budget"
+L06,B09V4ZZ32C,2,"Strong specs, RTX 3050Ti"
+L06,B0BWV4MXQG,2,Budget-friendly RTX option
+L08,B09X26YSHV,2,"Excellent specs, perfect size"
+L08,B08SL1QMG1,1,"Weak CPU, but meets size"
+L08,B0919D9RK4,1,"Overkill GPU, heavy"
+L08,B09129B9SD,2,"Strong performance, ideal screen"
+L08,B09476XJMC,2,"High RAM, good display"
+L08,B0BT88LP77,1,Gaming GPU unnecessary
+L08,B09TF8J7LS,1,"Low RAM, limited storage"
+L08,B0C1ZFW1NY,2,"Lightweight, high‑resolution display"
+L08,B09ZHN7YY1,2,"High‑resolution, ample RAM"
+L08,B0BL62KP3J,2,Powerful but overkill
+L08,B09NNDSNRN,2,"Balanced performance, good size"
+L11,B08G5GDZC9,2,"High specs, perfect XPS 13 match"
+L11,B06WGPNGC2,1,"Older CPU, limited storage"
+L11,B06XFBY8GK,1,"Low RAM and storage, older CPU"
+L11,B06X9RQM6B,1,"Older generation, modest specs"
+L11,B0C38212X6,2,"Premium specs, excellent XPS 13"
+L11,B09RG7CPV7,0,"XPS 15, not XPS 13"
+L11,B07VWBMBGL,0,"XPS 15, not XPS 13"
+L11,B00ANKN1DA,0,"XPS 15, not XPS 13"
+L11,B07S85XNXB,0,"XPS 15, not XPS 13"
+L11,B0716CQK6W,0,"Chromebook, wrong type"
+L12,B0C6LCK1QJ,2,"Cheap Chromebook, good specs, perfect for grandma."
+L12,B09YWN484G,0,Too expensive for budget.
+L12,B07J1XH67V,0,Price far exceeds cheap requirement.
+L12,B0BS5ZR1M7,0,Over budget and heavy.
+L12,B08CSHM6L3,2,"Very cheap, simple Chrome OS."
+L12,B0C3RCQDM9,1,"Windows, heavy, but affordable."
+L12,B08SK13P2R,2,"Affordable, decent specs, simple mode."
+L12,B08KKYQ76H,1,Above cheap price limit.
+L12,B07GLV1VC7,2,"Low-cost Chromebook, ideal simplicity."
+L12,B0C6JXQCF5,1,"Heavy, low performance despite low price."
+L12,B08DC72FBT,0,Expensive premium laptop.
+L12,B01MS79M6Y,1,Very low RAM may hinder video calls.
+L12,B0C4LWTYST,2,"Cheap Windows laptop, good RAM, lightweight."
+L12,B0C2FHKNBD,2,"Budget Chromebook, very simple."
+L12,B0BJSD473L,2,"Affordable, decent performance, simple enough."
+L12,B0B5YN4B5J,2,"Good specs under $400, but a bit heavy."
+L13,B08SL1QMG1,0,brand excluded
+L13,B08SK13P2R,0,brand excluded
+L13,B0C2B329JP,0,brand excluded
+L13,B0BC37197K,0,brand excluded
+L13,B0BJSD473L,0,brand excluded
+L13,B08ZJZK93N,0,brand excluded
+L13,B096X5YYZM,0,brand excluded
+L13,B0BLGLMTR4,0,brand excluded
+L13,B08XP796Y2,0,brand excluded
+L13,B08KH8ZV4G,0,brand excluded
+L13,B09VK1LH3H,0,brand excluded
+L13,B09MLNCZ2V,0,brand excluded
+L13,B0965JGNHD,0,brand excluded
+L13,B09D8R361X,2,meets brand and price
+L13,B0BLT4H6CV,2,meets brand and price
+L13,B0C6LCK1QJ,2,meets brand and price
+L13,B0C5LGLR3L,2,meets brand and price
+L13,B0BWYP16Q4,2,meets brand and price
+L13,B08QRYJZ7H,2,meets brand and price
+L13,B0913YYKX8,2,meets brand and price
+L13,B08Q3KQ3KM,2,meets brand and price
+L13,B0C4LWTYST,2,meets brand and price
+L13,B08XNRTV6M,2,meets brand and price
+L13,B092YZQZZ7,2,meets brand and price
+L13,B08Q3LLRXQ,2,meets brand and price
+L13,B0C1BXC2FQ,2,meets brand and price
+L14,B08SK13P2R,1,"Adequate battery, but heavy for travel"
+L14,B08KKYQ76H,2,"Light, good battery, suitable for weekly travel"
+L14,B0BM57CTYL,2,"Thin, long battery life, ideal for travel"
+L14,B07J1XH67V,2,"Powerful, decent battery, slightly heavier"
+L14,B0B17SD56J,1,"Good battery, but Chrome OS limits work apps"
+L14,B0BZ44WCLD,1,Powerful but OLED may reduce battery life
+L14,B0BZ462TM8,1,"High specs, battery may not last all day"
+L14,B09D8R361X,2,"Very light, excellent battery, travel-friendly"
+L14,B09CN2XR6F,1,"Heavy, battery uncertain for all-day use"
+L14,B0C2ZMJW53,1,"Average battery, not ultra‑light"
+L14,B01HP8F7IO,0,Too heavy and bulky for frequent travel
+L14,B0856QVM2F,1,"Excellent portability, but low performance"
+L14,B08CSHM6L3,1,"Low performance, battery okay"
+L14,B09W2FPZVZ,1,"Low specs, battery marginal for all day"
+L14,B0B5DFFJ6S,1,"Celeron limits performance, battery okay"
+L14,B076BFSMPV,1,"Lightweight, but limited performance for work"
+L15,B071Z6XPDZ,1,Low‑power Atom processor
+L15,B0BN84C552,2,Fits class needs perfectly
+L15,B08HSJKYDK,1,No stylus for note taking
+L15,B01B16MXLU,1,Missing stylus support
+L15,B09SK18VVS,1,No stylus included
+L15,B08LYSW7PD,1,Heavier than typical convertible
+L15,B07P2FMSGP,1,Too heavy for classroom use
+L15,B081FKM7S2,1,Lacks stylus for note taking
+L15,B0BS2W7V94,1,"No stylus, low performance"
+L15,B077XX31VL,1,Missing stylus for notes
+L15,B01HP8F7IO,1,"Large, no stylus"
+L15,B08L3T3LXK,1,"No stylus, modest specs"
+L15,B0BFGYH4CS,2,Excellent specs with stylus
+L15,B0C6LCK1QJ,1,"No stylus, modest performance"
+L15,B09JG5QTGQ,1,"Missing stylus, higher price"
+L15,B08P9RVC81,1,"No stylus, average performance"
+L15,B093NF261M,1,"No stylus, business focus"
+L15,B01MAVZG50,1,"Missing stylus, average specs"
+L16,B08KRMGBC2,2,Meets price and gaming GPU
+L16,B09TZV5B8M,2,"Strong specs, within budget"
+L16,B08HLGJCT6,2,"Good GPU, affordable price"
+L16,B0BLHPZJCQ,1,"2-in-1, weak gaming GPU"
+L16,B092YZQZZ7,2,"RTX 3050, at budget limit"
+L16,B098BMV41F,0,No dedicated GPU
+L16,B096WFDR87,2,"Excellent value, gaming GPU"
+L16,B09PZVQ79S,0,Integrated graphics only
+L16,B09GXZJ2FN,2,"Classic Nitro, fits budget"
+L16,B08DC72FBT,0,"Integrated graphics, not gaming"
+L16,B0BRCRY29F,0,"Celeron, no gaming GPU"
+L16,B0BYBG1PPD,0,"Low‑end, no dedicated GPU"
+L16,B0932QXJ85,0,"Chromebook, not a gaming laptop"
+L16,B0BGMSYMTC,0,"Celeron, lacks gaming GPU"
+L17,B0BL5J7R61,1,"Heavy, weak CPU, low-res screen"
+L17,B0BLGLMTR4,1,Very weak CPU for photo editing
+L17,B09SBR18YS,1,"Low RAM, modest CPU"
+L17,B09QQC2CGH,1,"i3 CPU, decent screen but limited power"
+L17,B0BC4822CZ,2,"i5 CPU, ample RAM, good weight"
+L17,B0BKRN2XHN,2,"Powerful i5, lots of RAM, lightweight"
+L17,B09PJ18D8T,1,"HD screen, i3 CPU, moderate weight"
+L17,B09V7VY3YR,1,"i3 CPU, decent screen, limited performance"
+L17,B09QPDFN4X,1,"Heavy, small screen despite good CPU"
+L17,B08F82FJT1,2,"High-end specs, excellent for photography"
+L18,B0C4LWTYST,1,"Celeron CPU, limited performance"
+L18,B0BJSD473L,2,"Ryzen 3, solid for college"
+L18,B09ZT3DRVP,2,"i5, good performance and price"
+L18,B0C65QDYFM,1,"Celeron, may struggle with tasks"
+L18,B0C1ZTSFK4,2,"Ryzen 3, reliable and affordable"
+L18,B0B5YN4B5J,2,"i3, ample storage and RAM"
+L18,B08KKYQ76H,2,"i5, portable, storage modest"
+L18,B0BS6ZW1BP,0,"Only 4GB RAM, weak CPU"
+L18,B09V7VY3YR,2,"i3, high RAM, large SSD"
+L18,B084LVVQ7F,2,"i5, decent specs, older gen"
+L18,B0BLGLMTR4,1,"Pentium CPU, performance limited"
+L18,B09MVFDW2W,2,"i3, sufficient specs for studies"
+L18,B0BRZW761C,1,"Celeron, may be underpowered"
+L18,B0C1ZW55FF,0,"4GB RAM, insufficient storage"
+L18,B0968QWQ1B,0,Very low RAM and storage
+L18,B0C46S9F7X,0,"4GB RAM, low‑end Celeron"
+L19,B08DC72FBT,1,"Small 13.5"" display"
+L19,B08SL1QMG1,1,"i3 CPU, HDD storage"
+L19,B0C65QDYFM,0,Celeron processor insufficient
+L19,B09F8ZVXJ5,0,"Celeron, 4 GB RAM, tiny screen"
+L19,B0C3RCQDM9,0,"Athlon CPU, only 4 GB RAM"
+L19,B0B4ZZSP89,1,Low‑performance Athlon CPU
+L19,B07J1XH67V,2,"Strong i7 CPU, small screen"
+L19,B08R5VWJT3,1,i3 CPU limits CAD performance
+L19,B0BRZW761C,0,Celeron CPU not suitable
+L19,B0BRQ6Q2FX,0,"Celeron CPU, insufficient specs"
+L19,B0BJSD473L,1,Limited 128 GB SSD storage
+L19,B08SK13P2R,1,i3 CPU may struggle
+L19,B09J83JM29,2,"Solid CPU, RAM, SSD"
+L19,B08YJNH9M8,2,"Good RAM, hybrid storage"
+L19,B0BY2XGBCZ,2,High‑end CPU and RTX GPU
+L19,B09DCJ5JF1,2,Powerful i7 and NVIDIA GPU
+L19,B09YVTK8LN,2,Ryzen 7 and RTX 3050Ti
+L19,B08P3HNZ2W,2,High‑end i7 and RTX 2060
+L19,B09ZP5MJFM,2,"i7 CPU, adequate for CAD"
+L20,B0C65QDYFM,0,"Unclear fan status, likely noisy"
+L20,B08CMB8F7C,0,Low power but fan likely
+L20,B0B5DFFJ6S,2,"Fanless Chromebook, ideal for writing"
+L20,B09MZKWZQF,0,"Has fan, not silent"
+L20,B08F82FJT1,0,"Gaming laptop, noisy fan"
+L20,B07T1DZGKQ,0,Standard ultrabook with fan
+L20,B0C1ZW55FF,2,Fanless low‑power 2‑in‑1
+L20,B0B5YN4B5J,0,Standard laptop with fan
+L20,B0919D9RK4,0,"Gaming laptop, loud fan"
+L20,B0C3RCQDM9,0,"Standard laptop, fan present"
+L20,B07239QH2C,0,"Has fan, not silent"
+L20,B0BRQ6Q2FX,2,"Fanless Celeron, good for writing"
+L20,B09YWN484G,2,"Fanless Surface, lightweight"
+L20,B08SL1QMG1,0,"Has fan, not silent"
+L20,B08R5VWJT3,0,"Has fan, not silent"
+L20,B0BS5ZR1M7,0,"Has fan, noisy"
+L20,B08KH8ZV4G,0,"Has fan, not silent"
+L20,B08DC72FBT,2,"Fanless Surface, lightweight"
+L20,B0BM57CTYL,2,"Fanless Surface, ideal"
+L20,B0BJSD473L,0,"Has fan, not silent"
+L20,B0BFGYH4CS,0,"Has fan, not silent"
+L20,B09J83JM29,0,"Has fan, not silent"
+L21,B08DC72FBT,2,weight 2.8lb meets limit
+L21,B09WFZXLCR,2,weight 1.92lb meets limit
+L21,B096JQY4YR,0,weight 3.24lb exceeds limit
+L21,B07GLV1VC7,0,weight 3.3lb exceeds limit
+L21,B07J1XH67V,2,weight 2.83lb meets limit
+L21,B0C1ZW55FF,2,weight 2.93lb meets limit
+L21,B07NFTX2C4,2,weight 2.86lb meets limit
+L21,B08KKYQ76H,2,weight 2.45lb meets limit
+L21,B07LDVX6R6,0,weight 3.2lb exceeds limit
+L21,B06XFBY8GK,2,weight 2.48lb meets limit
+L22,B0B3SZRPC8,2,"Modern i7, ample storage, business ready"
+L22,B08L4S38G6,2,"Same as 1, extra HDD, solid choice"
+L22,B08F3Z6WVL,2,"High‑end specs, overkill but excellent"
+L22,B0874BZWW6,2,"Lower storage, still business capable"
+L22,B0C2N732MQ,2,"Lightweight i7, 32 GB RAM, great"
+L22,B01DAS1F1Q,1,"Old model, limited performance"
+L22,B01B16MXLU,1,"Low RAM/storage, convertible not ideal"
+L22,B09LMSX14G,2,"Workstation class, strong performance"
+L22,B0BRPBV9XN,2,"Current T14, good balance"
+L22,B00T3O896Q,1,"Heavy, outdated, limited specs"
+L22,B00GVNHV84,1,"Very small storage, old chassis"
+L22,B07VDNRHGS,1,"Older T470, adequate but dated"
+L22,B079LFQHV6,2,"Premium X1 Yoga, strong specs"
+L24,B09YVTK8LN,2,"Strong CPU and GPU, ideal for streaming."
+L24,B0BY2XGBCZ,2,"Top-tier specs, excellent for gaming and streaming."
+L24,B0BZR3P522,1,"GPU older, may limit high‑end streaming."
+L24,B0B2YG542C,2,"Good performance, ample RAM, suitable for streaming."
+L24,B096924S7S,2,"High‑end GPU, great for streaming and gaming."
+L24,B0912CGY5Q,1,"Low‑end GPU, weaker for demanding streams."
+L24,B0B3HYW8G8,2,"Solid GPU and CPU, good streaming choice."
+L24,B0BW85W1YX,2,"Premium specs, perfect for streaming and gaming."
+L24,B0C3951T9L,2,"Powerful CPU/GPU, excellent streaming performance."
+L24,B09R4RRSWV,2,"High‑resolution display, strong specs for streaming."
+L24,B0BZLT5W12,2,"Strong CPU, decent GPU, good for streaming."
+L27,B08P3HNZ2W,1,Good GPU but limited RAM
+L27,B0BRKDZ81B,0,"i3 CPU, insufficient for ML"
+L27,B084GG9VW9,0,"i5 CPU, no dedicated GPU"
+L27,B09KTFRM6N,2,"High RAM and RTX 3060, excellent"
+L27,B07J1XH67V,0,"Low‑power i5, no GPU for ML"
+L27,B0BS5ZR1M7,1,"Strong RAM, lacks dedicated GPU"
+L27,B079J395DC,0,"Integrated graphics, not ML‑ready"
+L27,B0BFC483XB,2,"Top‑tier CPU, RTX 3070, ideal"
+L27,B09RTMN7DT,1,"Integrated GPU, despite high RAM"
+L27,B0BLX83H6L,1,"Integrated GPU, despite high RAM"
+L27,B07JKC69XN,0,"Low‑end CPU, integrated graphics"
+L27,B0BCJS41BN,2,"Premium specs, RTX 3070 Ti, perfect"
+L27,B08CGFBSYC,1,Insufficient RAM for heavy ML
+L27,B0BLHPZJCQ,0,"Low RAM, weak GPU"
+L27,B097QCJZGL,0,"Low RAM, weak GPU"
+L27,B096WFDR87,1,Modest GPU and RAM for ML
+L28,B0B5DFFJ6S,0,no OLED display
+L28,B0BRZW761C,0,no OLED display
+L28,B01B16MXLU,0,no OLED display
+L28,B0BGK5C4L9,2,"OLED, high‑end specs"
+L28,B09S5DQMF3,2,"OLED, strong performance"
+L28,B08CMB8F7C,0,no OLED display
+L28,B09F8ZVXJ5,0,no OLED display
+L28,B07J1XH67V,0,no OLED display
+L28,B07SZC4Z2Y,0,no OLED display
+L28,B0B5HVSQ2L,0,no OLED display
+L28,B0B6FMGQDD,2,"OLED, premium configuration"
+L28,B08YCZ328B,2,"OLED, excellent for movies"
+L28,B0C2ZMJW53,0,no OLED display
+L28,B0C3RCQDM9,0,no OLED display
+L28,B07DKQHJ6D,0,no OLED display
+L28,B09MR6YF26,0,no OLED display
+L30,B08CMB8F7C,1,Cheap Windows laptop but low RAM and storage
+L30,B08CSHM6L3,0,Chromebook; cannot run Minecraft/Roblox reliably
+L30,B0C3RCQDM9,1,"Affordable Windows laptop, but only 4 GB RAM"
+L30,B07GLV1VC7,0,Chrome OS; unsuitable for required games
+L30,B08HYX7RXX,0,Chromebook; lacks Windows compatibility for games
+L30,B0C4LWTYST,2,"Good RAM, SSD, Windows; fits budget and games"
+L30,B07239QH2C,0,Too expensive for a cheap recommendation
+L30,B0C1ZW55FF,1,Very cheap but limited RAM and unknown storage
+L30,B0BRQ6Q2FX,2,Solid RAM and SSD at low price; Windows ready
+L30,B09YWN484G,0,High price; not a cheap option
+L30,B0C46S9F7X,1,"Cheap Windows laptop, but only 4 GB RAM"
+L30,B0C65QDYFM,2,"Ample RAM/SSD, cheap enough for teen gaming"
+L30,B09DCJ5JF1,0,Premium price; far from cheap
+L30,B0BY2XGBCZ,0,High‑end gaming laptop; not cheap
+L30,B08P3HNZ2W,0,Expensive gaming laptop; exceeds cheap budget
+L30,B0919D9RK4,0,Very high price; not suitable for cheap need
+L30,B08F82FJT1,0,Premium price; not a cheap recommendation
+L30,B0C2B329JP,1,"Good specs but price near $450, a bit high"
+L30,B0BLG5ZKY4,0,Expensive tablet‑laptop hybrid; not cheap
+L30,B0BZLT5W12,0,Gaming laptop well above cheap price range
+L30,B09KTFRM6N,0,High‑end gaming machine; not cheap
+L30,B07PSKJXJQ,0,Premium performance laptop; exceeds cheap budget
+L32,B07J1XH67V,0,"No dedicated GPU, no 4K screen"
+L32,B09YWN484G,0,"Low RAM, weak CPU, no GPU"
+L32,B09YVTK8LN,1,"FHD screen, lacks 4K display"
+L32,B0BS5ZR1M7,0,Integrated graphics only
+L32,B08YCZ328B,2,"4K OLED, RTX 2070, ideal"
+L32,B098BMV41F,0,"Integrated graphics, HD screen"
+L32,B09R4RRSWV,1,"QHD display, no 4K"
+L32,B096PHDV9W,1,"FHD display, modest GPU"
+L32,B09DCJ5JF1,1,"3K display, not full 4K"
+L32,B09888HRRC,1,"4K screen, weak MX450 GPU"
+L32,B09V7VY3YR,0,"i3 CPU, integrated graphics"
+L32,B0BRCRY29F,0,"Celeron CPU, insufficient performance"
+L32,B0B6FMGQDD,2,"4K OLED, i9, RTX 3070 Ti, perfect"
+L33,B0C6LCK1QJ,0,"Chromebook, not Windows"
+L33,B0BGNCY59Z,0,Chromebook OS
+L33,B09DJSF748,2,"Windows, strong specs"
+L33,B0B17SD56J,0,Chromebook OS
+L33,B09XXZWDSV,0,Chromebook OS
+L33,B09LNJJVDB,2,"Windows, solid performance"
+L33,B08HJ4WFRP,0,Chromebook OS
+L33,B09H38DPLT,1,"Windows ARM, possible macro issues"
+L33,B09YVTK8LN,2,"Windows, high performance"
+L33,B0BY2XGBCZ,2,"Windows, excellent specs"
+L33,B0C33LYJ78,0,Chromebook OS
+L33,B08CSHM6K1,1,"Windows S mode, limited installs"
+L33,B09MZKWZQF,1,"Low RAM, borderline for macros"
+L33,B01MAVZG50,2,"Windows, adequate specs"
+L33,B0BW85W1YX,2,"Windows, high performance"
+L33,B07DKQHJ6D,1,"Low power, Windows S mode"
+L33,B0BYSLQ78L,2,"Windows, strong specs"
+L33,B0C52R7FX2,2,"Windows, solid performance"
+L33,B0B675BTLQ,2,"Windows, high performance"
+L33,B0BZR3P522,2,"Windows, excellent specs"
+L34,B0C2ZMJW53,2,"Great specs, within budget, correct brand."
+L34,B08LBZRVLG,1,"Chromebook, low specs but meets brand and price."
+L34,B0B5DFFJ6S,0,Wrong brand.
+L34,B08C6ZYR75,2,"Excellent specs, under budget, correct brand."
+L34,B0C46S9F7X,1,"Low-end processor, limited storage."
+L34,B00GK6GIM2,1,"Low RAM, heavy, unclear CPU generation."
+L34,B09HXG3PGG,1,"Chromebook, low specs."
+L34,B088DHVXFG,1,"Chromebook, low storage, small screen."
+L34,B0C6LCK1QJ,0,Wrong brand.
+L34,B096FX1JJZ,1,"Low-end CPU, limited storage."
+L34,B0BS2CZQ2G,2,"Good specs, under budget, correct brand."
+L34,B0BGYG3JRJ,2,"Good CPU, large/heavy but acceptable."
+L34,B0876TDNGV,2,"Large screen, good specs, within budget."
+L34,B0B9JH88Z1,1,"Low specs, limited storage."
+L35,B0B5YN4B5J,1,i3 may limit Ableton performance
+L35,B08DC72FBT,2,"Powerful i7, ample RAM, portable"
+L35,B0C6LCK1QJ,0,Chromebook OS not compatible with Ableton
+L35,B0C3RCQDM9,0,Insufficient RAM and heavy
+L35,B0C65QDYFM,1,Celeron CPU weak for production
+L35,B07J1XH67V,2,"High‑end i7, sufficient RAM"
+L35,B07239QH2C,2,"i5 sufficient, meets basic needs"
+L35,B0BRZW761C,1,Celeron CPU may struggle
+L35,B09YWN484G,2,"i5 with 8GB RAM, solid choice"
+L35,B07CKJNBSW,2,"i7 good, but limited storage"
+L35,B08R5VWJT3,1,i3 processor limits music tasks
+L35,B0BS5ZR1M7,2,"Excellent specs, ideal for production"
+L35,B0BW85W1YX,2,Overkill but perfect performance
+L37,B0912CGY5Q,2,Great MSI gaming laptop
+L37,B088PVQFL3,2,"Strong specs, good match"
+L37,B08R6ZJQTF,2,High‑end MSI gaming laptop
+L37,B09MR6YF26,2,Solid MSI gaming option
+L37,B0BY2XGBCZ,0,Wrong brand
+L37,B083ZL5DMH,2,Powerful MSI gaming laptop
+L37,B09YVTK8LN,0,Wrong brand
+L37,B08FBJNWB2,2,Large screen MSI gaming
+L37,B08Z7R21ZN,2,Top‑tier MSI gaming
+L37,B08P3HNZ2W,0,Wrong brand
+L37,B0BZLT5W12,2,Modern MSI gaming laptop
+L37,B0BL62KP3J,1,Not marketed as gaming
+L37,B0BPSG9F1N,2,High‑performance MSI gaming
+L37,B0BFC483XB,2,Premium MSI gaming laptop
+L38,B08CSHM6L3,0,weak screen and speakers
+L38,B09YWN484G,2,"excellent screen and audio, lightweight"
+L38,B0B5DFFJ6S,0,"low‑resolution display, weak audio"
+L38,B07239QH2C,1,heavy for bed use
+L38,B07J1XH67V,2,"premium screen, audio, light"
+L38,B07GLV1VC7,0,"cheap Chromebook, poor audio"
+L38,B0BKFSVVLC,1,"average speakers, borderline weight"
+L38,B09D8R361X,2,"AMOLED screen, great audio, very light"
+L38,B08CMB8F7C,0,"low‑end specs, weak speakers"
+L38,B0BRZW761C,1,"unknown weight, speakers unclear"
+L38,B09F8ZVXJ5,0,"tiny, low‑quality display and audio"
+L38,B0BLG5ZKY4,2,"high‑end screen, audio, ultra‑light"
+L38,B08LBZRVLG,1,"average speakers, decent screen"
+L38,B0C2ZMJW53,1,"average audio, decent screen"
+L38,B0826NJN1F,0,"small, cheap, weak audio"
+L41,B0912CGY5Q,2,"Meets price, GTX 1650, 16GB RAM"
+L41,B07H93MSRR,1,Older GTX 1050Ti and HDD storage
+L41,B0BGMSYMTC,0,No dedicated GPU
+L41,B0BSLFYW49,0,"Chromebook, integrated graphics"
+L41,B0BLHPZJCQ,1,"Low‑end MX series GPU, only 8GB RAM"
+L41,B08HLGJCT6,1,Only 8GB RAM despite GTX 1650
+L41,B08HSJKYDK,0,"Chromebook, no dedicated GPU"
+L41,B09YVTK8LN,2,"RTX 3050Ti, 16GB RAM, under $1000"
+L41,B0BY2Z27LC,1,Strong GPU but only 8GB RAM
+L41,B0BWV4MXQG,1,"RTX 3050 good, but 8GB RAM"
+L41,B09SHPFQB3,0,"Chromebook, no dedicated GPU"
+L41,B0BHQDJ99P,0,Integrated Iris Xe only
+L41,B0BBKDCPGY,1,"GTX 1650 okay, only 8GB RAM"
+L41,B097QCJZGL,1,"MX450 modest, 8GB RAM"
+L41,B09LNJJVDB,0,No dedicated GPU mentioned
+L41,B08F4RXTGZ,2,"GTX 1650, 16GB RAM, under $1000"
+L41,B0BTHT7JC1,0,"GPU not specified, likely missing"
+L41,B09V4ZZ32C,2,"RTX 3050Ti, 16GB RAM, good for Blender"
+L41,B09MR6YF26,2,"GTX 1650, 16GB RAM, solid value"
+L42,B084LVVQ7F,0,"13.3"" size, no fingerprint"
+L42,B0B9JFCNF2,1,No fingerprint reader
+L42,B09MZKWZQF,1,No fingerprint reader
+L42,B08Y63TL4B,1,No fingerprint reader
+L42,B08HJ4WFRP,1,"Chromebook, not typical ultrabook"
+L42,B0BJSD473L,1,No fingerprint reader
+L42,B07CKGKQD2,1,No fingerprint reader
+L42,B08PNFWCPH,2,Perfect match
+L42,B01FT82PDM,1,No fingerprint reader
+L42,B0BRLHGX9G,1,No fingerprint reader
+L43,B0C4LWTYST,1,Celeron CPU too weak
+L43,B08KKYQ76H,2,"Ideal performance, very light"
+L43,B0BLGLMTR4,1,Heavy and low‑end CPU
+L43,B08DC72FBT,2,"Powerful, light, within budget"
+L43,B0BJSD473L,2,"Good balance, meets weight"
+L43,B08SK13P2R,1,"Borderline heavy, modest CPU"
+L43,B08XNRTV6M,1,Heavy and low‑end processor
+L43,B0B9JFCNF2,2,"Strong CPU, light, fits budget"
+L43,B0BS2CZQ2G,1,"Weight unknown, likely bulky"
+L43,B0C65QDYFM,0,Too heavy for portability
+L43,B09J83JM29,0,Exceeds weight limit
+L43,B076BFSMPV,1,Insufficient RAM and storage
+L43,B0C1ZW55FF,1,"Low specs, minimal storage"
+L43,B087CFPYF6,0,"Very low specs, insufficient"
+L43,B096X5YYZM,2,Slightly heavy but solid
+L43,B09W2FPZVZ,1,"Low RAM, limited storage"
+L44,B08KH8ZV4G,0,i3 CPU insufficient power
+L44,B09ZP5MJFM,1,U-series i7 modest performance
+L44,B094MMB9HG,0,i3 CPU lacks power
+L44,B0BS5ZR1M7,1,i5 may limit heavy CAD
+L44,B09DCJ5JF1,1,High-performance CPU may be noisy
+L44,B07239QH2C,0,"Only 8GB RAM, underpowered"
+L44,B09ZXZFZHV,0,HDD and older i5 insufficient
+L44,B09WFZXLCR,1,"RAM only 8GB, may limit"
+L44,B0C65QDYFM,0,Celeron CPU far too weak
+L44,B0B5YN4B5J,0,i3 CPU insufficient for architecture
+L44,B09N17P7XS,1,"Large size, heavier than ideal"
+L44,B08F3Z6WVL,2,"High power, relatively quiet for size"
+L44,B0B5DFFJ6S,0,"Chromebook, not suitable for CAD"
+L44,B0BQQVFJP6,0,i3 CPU and limited storage
+L44,B0C3RCQDM9,0,Low power AMD and 4GB RAM
+L44,B076BFSMPV,0,Celeron CPU and minimal RAM
+L45,B08DG6YJ6M,2,"Excellent specs, great price"
+L45,B09129B9SD,1,"Heavy 17"" model"
+L45,B08DHNR8TN,1,Limited storage
+L45,B08B1QJJDQ,2,"Strong specs, good value"
+L45,B0B6V72QG6,1,Unusually heavy for size
+L45,B08C2N474L,2,High RAM and CPU
+L45,B07YNTR349,1,"Older CPU, heavy"
+L45,B089666XQS,2,"Huge storage, ample RAM"
+L45,B08C22VV98,1,Lower RAM/storage
+L45,B0B6GJDM6W,2,"Premium features, good performance"
+L45,B0BFGYH4CS,2,"Top-tier CPU, lightweight"
+L45,B091MW7TXX,1,"Older CPU, modest storage"
+L46,B0C3RCQDM9,1,"Low‑end CPU, minimal RAM"
+L46,B08CSHM6L3,1,"Limited storage, Chrome OS"
+L46,B0C4LWTYST,2,Good RAM and SSD
+L46,B0B5DFFJ6S,0,Very slow CPU
+L46,B0C46S9F7X,0,CPU too slow
+L46,B00NC06K3G,0,Insufficient RAM
+L46,B08CMB8F7C,1,Small eMMC storage
+L46,B096FX1JJZ,2,"SSD, decent performance"
+L46,B0BS6ZW1BP,2,Ample RAM and SSD
+L46,B0C6JXQCF5,2,"SSD, decent CPU"
+L46,B09L2HTYRJ,1,Low base clock
+L46,B09W4HSKSP,1,Limited storage
+L46,B0B9JH88Z1,1,Small storage
+L46,B09MZKWZQF,2,"Fast CPU, SSD"
+L46,B085Y1DC49,1,eMMC storage
+L46,B0BRBYRTVP,1,Low CPU speed
+L46,B09376XLF5,1,eMMC storage
+L46,B0BRQ6Q2FX,2,"6GB RAM, SSD"
+L46,B0C1ZW55FF,0,Missing storage info
+L47,B0BN9D5HQ2,0,"Low storage, not largest screen"
+L47,B0BF7N6NFR,1,"Great storage, smaller screen"
+L47,B0BRZW761C,0,"Small screen, low storage"
+L47,B0144Z3DD2,1,"Good storage, not largest screen"
+L47,B0C46S9F7X,0,"Very low storage, small screen"
+L47,B09PD71KXJ,1,"Good storage, not largest screen"
+L47,B09KZV8NY1,1,"Good storage, not largest screen"
+L47,B08CMB8F7C,0,"Small screen, low storage"
+L47,B096G9XV75,0,"Small screen, low storage"
+L47,B0BS6ZW1BP,0,"Low storage, not largest screen"
+L47,B08SL1QMG1,2,"Largest screen, ample storage"
+L47,B0BS2CZQ2G,0,"Low storage, not largest screen"
+L48,B08DC72FBT,2,"Great specs, portable, fits budget"
+L48,B07J1XH67V,2,"Excellent performance, portable, slightly pricey"
+L48,B0BLG5ZKY4,2,"Lightweight, solid performance, good value"
+L48,B0BY2XGBCZ,1,"Overkill GPU, heavy, expensive"
+L48,B09YVTK8LN,1,"Heavy gaming laptop, unnecessary GPU"
+L48,B08F3Z6WVL,1,"Very pricey, more than needed"
+L48,B09J83JM29,1,Weak CPU for Docker workloads
+L48,B08P3HNZ2W,1,"Heavy, gaming GPU unnecessary"
+L48,B094MMB9HG,1,i3 CPU may struggle with Docker
+L48,B09ZP5MJFM,2,"Solid i7, portable, good value"
+L48,B0BZ44WCLD,2,"Powerful CPU, lightweight, excellent display"
+L48,B0B4ZZSP89,0,Too weak CPU for development
+L48,B0BZ462TM8,2,"Excellent specs, portable, perfect for dev"
+L48,B09V7VY3YR,1,i3 CPU may limit performance
+L49,B08CSHM6K1,1,Weak CPU and limited storage
+L49,B0BRLHGX9G,2,"Good price, suitable Chromebook"
+L49,B0BN84C552,1,"Small screen, limited storage"
+L49,B09MZKWZQF,1,"Weak CPU, low RAM"
+L49,B0968QWQ1B,1,"Very low specs, tiny screen"
+L49,B096JQY4YR,1,"Low storage, weak processor"
+L49,B077XS11LS,2,"Solid i5, decent for student"
+L49,B08ZZ13HNM,2,"High-end specs, overkill but great"
+L49,B07239QH2C,2,Heavy weight but good performance
+L49,B0C6JXQCF5,1,Weak Celeron CPU
+L49,B09ZLQTP1J,2,"Large screen, decent performance"
+L49,B09ZHN7YY1,2,"Premium performance, expensive"
+L49,B09ZFBZ7Q5,1,"Very low storage, small screen"
+L49,B0BLG5ZKY4,2,Excellent portable 2-in-1
+L49,B09D8R361X,2,"Lightweight, strong specs"
+L49,B086Z2FTLR,2,"Ultra-light, good specs"
+L49,B09YWN484G,2,"Portable, solid performance"
+L49,B09DJSF748,2,"High-end, premium tablet"
+L49,B0BFGYH4CS,2,"High-end, maybe pricey"
+L49,B0C4MV4LSX,1,"Celeron CPU, limited performance"
+L49,B08SL1QMG1,1,"HDD storage, bulky size"
+L49,B09WV9P229,2,Good i3 Chromebook for students
+L50,B0B2YG542C,1,GPU below 3060
+L50,B0BS5ZR1M7,0,No RTX GPU
+L50,B09X3WJKMH,0,No RTX GPU
+L50,B0BJ4YC8FL,1,GPU below 3060
+L50,B09MNH49SL,1,GPU below 3060
+L50,B0919D9RK4,2,Meets RAM and RTX 3060
+L50,B0BPSG9F1N,2,Meets RAM and RTX 3060
+L50,B0BRZTK7JG,2,"RTX 3080, sufficient RAM"
+L50,B0BZQTB44N,1,GPU weaker than 3060
+L50,B0BGK5C4L9,2,Meets RAM and RTX 3060
+L50,B0BFC483XB,2,"RTX 3070, sufficient RAM"
+L50,B09RG7CPV7,1,GPU below 3060
+L50,B09YVTK8LN,0,Insufficient RAM and GPU
+L50,B0BY2XGBCZ,0,Insufficient RAM
+L50,B09DCJ5JF1,0,Insufficient RAM and GPU
+H01,B077NB82ZN,2,"Comfortable, wired, good ANC for plane"
+H01,B0BH3GWBFF,2,"Wireless headband, good ANC, comfy"
+H01,B0BLG1T9CY,1,"Over‑ear bulky, less sleep‑friendly"
+H01,B0B9SMMXC5,2,"Mini true wireless, fits plane seats"
+H01,B098FCG99C,2,"Small earbuds, ANC, suitable"
+H01,B094ZNRZMD,1,"Sports headband, may be bulky"
+H01,B0B3ND7VNG,1,"Mask headband, could be uncomfortable"
+H01,B0BQYHF2GG,1,"Mask on‑ear, less ideal for plane"
+H01,B08BR4TNVR,1,"Over‑ear large, not sleep‑friendly"
+H01,B0B7CZX9WZ,1,"Headband earbuds, moderate bulk"
+H01,B00JYFT4PO,0,"No ANC, poor for plane noise"
+H01,B0BH29Q9CX,0,"No ANC, mask may hinder"
+H01,B09Y4HCRLM,0,"No ANC, mask adds bulk"
+H01,B09SLZK6RV,0,"No ANC, headband bulky"
+H01,B0BYDCK2RZ,0,"No ANC, in‑ear may disturb"
+H03,B0BRL5KJ96,2,Ear hooks ensure secure fit
+H03,B08Y8VTQTC,1,No explicit secure fit feature
+H03,B0C3R2WCKX,0,Lacks running‑secure design
+H03,B0BLNHCMS7,0,No ear hooks or secure fit
+H03,B0B9XMKD4Y,2,Over‑ear hooks for running
+H03,B0BJPWZP9N,1,"Low rating, open‑ear may slip"
+H03,B0BG4X3FRJ,0,No secure‑fit elements
+H03,B09785BLYG,0,Missing dedicated running fit
+H03,B09D51KTMH,1,Fitness focus but no hooks
+H03,B0BFR3QPWR,0,No running‑specific fit
+H03,B0BYCZKL5S,2,"Ear hooks, open‑ear design"
+H03,B0BYDCK2RZ,0,"Designed for sleep, not running"
+H03,B0BMV6SGVL,1,"Open ear, unclear stability"
+H03,B07GBXL68D,0,"Standard in‑ear, no secure fit"
+H04,B09M79MQYD,2,"Exact model, perfect match"
+H04,B07HQ7VRNG,1,"Previous generation, still similar"
+H04,B0BNC1QBH6,0,"Wrong type, no noise cancel"
+H04,B096WPKZNR,0,"In-ear earbuds, not headphones"
+H04,B096NCPQC2,0,"Wired in-ear, not requested"
+H04,B0BWK6B2T4,0,"On-ear, different model"
+H04,B09HJD942J,1,"Different series, not exact model"
+H04,B079MSMRDF,0,"On-ear, lacks noise cancel"
+H04,B00QUG4XL0,0,"In-ear wired, unrelated"
+H04,B09G8C91JY,0,"Incorrect type, mismatched specs"
+H04,B075X9M9R4,1,"Different model, but similar class"
+H05,B0C4H1FMVG,2,Wireless ANC under $100
+H05,B0C6B1B34G,0,"Wired, not wireless"
+H05,B08M3ZWW51,0,"Wired, not wireless"
+H05,B0BS6WN3YK,0,"Wired, not wireless"
+H05,B09TMXPCCD,0,"Wired, no ANC"
+H05,B0C3BJTC68,1,"Wireless, missing ANC"
+H05,B09QKF94X6,2,Wireless ANC cheap
+H05,B09GRW9KJW,1,"Wireless, missing ANC"
+H05,B0C48TKVX7,0,"Wired, no ANC"
+H05,B09FCH48PX,2,Premium wireless ANC
+H05,B0BJVC86MQ,2,Wireless ANC cheap
+H05,B0BHHHC5SY,2,Wireless ANC cheap
+H05,B0BG4X3FRJ,1,"Wireless, missing ANC"
+H05,B09C22NYPW,0,"Wired, no ANC"
+H05,B0BY3BXJG8,2,Wireless ANC good
+H05,B0BX6N7VG5,2,Wireless ANC good
+H07,B092MKW5CR,0,"Earbuds, not a headset"
+H07,B0BVLGGGBM,2,"Noise‑canceling mic, ideal for Zoom"
+H07,B07G7VT8KQ,1,Mic not optimized for calls
+H07,B08XCFCF5F,2,"Business headset, excellent mic"
+H07,B09TX54X2K,2,"Designed for telework, good mic"
+H07,B0C39XH7F7,2,"USB headset, solid mic quality"
+H07,B01N7T8PSO,0,"Earbuds, unsuitable for Zoom"
+H07,B09WKNGKBX,2,"Premium UC headset, great mic"
+H07,B0BMFJ7MXQ,2,"Noise‑canceling mic, good for calls"
+H07,B0BFMLHB9Y,2,"Boom mic, perfect for Zoom"
+H07,B0BKJSSK8Y,1,"Cheap, mic quality uncertain"
+H07,B00OW44P8I,0,"In‑ear, not suitable for calls"
+H07,B07G91K65V,1,"No noise cancelling, weaker mic"
+H08,B0BGNX8WXX,2,"Meets price, earbuds, heavy bass"
+H08,B09NLZGYNV,2,"Meets price, earbuds, deep bass"
+H08,B08K9YT25X,2,"Meets price, earbuds, deep bass"
+H08,B092LF5MYD,0,Price not under $30
+H08,B08MDCT3T9,2,"Meets price, earbuds, deep bass"
+H08,B0C3BJTC68,2,"Meets price, earbuds, extra bass"
+H08,B07DYM5DJ4,2,"Meets price, earbuds, enhanced bass"
+H08,B0B3JRFRLV,1,No explicit bass claim
+H08,B0B25LM2HJ,2,"Meets price, earbuds, heavy bass"
+H08,B0B242NJR5,0,Not earbuds (neckband)
+H08,B0BRMCK569,2,"Meets price, earbuds, deep bass"
+H09,B09QZPX8D5,2,meets volume limit
+H09,B0BD8DTFC7,2,meets volume limit
+H09,B07VX7V91Q,2,meets volume limit
+H09,B0B14M7THK,2,meets volume limit
+H09,B09WTY86N6,2,meets volume limit
+H09,B09J4QFYDR,2,meets volume limit
+H09,B07W6KFH6J,2,meets volume limit
+H09,B0BCVRB1TY,2,meets volume limit
+H09,B0BF8JD579,2,meets volume limit
+H09,B0C5R6LYKG,2,meets volume limit
+H09,B0BHVDMGDX,2,meets volume limit
+H10,B0C5B1LW2Y,1,Battery below 40h
+H10,B0C2PMXT82,0,"Earbuds, not over‑ear"
+H10,B07H7DVHV4,0,Battery not specified
+H10,B0BM3N3YQB,0,In‑ear form factor
+H10,B09Y2K6RDP,1,Battery below 40h
+H10,B0C3ZQ7KHJ,0,In‑ear form factor
+H10,B08PFW1S1V,2,Great match
+H10,B0C69XSBZ1,1,Battery below 40h
+H10,B09BPCBXG2,0,Battery not specified
+H10,B0BL7MWM65,0,"Earbuds, not over‑ear"
+H10,B0C18NZCDW,0,"Earbuds, not over‑ear"
+H12,B085SX85PG,2,"Fits price, gaming headset, compatible"
+H12,B082DWJ131,1,"In-ear, not ideal headset"
+H12,B072J9J5WQ,1,"In-ear, not ideal headset"
+H12,B0BBVNL1TC,1,"Wireless earbuds, limited PS5 support"
+H12,B087JQQWGC,2,"Gaming headset, under budget, compatible"
+H12,B07DFYZ79M,0,"Earbuds, not a headset"
+H12,B09DG3S7LD,0,"USB‑C, not PS5 compatible"
+H12,B00BEBAGTE,0,"Bluetooth earbuds, not gaming headset"
+H12,B0C6GLTGQQ,0,"Apple earbuds, not gaming headset"
+H12,B0BNC1QBH6,0,"Wireless, not gaming‑specific, Bluetooth issue"
+H12,B01N7T8PSO,0,"Earbuds, not a headset"
+H12,B07X5YXD2G,0,"Accessory only, not a headset"
+H12,B0C1VBSGM2,1,"Wireless earbuds, Bluetooth not PS5 compatible"
+H12,B079MSMRDF,0,"Wireless, not gaming headset"
+H12,B0B93CX7GC,0,"Sports earbuds, not gaming headset"
+H12,B0BGNWKS2F,0,"Wireless earbuds, not gaming headset"
+H12,B07F7NS47H,2,"Gaming headset, under $60, compatible"
+H13,B09KQC7Z4S,2,Exact match for the queried model.
+H13,B0105VDCZ8,1,"Older wired model, but QuietComfort."
+H13,B0BL5YHZPC,2,Bose QuietComfort earbuds match the query.
+H13,B0054JJ0QW,1,Discontinued older wired model.
+H13,B00EFWBIT6,1,Older wired on-ear model.
+H13,B00840RRPE,1,Older wired on-ear model.
+H13,B00YSQBRZE,1,Older wired over-ear model.
+H13,B0BJ1SBZXX,0,"Wrong model line (SoundSport), not QuietComfort."
+H13,B074F3YW3R,0,"Wrong model line (SoundSport), not QuietComfort."
+H13,B00M58CMYC,0,"Wrong model line (SoundLink), not QuietComfort."
+H13,B0154RZUH6,0,"Wrong model line (SoundTrue), not QuietComfort."
+H14,B092MKW5CR,2,"Meets all criteria, good price"
+H14,B07Y7QX6NY,1,Limited to Samsung phones
+H14,B09NLZGYNV,2,"Fits criteria, affordable"
+H14,B0BZ49NHW2,2,"Fits criteria, affordable"
+H14,B07Y7QWSLF,1,Samsung‑only compatibility
+H14,B0C6B1B34G,1,"Apple‑only, may not fit other phones"
+H14,B0C69JB9SM,1,"Apple‑only, higher price"
+H14,B0C6J534BX,0,"Lightning connector, not universal"
+H14,B0C6XGLJT8,1,"Apple brand, but generic plug"
+H14,B0C6GLTGQQ,1,"Apple brand, may be unnecessary"
+H14,B00A3P0AGQ,2,"Great match, budget friendly"
+H14,B09C22NYPW,1,Samsung‑specific models only
+H16,B074XNNTD6,1,On-ear wired headphones can be uncomfortable for 8 hours of daily office use com
+H16,B0BL16VNVD,2,"Designed for home office use with wireless connectivity, comfort features, and n"
+H16,B09HSL3QRG,2,"Over-ear, wireless, ANC, and specifically marketed as comfortable headphones for"
+H16,B0C6GLTGQQ,0,In-ear wired earbuds are generally uncomfortable for wearing 8 hours a day at th
+H16,B0BKSML7WW,0,"Headband headphones meant for sleeping, not suitable for professional office use"
+H16,B0C5WV8GJ9,1,Wireless earbuds can cause ear fatigue when worn for a full 8-hour workday.
+H16,B08YKHW429,0,"Sleep headphones designed for side sleepers, wired, and not ideal for an office "
+H16,B09Y58C278,1,"Open-ear sports design is lightweight, but meant primarily for workouts rather t"
+H16,B09KVHV2MF,1,Behind-the-head design may not offer the best comfort for 8 hours of continuous 
+H16,B0B242NJR5,1,Neckband in-ear design can cause discomfort during a full 8-hour workday.
+H16,B0C6Q4N2W2,1,"Open-ear sports headphones are lightweight, but sports designs aren't ideal for "
+H16,B0C2PMXT82,1,"Wireless earbuds offer long battery life, but in-ear style can be tiring for 8 h"
+H16,B00JYFT4PO,0,Sleep headphones/headbands are not designed for professional office use.
+H16,B08YLDQ45Y,0,"Sleep headphones meant for resting/sleeping, not suited for an 8-hour office wor"
+H16,B0BYDCK2RZ,0,Sleep headband mask is inappropriate for office use.
+H21,B096WPKZNR,2,"Top ANC, excellent calls, within budget"
+H21,B0B314Z5K7,1,"Good calls, weaker ANC performance"
+H21,B0B3MKYSFC,1,"Decent calls, low overall quality"
+H21,B0BM8TMYLV,1,"Call quality unclear, cheap build"
+H21,B0C1C96G2N,1,"Basic call quality, low price"
+H21,B0915SBB3W,2,"Solid ANC, strong call performance"
+H21,B09MV384FL,1,"Adequate calls, modest ANC"
+H21,B09L3QD9PG,0,Insufficient call features
+H21,B09SFZ4GW6,0,"Wired, not true earbuds"
+H21,B0BG6CTH3W,0,"Wired, not suitable"
+H21,B09CPTVJVP,0,"Wired, lacks ANC"
+H21,B09QKF94X6,2,"ANC + 4 mics, excellent calls"
+H21,B08S7167XT,1,"Decent ANC, average call quality"
+H21,B09GVDYMYJ,2,"Premium ANC, strong call performance"
+H22,B0C5BFJKJL,2,Exact brand and headphone match.
+H22,B0BB5B1H73,2,Exact brand and headphone match.
+H22,B07F8LD8TD,2,Exact brand and headphone match.
+H22,B005433IUC,2,Exact brand and headphone match.
+H22,B015WSCOLM,2,Exact brand and headphone match.
+H22,B0C5B1LW2Y,2,Exact brand and headphone match.
+H22,B09S1BSZQB,2,Exact brand and headphone match.
+H22,B0B64W96HW,2,Exact brand and headphone match.
+H22,B0BXM18YDP,2,Exact brand and headphone match.
+H22,B0BVRNXFG2,2,Exact brand and headphone match.
+H22,B00A3P0AGQ,2,Exact brand and headphone match.
+H22,B00OVY4R1Y,2,Exact brand and headphone match.
+H24,B08PFMH5S9,1,In-ear wireless earbuds avoid glasses temples well.
+H24,B07SBLQ1C7,2,Sleep band avoids pressing glasses arms against ears.
+H24,B09CGRCDG5,0,Audio sunglasses conflict directly with wearing regular glasses.
+H24,B0BRNTHSLP,2,Headband design avoids putting pressure on glasses frames.
+H24,B074F3YW3R,1,"In-ear design avoids temple interference, but expensive."
+H24,B07XV3GGRX,0,Traditional over-ear headphones press hard against glasses.
+H24,B0BYZ6G769,0,Over-ear with earhooks conflicts with glasses arms.
+H24,B0C3R2WCKX,1,In-ear wireless earbuds avoid glasses temple pressure.
+H24,B09Y58C278,2,Open-ear air conduction rests without pressing ears.
+H24,B07KQF165L,0,"This is a microphone, not headphones."
+H24,B0BYDCK2RZ,2,Sleep headband avoids glasses arm pressure entirely.
+H24,B0B9XMKD4Y,1,Ear hooks might slightly interfere with glasses arms.
+H24,B07GBXL68D,1,In-ear wireless design works reasonably well with glasses.
+H24,B0BH29Q9CX,2,Sleep mask design does not interfere with glasses.
+H24,B0C5WV8GJ9,1,Standard earbuds avoid temple pressure well.
+H24,B01LN54INA,0,Sunglasses conflict with wearing regular glasses.
+H24,B0BRL5KJ96,0,Over-ear hooks conflict with glasses temples.
+H24,B0BRT1NKL4,2,Open-ear design avoids putting pressure on glasses.
+H24,B0BMV6SGVL,2,Open-ear design avoids pressing against glasses arms.
+H25,B09QPG1ZST,1,"In-ear wired, less comfortable"
+H25,B08BR4TNVR,2,"Over-ear ANC, long battery"
+H25,B0B5GRZ3FW,1,"On-ear, decent battery but less comfy"
+H25,B09R1FJVX5,1,"In-ear wired, not ideal for flight"
+H25,B09Q8XXXXJ,1,"In-ear wireless, comfort questionable"
+H25,B085DR47DP,1,"Wired on-ear, cheap build"
+H25,B0BVRL5PH5,1,"On-ear wireless, okay battery"
+H25,B09M3M31D8,1,"True wireless earbuds, limited comfort"
+H25,B07G2XC8C6,1,"Earbuds, ANC but in-ear"
+H25,B0C6PXCRWS,0,"Bone conduction, unsuitable for flight"
+H25,B08WRPMYYW,1,"Wired over-ear, cheap but works"
+H26,B0C6KGG6N7,2,True wireless earbuds with wireless charging case.
+H26,B0C6P6RY6J,2,True wireless earbuds with wireless charging case.
+H26,B08PFMH5S9,0,Missing mention of a wireless charging case.
+H26,B0C4L8HX85,2,True wireless earbuds with wireless charging case.
+H26,B0C4H1FMVG,1,"Mentions charging case, but doesn't explicitly specify wireless charging."
+H26,B09M3M31D8,2,True wireless earbuds with wireless charging case.
+H26,B0BG4X3FRJ,2,Wireless earbuds with wireless charging case.
+H26,B0BP118P1Z,1,"Mentions charging case, but not wireless charging."
+H26,B09FYM8HSB,1,"True wireless earbuds with charge case, wireless unspecified."
+H26,B0B2ZG8DR4,1,"True wireless earbuds with charging case, wireless unspecified."
+H26,B09D51KTMH,1,"Fitness earbuds with charging case, wireless unspecified."
+H26,B0BLZ8HNDT,2,Wireless earbuds with wireless charging case.
+H26,B0C2KPMHXN,1,"Wireless earbuds with LED charging case, wireless unspecified."
+H26,B0B12H36Z5,2,True wireless earbuds with wireless charging case.
+H26,B0C2PMXT82,1,"Lists USB-C charging case, missing wireless charging."
+H26,B0BGKNRD5K,1,"Wireless earbuds with compact charging case, wireless unspecified."
+H28,B0C3R2WCKX,2,"Sweat‑proof, wireless, good price"
+H28,B0B9XMKD4Y,2,"Sweat‑proof, secure fit, cheap"
+H28,B08Y8VTQTC,2,"Sweat‑proof, noise cancel, affordable"
+H28,B0BLNHCMS7,2,"Sweat‑proof, cheap, decent"
+H28,B0BJPWZP9N,1,"Low rating, otherwise suitable"
+H28,B0BRL5KJ96,1,No sweat‑proof rating
+H28,B0845ML6WD,2,"Sweat‑proof, good brand"
+H28,B0C5WV8GJ9,2,"Sweat‑proof, on‑ear, decent"
+H28,B07T7KVXJH,2,"Sweat‑proof, very cheap"
+H28,B07JXRT88Z,2,"Sweat‑proof, open ear"
+H28,B0B6PGDZCY,2,"Sweat‑proof, open ear"
+H28,B09Y52ZR89,2,"Sweat‑proof, cheap"
