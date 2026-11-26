@@ -33,6 +33,9 @@ SEC_HEADERS = {
     "Referrer-Policy": "strict-origin-when-cross-origin",
     "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
 }
+# IQ_FRAME_ANCESTORS (optional): sites allowed to embed the store pages in an iframe, as a CSP source list,
+# e.g. "'self' https://example.com". Unset means no embedding anywhere (X-Frame-Options: DENY).
+FRAME_ANCESTORS = os.environ.get("IQ_FRAME_ANCESTORS", "").strip()
 # Strict policy for the console: only our own scripts and styles. Product images come from Amazon's CDN.
 ADMIN_CSP = ("default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; script-src 'self'; "
              "connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'")
@@ -69,6 +72,10 @@ def install(app):
         if request.url.path.startswith("/admin"):
             response.headers["Content-Security-Policy"] = ADMIN_CSP
             response.headers["Cache-Control"] = "no-store"
+        elif FRAME_ANCESTORS:
+            # Store pages only: let the listed sites embed the demo (e.g. a portfolio). The console never can.
+            del response.headers["X-Frame-Options"]
+            response.headers["Content-Security-Policy"] = f"frame-ancestors {FRAME_ANCESTORS}"
         if os.environ.get("IQ_ENV", "").lower() == "production":
             response.headers["Strict-Transport-Security"] = "max-age=31536000; includeSubDomains"
         return response

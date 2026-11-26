@@ -10,3 +10,7 @@ data/*.db
 data/images/
 # Screenshots of the console audit log contain usernames, emails and IPs
 docs/design/**/console-audit.*
+
+# Vercel deploy bundle (built by deploy/vercel/build.py)
+.vercel-build/
+deploy/vercel/model/*.onnx
