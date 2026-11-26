@@ -259,8 +259,52 @@ def same_origin(request):
     return o.netloc == host
 
 
+# ---------- local auto sign-in (development convenience) ----------
+# The console opens already signed in as an admin, but ONLY when all of these hold:
+#   - IQ_ENV is not "production" and IQ_ADMIN_AUTOLOGIN is not "0" (it is on by default in development),
+#   - the request comes from this machine (127.0.0.1 / ::1) and is addressed to localhost (blocks DNS rebinding),
+#   - the app is not configured behind a proxy (IQ_TRUST_PROXY), where the client address could be spoofed.
+# Anyone reaching the server from another machine still gets the sign-in page. State-changing requests still need
+# the CSRF token and a same-origin Origin header. Which account: IQ_ADMIN_AUTOLOGIN_USER, else the first active admin.
+AUTOLOGIN_CSRF = secrets.token_urlsafe(32)
+_LOCAL_IPS = {"127.0.0.1", "::1"}
+_LOCAL_HOSTS = {"localhost", "127.0.0.1", "[::1]"}
+_autologin_audited = set()
+
+
+def autologin_enabled():
+    return (not PRODUCTION and os.environ.get("IQ_ADMIN_AUTOLOGIN", "1") != "0"
+            and os.environ.get("IQ_TRUST_PROXY") != "1")
+
+
+def _is_local(request):
+    if not request.client or request.client.host not in _LOCAL_IPS:
+        return False
+    host = request.headers.get("host", "").lower()
+    host = host.rsplit(":", 1)[0] if not host.startswith("[") else host.split("]")[0] + "]"
+    return host in _LOCAL_HOSTS
+
+
+def _autologin_session(request):
+    if not autologin_enabled() or not _is_local(request):
+        return None
+    want = os.environ.get("IQ_ADMIN_AUTOLOGIN_USER", "").strip().lower()
+    with db() as con:
+        if want:
+            row = con.execute("SELECT * FROM users WHERE username=? AND active=1", (want,)).fetchone()
+        else:
+            row = con.execute("SELECT * FROM users WHERE role='admin' AND active=1 ORDER BY id LIMIT 1").fetchone()
+    if not row:
+        return None
+    if row["username"] not in _autologin_audited:
+        _autologin_audited.add(row["username"])
+        audit(request, "login.autologin", row["username"], "ok", row["username"], "local development auto sign-in")
+    return {"user_id": row["id"], "username": row["username"], "role": row["role"], "csrf": AUTOLOGIN_CSRF,
+            "active": 1, "autologin": True}
+
+
 def current_session(request):
-    return get_session(request.cookies.get(COOKIE))
+    return get_session(request.cookies.get(COOKIE)) or _autologin_session(request)
 
 
 def require(role="analyst"):

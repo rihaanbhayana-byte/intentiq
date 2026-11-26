@@ -33,3 +33,18 @@ Scope: the IntentIQ Console (`/admin`) and the public store APIs. Code: `src/sec
 - No multi-factor authentication yet.
 - Retrieved product text is passed to the LLM without untrusted-data framing. Output validation (`Agent.verify`) blocks invented products, references and prices, but prompt-injection hardening is planned (Phase 5).
 - `IQ_TRUST_PROXY=1` must only be set behind a proxy that overwrites `X-Forwarded-For`, otherwise clients can spoof their IP for rate limiting.
+
+## Local auto sign-in (development only)
+
+So the console is one click away on a developer's machine, it opens already signed in as an admin
+(`IQ_ADMIN_AUTOLOGIN_USER`, else the first active admin) when **all** of these hold:
+
+- `IQ_ENV` is not `production` and `IQ_ADMIN_AUTOLOGIN` is not `0` (on by default in development);
+- the request comes from this machine (`127.0.0.1` / `::1`) **and** is addressed to `localhost`, `127.0.0.1` or `[::1]`
+  (a foreign Host header, as in a DNS-rebinding attack, gets the sign-in page);
+- `IQ_TRUST_PROXY` is not set (behind a proxy the client address comes from a spoofable header).
+
+Requests from any other machine still need a password. State-changing requests still need the CSRF token and a
+same-origin Origin header. The first auto sign-in per server process is written to the audit log
+(`login.autologin`), and the console shows a "Local auto sign-in" badge. Turn it off with `IQ_ADMIN_AUTOLOGIN=0`.
+Covered by `tests/test_autologin.py`.

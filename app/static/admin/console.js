@@ -547,7 +547,9 @@ async function boot() {
   const top = el("header", { class: "top" },
     el("button", { class: "btn btn-sm btn-ghost btn-icon menu-toggle", "aria-label": "Menu", onclick: () => side.classList.toggle("open") }, icon("menu")),
     el("div", {}, el("div", { class: "crumb" }, "IntentIQ Console"), el("h1", { id: "title" }, "")),
-    el("div", { class: "who" }, themeButton(), el("span", { class: `role ${ME.role}` }, ME.role), el("span", { class: "uname" }, ME.username), signOut));
+    el("div", { class: "who" }, themeButton(),
+      ME.autologin ? el("span", { class: "pill warn", title: "Signed in automatically because you're on this computer in development. Set IQ_ADMIN_AUTOLOGIN=0 to turn this off; it never applies in production or from other machines." }, "Local auto sign-in") : null,
+      el("span", { class: `role ${ME.role}` }, ME.role), el("span", { class: "uname" }, ME.username), ME.autologin ? null : signOut));
   document.querySelector("#shell").replaceChildren(side, el("div", {}, top, el("main", { class: "content", id: "content", tabindex: "-1" })));
   document.addEventListener("click", (e) => {
     const a = e.target.closest("a[data-nav]");

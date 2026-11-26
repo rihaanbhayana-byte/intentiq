@@ -185,7 +185,8 @@ python src/admin_cli.py create-user teammate --role analyst
 
 uvicorn api:app --app-dir src --reload
 # store:   http://127.0.0.1:8000
-# console: http://127.0.0.1:8000/admin
+# console: http://127.0.0.1:8000/admin  (signed in automatically from this machine in development;
+#          other machines and production need a password, see docs/SECURITY.md)
 ```
 
 Optional: product cut-outs for the dark UI (about 35 minutes on a laptop CPU, ~115 MB, git-ignored; without them

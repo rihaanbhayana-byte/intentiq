@@ -170,8 +170,8 @@ def logout(request: Request, sess=analyst):
 
 @router.get("/admin/api/me")
 def me(sess=analyst):
-    return {"username": sess["username"], "role": sess["role"], "csrf": sess["csrf"],
-            "expires_at": sess["expires_at"], "idle_minutes": security.IDLE_MIN}
+    return {"username": sess["username"], "role": sess["role"], "csrf": sess["csrf"], "autologin": bool(sess.get("autologin")),
+            "expires_at": sess.get("expires_at"), "idle_minutes": security.IDLE_MIN}
 
 
 # ---------- 1. Overview ----------
