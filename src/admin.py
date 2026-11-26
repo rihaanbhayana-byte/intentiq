@@ -159,6 +159,34 @@ def login(req: LoginReq, request: Request):
     return resp
 
 
+@router.get("/admin/api/demo")
+def demo_available():
+    return {"enabled": security.demo_login_enabled()}
+
+
+@router.post("/admin/api/demo-login")
+def demo_login(request: Request):
+    """One-click read-only sign-in for the public demo (off unless IQ_DEMO_LOGIN=1)."""
+    if not security.demo_login_enabled():
+        raise HTTPException(404, "Not found.")
+    if not security.same_origin(request):
+        security.audit(request, "login", security.DEMO_USER, "denied", detail="demo, cross-origin")
+        raise HTTPException(403, "Security check failed.")
+    ip = security.client_ip(request)
+    if security.rate_limited(f"demo-ip:{ip}", LOGIN_ATTEMPTS_PER_IP, LOGIN_WINDOW):
+        security.audit(request, "login", security.DEMO_USER, "rate_limited", detail="demo")
+        raise HTTPException(429, "Too many attempts. Wait 15 minutes and try again.")
+    row = security.demo_user()
+    if not row:
+        security.audit(request, "login", security.DEMO_USER, "denied", detail="demo account is not a read-only analyst")
+        raise HTTPException(403, "The demo sign-in isn't available.")
+    token, csrf = security.create_demo_token()
+    security.audit(request, "login", security.DEMO_USER, "ok", security.DEMO_USER, detail="one-click read-only demo")
+    resp = JSONResponse({"username": row["username"], "role": row["role"], "csrf": csrf})
+    security.set_cookie(resp, token)
+    return resp
+
+
 @router.post("/admin/api/logout")
 def logout(request: Request, sess=analyst):
     security.delete_session(request.cookies.get(security.COOKIE))

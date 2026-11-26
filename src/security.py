@@ -259,6 +259,62 @@ def same_origin(request):
     return o.netloc == host
 
 
+# ---------- one-click read-only demo (public portfolio demo) ----------
+# Off unless IQ_DEMO_LOGIN=1. Signs the visitor in as the built-in "demo" analyst: read-only, so admin-only
+# pages and actions (audit log, accounts, settings changes) stay closed. The account's password is random and
+# never shown, so the only way in is this button. If a "demo" account exists with any other role, it refuses.
+DEMO_USER = "demo"
+
+
+def demo_login_enabled():
+    return os.environ.get("IQ_DEMO_LOGIN") == "1"
+
+
+# Demo sessions are stateless (a signed, expiring cookie), so they work when the app runs as several instances
+# without shared storage (e.g. serverless). That is safe only because a demo session grants exactly what the
+# public button grants anyone: read-only analyst access. Real accounts keep server-side sessions.
+_DEMO_KEY = hashlib.sha256(("iq-demo:" + (os.environ.get("IQ_DEMO_SECRET") or os.environ.get("VERCEL_DEPLOYMENT_ID")
+                                          or secrets.token_hex(32))).encode()).digest()
+
+
+def _demo_sig(payload):
+    return hmac.new(_DEMO_KEY, payload.encode(), hashlib.sha256).hexdigest()
+
+
+def create_demo_token():
+    expires = int(time.time() + SESSION_HOURS * 3600)
+    payload = f"demo.{expires}.{secrets.token_hex(8)}"
+    token = f"{payload}.{_demo_sig(payload)}"
+    return token, _demo_sig("csrf:" + token)
+
+
+def demo_session(token):
+    if not (token and token.startswith("demo.") and demo_login_enabled()):
+        return None
+    payload, _, sig = token.rpartition(".")
+    parts = payload.split(".")
+    if len(parts) != 3 or not hmac.compare_digest(sig, _demo_sig(payload)) or not parts[1].isdigit():
+        return None
+    expires = int(parts[1])
+    if expires < time.time():
+        return None
+    row = demo_user()
+    if not row:
+        return None
+    return {"user_id": row["id"], "username": row["username"], "role": row["role"], "csrf": _demo_sig("csrf:" + token),
+            "expires_at": expires, "demo": True}
+
+
+def demo_user():
+    with db() as con:
+        row = con.execute("SELECT * FROM users WHERE username=?", (DEMO_USER,)).fetchone()
+        if row is None:
+            con.execute("INSERT INTO users (username, password_hash, role, created_at) VALUES (?,?,?,?)",
+                        (DEMO_USER, _ph.hash(secrets.token_urlsafe(32)), "analyst", time.time()))
+            row = con.execute("SELECT * FROM users WHERE username=?", (DEMO_USER,)).fetchone()
+    return row if row["role"] == "analyst" and row["active"] else None
+
+
 # ---------- local auto sign-in (development convenience) ----------
 # The console opens already signed in as an admin, but ONLY when all of these hold:
 #   - IQ_ENV is not "production" and IQ_ADMIN_AUTOLOGIN is not "0" (it is on by default in development),
@@ -304,7 +360,10 @@ def _autologin_session(request):
 
 
 def current_session(request):
-    return get_session(request.cookies.get(COOKIE)) or _autologin_session(request)
+    token = request.cookies.get(COOKIE)
+    if token and token.startswith("demo."):
+        return demo_session(token)
+    return get_session(token) or _autologin_session(request)
 
 
 def require(role="analyst"):

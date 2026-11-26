@@ -8,7 +8,7 @@ lighter equivalents before the app is imported. The app code in src/ is unchange
 - faiss.IndexFlatIP -> an exact inner-product search in NumPy (the catalog is ~2k products).
 - pd.read_parquet -> pandas pickles written by build.py, so pyarrow isn't needed.
 - Writable files (event log, LLM cache, console accounts) live in /tmp, which is per instance and temporary.
-  No console accounts are shipped, so the console can't be signed in to on the demo.
+  No console accounts are shipped; visitors use the one-click read-only demo (analyst role).
 """
 import os
 import shutil
@@ -27,6 +27,8 @@ os.environ.setdefault("IQ_DATA_DIR", str(TMP))
 os.environ.setdefault("IQ_ENV", "production")
 os.environ.setdefault("IQ_TRUST_PROXY", "1")
 os.environ["IQ_ADMIN_AUTOLOGIN"] = "0"
+# One-click read-only demo on the console sign-in page (analyst role; see security.py).
+os.environ.setdefault("IQ_DEMO_LOGIN", "1")
 # Store pages may be embedded by the portfolio site (the console never can; see observability.py).
 os.environ.setdefault("IQ_FRAME_ANCESTORS", "'self' https://romankb.com https://www.romankb.com http://localhost:*")
 
