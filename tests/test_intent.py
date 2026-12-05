@@ -46,6 +46,23 @@ def test_out_of_scope_and_clarify(I):
     assert it.should_clarify and it.clarify_question and it.confidence < 0.5
 
 
+
+def test_watching_tv_is_context_not_the_item(I):
+    it = I.extract("dad watches TV at night, doesn't want to wake mom, $150", use_llm=False)
+    assert not it.out_of_scope and it.category == "headphones"
+    assert "tv" in it.use_cases and it.max_price == 150
+    assert it.constraints().get("wireless") is True
+    for q in ["I want a new TV under $500", "something for my tv"]:
+        assert I.extract(q, use_llm=False).out_of_scope, q
+    assert I.extract("laptop over $800", use_llm=False).max_price is None, "a floor is not a budget cap"
+
+
+def test_sleep_gear_ranks_lower_unless_asked():
+    import rank
+    title = "Sleep Headphones Bluetooth Sleep Mask Wireless Headband"
+    assert rank.mismatch(title, "dad watches tv at night, doesn't want to wake mom")[0] < 1
+    assert rank.mismatch(title, "headphones for sleeping")[0] == 1
+
 def test_typos_and_implied_category(I):
     it = I.extract("lapotp for colege studnet", use_llm=False)
     assert it.category == "laptops" and it.corrected == {"lapotp": "laptop", "colege": "college", "studnet": "student"}

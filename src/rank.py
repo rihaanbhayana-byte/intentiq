@@ -40,6 +40,8 @@ KIDS = re.compile(r"\b(kids?|children|child|toddlers?|boys|girls)\b", re.I)
 KIDS_Q = re.compile(r"\b(kids?|child|children|son|daughter|toddlers?|school|classroom|students?|boys?|girls?|grandchild|grandkids?|teen)\b", re.I)
 BULK = re.compile(r"\b(?:(?:[5-9]|\d{2,3})\s*-?\s*(?:pack|pcs|pieces|count)|multi-?pack|bulk|wholesale|classroom|\d{2,3}\s*x)\b", re.I)
 BULK_Q = re.compile(r"\b(bulk|pack|classroom|school|multipack|wholesale|several|many)\b", re.I)
+SLEEP = re.compile(r"\b(sleep(?:ing)?\s*(?:mask|headband|headphones|earbuds|buds)|eye\s*mask|headband)\b", re.I)
+SLEEP_Q = re.compile(r"\b(sleep|sleeping|asleep|bed|bedtime|nap|headband|mask)\b", re.I)
 
 
 def mismatch(title, query):
@@ -48,6 +50,8 @@ def mismatch(title, query):
         return 0.72, "made for kids"
     if BULK.search(title) and not BULK_Q.search(query):
         return 0.65, "sold as a bulk multipack"
+    if SLEEP.search(title) and not SLEEP_Q.search(query):
+        return 0.65, "made for sleeping"
     return 1.0, None
 
 

@@ -292,6 +292,11 @@ def price_of(text):
         if m:
             v = float(m.group(1).replace(",", ""))
             return v * 1000 if m.group(2) else v
+    # One bare dollar figure in a shopping request is the budget ("wake mom, $150"), unless it's a floor.
+    amounts = re.findall(r"(?<![a-z])(over|above|more than|at least|from|starting at)?\s*\$\s*(\d[\d,]*(?:\.\d+)?)\s*(k(?![a-z]))?", text)
+    if len(amounts) == 1 and not amounts[0][0]:
+        v = float(amounts[0][1].replace(",", ""))
+        return v * 1000 if amounts[0][2] else v
     return None
 
 
@@ -339,6 +344,16 @@ def detect(text):
     return None, "none"
 
 
+# "dad watches TV at night" names the TV as what they're doing, not what they want to buy.
+USE_CONTEXT = r"(?:watch|watches|watching|watched|in front of|while)\s+(?:the\s+|a\s+|his\s+|her\s+|my\s+|our\s+)?"
+
+
+def _used_as_context(text, item):
+    if item not in ("tv", "tvs", "television"):
+        return False
+    return re.search(USE_CONTEXT + re.escape(item) + r"(?![a-z0-9])", text) is not None
+
+
 def scope_check(text, cat_stated):
     """(out_of_scope, item). 'laptop bag' and 'gaming monitor' are out of scope; 'laptop with good speakers' is not."""
     kws = [k for cfg in CONFIGS.values() for k in cfg["keywords"]]
@@ -349,7 +364,7 @@ def scope_check(text, cat_stated):
     if cat_stated:
         return False, None
     for item in sorted(OUT_OF_SCOPE, key=len, reverse=True):
-        if _phrase_in(text, item):
+        if _phrase_in(text, item) and not _used_as_context(text, item):
             return True, ITEM_LABEL.get(item, item)
     return False, None
 

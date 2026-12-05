@@ -2,7 +2,8 @@ category: headphones
 label: Headphones
 keywords: [headphone, headphones, earbud, earbuds, earphone, earphones, headset, airpods, noise cancelling, noise canceling, iem, iems]
 # Words that point to this category when no keyword is present ("podcasts on walks" -> headphones).
-implies: [listen, listening, music, podcast, podcasts, audiobook, audiobooks, songs, noisy, block out noise]
+implies: [listen, listening, music, podcast, podcasts, audiobook, audiobooks, songs, noisy, block out noise,
+          watch tv, watches tv, watching tv, watch television, watching television, wake, waking, disturb]
 use_cases:
   travel:
     triggers: [flight, flights, flying, airplane, plane, commute, commuting, train, subway, travel]
@@ -22,6 +23,10 @@ use_cases:
   gaming:
     triggers: [gaming, gamer, games]
     priorities: [microphone, comfort]
+  tv:
+    triggers: [watch tv, watches tv, watching tv, watch television, watching television, tv at night, wake, waking, disturb]
+    requires: {wireless: true}
+    priorities: [comfort]
   sleep:
     triggers: [sleep, sleeping, bed]
     priorities: [comfort]
