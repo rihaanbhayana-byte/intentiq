@@ -329,7 +329,12 @@ def _top(df, n=8, min_reviews=100):
     if len(g) < n:
         g = df
     prior = CTX["prior"].get(df["category"].iloc[0], 4.2) if len(df) else 4.2
-    g = g.assign(_b=[bayes(r, prior) for _, r in g.iterrows()]).sort_values("_b", ascending=False)
+    # bayes() on whole columns (same formula; row-by-row iterrows took seconds on the full catalog)
+    v = pd.to_numeric(g["num_ratings"], errors="coerce").fillna(0)
+    v = v.where(v != 0, 0.0).astype(float)
+    a = pd.to_numeric(g["avg_rating"], errors="coerce").fillna(0).astype(float)
+    a = a.where(a != 0, prior)
+    g = g.assign(_b=(v / (v + 50)) * a + (50 / (v + 50)) * prior).sort_values("_b", ascending=False, kind="stable")
     # at most 2 per brand so a section isn't one brand
     rows, counts = [], {}
     for _, r in g.iterrows():
@@ -343,8 +348,21 @@ def _top(df, n=8, min_reviews=100):
     return rows
 
 
+_FEATURED: dict | None = None
+
+
 @router.get("/api/featured")
 def featured():
+    """Home-page collections and rails. The catalog only changes on deploy, so this is computed
+    once per process; with _top() vectorized it takes well under a second, so the "Start from
+    an intent" cards no longer sit as skeletons for several seconds."""
+    global _FEATURED
+    if _FEATURED is None:
+        _FEATURED = compute_featured()
+    return _FEATURED
+
+
+def compute_featured():
     df = CTX["searcher"].df
     out = {"collections": [], "sections": []}
     used = set()
