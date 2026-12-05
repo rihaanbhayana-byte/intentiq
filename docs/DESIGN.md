@@ -1,7 +1,7 @@
 # IntentIQ design system: "Aurora"
 
 Direction A from the Phase 1.5 exploration (`design/directions/`), approved and built across every store page and
-the console. References: Linear, Raycast, Vercel. Before/after screenshots: `docs/design/before/`, `docs/design/after/`.
+the console. References: Linear, Raycast, Vercel. Before/after screenshots are kept locally in `docs/design/` (not in git); regenerate them with the command below.
 
 ## Principles
 - **Dark first, light supported.** `<html data-theme>` is set by `/static/js/theme.js` before first paint (no flash).

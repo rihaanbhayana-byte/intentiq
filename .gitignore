@@ -14,3 +14,7 @@ docs/design/**/console-audit.*
 # Vercel deploy bundle (built by deploy/vercel/build.py)
 .vercel-build/
 deploy/vercel/model/*.onnx
+
+# Screenshots stay local, never in git (regenerate with tools/screenshots.py)
+docs/design/
+design/directions/*.png

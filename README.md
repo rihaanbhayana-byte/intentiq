@@ -75,8 +75,7 @@ The LLM handles what rules can't: "something to block noise on long flights" bec
 
 ## The product experience
 
-Built on the "Aurora" design system (dark first, light mode too; see [docs/DESIGN.md](docs/DESIGN.md) and the
-before/after screenshots in `docs/design/`).
+Built on the "Aurora" design system (dark first, light mode too; see [docs/DESIGN.md](docs/DESIGN.md)).
 
 | Page | What it does |
 |---|---|
